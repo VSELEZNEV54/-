@@ -3,7 +3,7 @@
 <head>
 {{> seo-head}}
 </head>
-<body>
+<body data-offer-format="{{offer_format}}">
 {{> sprite}}
 {{> header}}
 <main id="main">
@@ -17,7 +17,7 @@
   {{> calculator}}
   <section class="section" aria-labelledby="related-title" data-hide-float>
     <div class="container">
-      <div class="sec-head"><h2 class="h2" id="related-title">Другие машины парка</h2><a class="link-arrow" href="avtopark.html">Весь автопарк {{i:arrow}}</a></div>
+      <div class="sec-head"><h2 class="h2" id="related-title">{{related_title}}</h2><a class="link-arrow" href="{{catalog_url}}">Смотреть каталог {{i:arrow}}</a></div>
       <div class="catalog-grid">{{related}}</div>
     </div>
   </section>

@@ -6,6 +6,8 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const root = document.documentElement;
+  const siteRoot = new URL("../../", document.currentScript.src);
+  const siteUrl = path => new URL(path.replace(/^\//, ""), siteRoot).href;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const CARS = window.TAXI_CARS || [];
   const CLASSES = window.TAXI_CLASSES || {};
@@ -218,7 +220,7 @@
     if (context.hidden) return;
     if (car) {
       const photo = new Image();
-      photo.src = car.img[0]; photo.alt = "";
+      photo.src = siteUrl(car.img[0]); photo.alt = "";
       context.append(photo);
     }
     const box = document.createElement("div");
@@ -235,7 +237,7 @@
     resetForms(panel);
     enquiryTrigger = trigger;
     const car = byId(trigger.dataset.car);
-    const format = trigger.dataset.format || (car && !car.rent ? "buyout" : "rent");
+    const format = trigger.dataset.format || document.body.dataset.offerFormat || (car && !car.rent ? "buyout" : "rent");
     $("select[name=model]", panel).value = "";
     $(`input[name=format][value="${format}"]`, panel).checked = true;
     syncEnquiry();
@@ -249,7 +251,7 @@
     let index = 0;
     const show = next => {
       index = (next + thumbs.length) % thumbs.length;
-      photo.src = car.img[index];
+      photo.src = siteUrl(car.img[index]);
       photo.alt = `${car.name} — фото ${index + 1} из ${car.img.length}`;
       thumbs.forEach((thumb, i) => thumb.setAttribute("aria-current", String(i === index)));
     };
@@ -609,7 +611,7 @@
       $("[data-quiz-summary]", result).textContent = `${CLASSES[tariff].name} · ${plan.label}. ${schedule}.`;
       $("[data-quiz-price]", result).textContent = `${money(plan.daily)} ₽`;
       $("[data-quiz-income]", result).textContent = `≈ ${money(totals.net)} ₽`;
-      $("[data-quiz-model]", result).href = `avto-${car.id}.html`;
+      $("[data-quiz-model]", result).href = siteUrl(window.TAXI_MODEL_URL(car, format));
       Object.assign(apply.dataset, { car: car.id, tariff, format, plan: plan.key, schedule });
       form.hidden = true;
       result.hidden = false;
@@ -677,29 +679,22 @@
     const empty = $("#catalog-empty");
     const sort = $("#sort");
     const params = new URLSearchParams(location.search);
-    const legacyModel = location.hash.startsWith("#car-") && byId(location.hash.slice(5));
-    if (legacyModel) {
-      location.replace(`avto-${legacyModel.id}.html`);
-      return;
-    }
-    const legacyClass = params.get("class");
-    if (!grid.dataset.class && Object.hasOwn(CLASSES, legacyClass)) {
-      params.delete("class");
-      const query = params.toString();
-      location.replace(CLASSES[legacyClass].url + (query ? "?" + query : "") + location.hash);
-      return;
-    }
-    const defaults = { format: "all", body: "all", fuel: "all", sort: "popular" };
+    const defaults = { body: "all", fuel: "all", sort: "popular" };
+    const filterValues = {
+      body: new Set(["sedan", "crossover"]),
+      fuel: new Set(["electro"]),
+      sort: new Set(["cheap", "expensive"])
+    };
     const state = { ...defaults };
     for (const key of Object.keys(defaults)) {
-      if (params.get(key)) state[key] = params.get(key);
+      const value = params.get(key);
+      if (filterValues[key].has(value)) state[key] = value;
     }
     function apply(scroll = false) {
       const list = cards.filter(card =>
-        (state.format === "all" || card.dataset.formats.split(" ").includes(state.format)) &&
         (state.body === "all" || state.body === card.dataset.body) &&
         (state.fuel === "all" || state.fuel === card.dataset.fuel));
-      const sortPrice = card => Number(state.format === "buyout" ? card.dataset.buyoutPrice : card.dataset.price);
+      const sortPrice = card => Number(card.dataset.price);
       if (state.sort === "cheap") list.sort((a, b) => sortPrice(a) - sortPrice(b));
       if (state.sort === "expensive") list.sort((a, b) => sortPrice(b) - sortPrice(a));
       grid.replaceChildren(...list);
@@ -712,13 +707,18 @@
       for (const [key, value] of Object.entries(state)) if (value !== defaults[key]) query.set(key, value);
       const suffix = query.size ? "?" + query : "";
       $$("[data-reset]").filter(button => !empty.contains(button)).forEach(button => { button.hidden = !suffix; });
-      for (const link of $$(".filters a.chip")) link.href = link.getAttribute("href").split(/[?#]/)[0] + suffix + "#catalog";
+      for (const link of $$("[data-catalog-link]")) {
+        const target = new URL(link.href);
+        target.search = suffix;
+        target.hash = "catalog";
+        link.href = target;
+      }
       history.replaceState(null, "", location.pathname + suffix + location.hash);
       if (scroll) $("#catalog").scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
     }
     document.addEventListener("click", e => {
       const button = e.target.closest("[data-filter]");
-      if (button) {
+      if (button && filterValues[button.dataset.filter]?.has(button.dataset.value)) {
         const { filter, value, toggle } = button.dataset;
         state[filter] = state[filter] === value && toggle !== "false" ? "all" : value;
         apply(button.hasAttribute("data-scroll"));
