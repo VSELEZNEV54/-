@@ -1,0 +1,25 @@
+---
+import Calculator from "../components/Calculator.astro";
+import Contacts from "../components/Contacts.astro";
+import Icon from "../components/Icon.astro";
+import ModelHero from "../components/ModelHero.astro";
+import { localizeLinks, sitePath } from "../lib/site-path.js";
+const { vars } = Astro.props;
+---
+<main id="main">
+  <ModelHero vars={vars} />
+  <section class="section section--tight model-benefits" aria-labelledby="benefits-title">
+    <div class="container">
+      <h2 class="h2" id="benefits-title">Чем удобен {vars.model_name}</h2>
+      <div class="model-benefits__grid"><Fragment set:html={localizeLinks(vars.benefits)} /></div>
+    </div>
+  </section>
+  <Calculator vars={vars} />
+  <section class="section" aria-labelledby="related-title" data-hide-float>
+    <div class="container">
+      <div class="sec-head"><h2 class="h2" id="related-title">{vars.related_title}</h2><a class="link-arrow" href={sitePath(vars.catalog_url)}>Смотреть каталог <Icon name="arrow" /></a></div>
+      <div class="catalog-grid"><Fragment set:html={localizeLinks(vars.related)} /></div>
+    </div>
+  </section>
+  <Contacts />
+</main>

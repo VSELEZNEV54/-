@@ -2,10 +2,16 @@
   "name": "taximania",
   "private": true,
   "scripts": {
-    "dev": "vite",
-    "build": "node _taksimaniya-build/build.js"
+    "dev": "astro dev",
+    "build": "astro build",
+    "build:release": "TAXIMANIA_RELEASE=1 astro build && node scripts/nginx-routes.mjs",
+    "preview": "astro preview"
   },
   "devDependencies": {
-    "vite": "8.3.8"
+    "astro": "7.4.13"
+  },
+  "type": "module",
+  "engines": {
+    "node": "^24.0.0"
   }
 }

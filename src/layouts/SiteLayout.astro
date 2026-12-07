@@ -1,0 +1,80 @@
+---
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import Dialog from "../components/Dialog.astro";
+import Metrika from "../components/Metrika.astro";
+import Sprite from "../components/Sprite.astro";
+import { deployment } from "../lib/deployment.js";
+import { sitePath } from "../lib/site-path.js";
+import cyrillic from "../fonts/inter-tight-cyrillic.woff2?url";
+import "../styles/site.css";
+
+const { route, vars, indexable = true } = Astro.props;
+const { seo } = vars;
+const release = import.meta.env.PROD && deployment.release;
+const absolute = (path) => new URL(sitePath(path), Astro.site).href;
+const canonical = absolute(route);
+const image = absolute(seo.image);
+const business = {
+  "@type": "LocalBusiness", "@id": `${absolute("/")}#taximania`, name: "Таксимания",
+  url: absolute("/"), telephone: "+7-495-085-16-16",
+  address: {
+    "@type": "PostalAddress", addressLocality: "Москва", addressCountry: "RU",
+    streetAddress: "Загородное шоссе, 1, корп. 2, стр. 10"
+  }
+};
+const schema = [];
+if (seo.crumbs.length > 1) {
+  schema.push({
+    "@type": "BreadcrumbList",
+    itemListElement: seo.crumbs.map(([name, path], i) => ({
+      "@type": "ListItem", position: i + 1, name, item: absolute(path)
+    }))
+  });
+}
+if (["/", "/kontakty/", "/o-kompanii/"].includes(route)) schema.push(business);
+if (seo.type === "article") {
+  const { title, published, updated } = vars.entry.data;
+  schema.push({
+    "@type": "BlogPosting", headline: title, image, mainEntityOfPage: canonical,
+    datePublished: published, dateModified: updated || published,
+    author: { "@type": "Organization", name: business.name, url: business.url }
+  });
+}
+const linkedData = JSON.stringify({ "@context": "https://schema.org", "@graph": schema }).replaceAll("<", "\\u003c");
+---
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>{seo.title}</title>
+    <meta name="description" content={seo.description}>
+    <meta name="robots" content={release && indexable ? "index, follow" : "noindex, follow"}>
+    {release && indexable && <link rel="canonical" href={canonical}>}
+    <meta name="theme-color" content="#ffffff">
+    <meta property="og:type" content={seo.type}>
+    <meta property="og:url" content={canonical}>
+    <meta property="og:title" content={seo.title}>
+    <meta property="og:description" content={seo.description}>
+    <meta property="og:image" content={image}>
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:site_name" content="Таксимания">
+    <link rel="icon" href={sitePath("/assets/img/favicon.png")} type="image/png">
+    <link rel="alternate icon" href={sitePath("/favicon.ico")} sizes="any">
+    <link rel="apple-touch-icon" href={sitePath("/apple-touch-icon.png")}>
+    <link rel="preload" href={cyrillic} as="font" type="font/woff2" crossorigin>
+    {schema.length > 0 && <script is:inline type="application/ld+json" set:html={linkedData} />}
+    {release && indexable && deployment.metrikaId && <Metrika id={deployment.metrikaId} />}
+  </head>
+  <body data-offer-format={vars.offer_format}>
+    <Sprite />
+    <Header vars={vars} />
+    <slot />
+    <Footer vars={vars} />
+    <Dialog />
+    <script>
+      import "../scripts/site.js";
+    </script>
+  </body>
+</html>

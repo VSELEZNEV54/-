@@ -1,0 +1,17 @@
+---
+import { deployment } from "../lib/deployment.js";
+import { sitePath } from "../lib/site-path.js";
+const { film } = Astro.props.vars;
+---
+<div class="model-hero__media">
+  <picture aria-hidden="true">
+    {film.portraitPoster && <source media="(max-aspect-ratio: 3/4)" srcset={sitePath(film.portraitPoster)} width="540" height="960">}
+    <img src={sitePath(film.poster)} width="1280" height="720" alt="" fetchpriority="high">
+  </picture>
+  <video class="hero__loop" data-hero-loop data-src={sitePath(film.src)}
+    data-mobile-src={film.mobileSrc && sitePath(film.mobileSrc)}
+    data-portrait-src={film.portraitSrc && sitePath(film.portraitSrc)}
+    data-hero-autoplay={!deployment.release ? "" : undefined}
+    muted playsinline loop preload="none" tabindex="-1" aria-hidden="true"></video>
+</div>
+{deployment.release && <button class="hero-film-toggle" type="button" data-hero-film-toggle hidden>Смотреть видео</button>}

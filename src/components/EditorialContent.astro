@@ -1,0 +1,30 @@
+---
+import { render } from "astro:content";
+import ContentLinks from "./ContentLinks.astro";
+import { sitePath } from "../lib/site-path.js";
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const cover = entry.data.cover;
+const russianDate = new Intl.DateTimeFormat("ru-RU", { dateStyle: "long", timeZone: "UTC" });
+---
+<section class="section section--tight">
+  <div class="container">
+    <article class="editorial">
+      {cover && <>
+        <p class="text-muted">
+          <time datetime={entry.data.published}>{russianDate.format(new Date(entry.data.published))}</time>
+          {entry.data.updated && <> · Обновлено <time datetime={entry.data.updated}>{russianDate.format(new Date(entry.data.updated))}</time></>}
+        </p>
+        <img class="editorial__cover" src={sitePath(cover.src)} alt={cover.alt}
+          width={cover.width} height={cover.height} decoding="async" fetchpriority="high">
+      </>}
+      <div class="editorial__body">
+        <ContentLinks><Content /></ContentLinks>
+      </div>
+      {cover && <div class="hero__actions">
+        <a class="btn" href={sitePath("/arenda-avto/")}>Выбрать автомобиль</a>
+        <a class="btn btn--outline" href={sitePath("/blog")}>Все статьи</a>
+      </div>}
+    </article>
+  </div>
+</section>

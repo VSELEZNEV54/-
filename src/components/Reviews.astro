@@ -1,0 +1,71 @@
+---
+import Icon from "./Icon.astro";
+const { archive = false } = Astro.props;
+---
+<span class="legacy-anchor" id="otzivi" aria-hidden="true"></span>
+<section class="section reviews" id="reviews" aria-labelledby="reviews-title" data-slider>
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow" data-reveal>Отзывы</p>
+          <h2 class="h2" id="reviews-title" data-split>Водители <span class="tone">о&nbsp;Таксимании</span></h2>
+        </div>
+        <div class="rating" data-reveal style="--d:150">
+          <p class="rating__num">5.0</p>
+          <div>
+            <div class="rating__stars" aria-label="5 из 5"><Icon name="star" /><Icon name="star" /><Icon name="star" /><Icon name="star" /><Icon name="star" /></div>
+            <p class="rating__meta">Рейтинг на <a href="https://yandex.ru/maps/org/taksimaniya/178258624214/reviews/" target="_blank" rel="noopener">Яндекс Картах ↗</a></p>
+          </div>
+          <div class="slider__nav">
+            <button class="slider__btn" type="button" data-prev aria-label="Предыдущие отзывы"><Icon name="arrow-left" /></button>
+            <button class="slider__btn" type="button" data-next aria-label="Следующие отзывы"><Icon name="arrow" /></button>
+          </div>
+        </div>
+      </div>
+      <div class="slider" data-reveal>
+        <div class="slider__track">
+          <article class="review">
+            <div class="review__head"><span class="review__ava" aria-hidden="true">ВЕ</span><div><p class="review__name">Валентин Ермакович</p><p class="review__date">1 июня 2026</p></div></div>
+            <div class="rating__stars" aria-label="5 из 5"><Icon name="star" /><Icon name="star" /><Icon name="star" /><Icon name="star" /><Icon name="star" /></div>
+            <p class="review__text">Благодарю за предоставленный автомобиль. Менеджеров Маргариту и Виолетту — за вежливое общение: всё доходчиво объяснили, показали автомобили в наличии, помогли выбрать.</p>
+            <p class="review__foot"><a href="https://yandex.ru/maps/org/taksimaniya/178258624214/reviews/" target="_blank" rel="noopener">На Яндекс Картах <Icon name="arrow-ur" /></a></p>
+          </article>
+          <article class="review">
+            <div class="review__head"><span class="review__ava" aria-hidden="true">АК</span><div><p class="review__name">Антон Карачевцев</p><p class="review__date">2 июня 2026</p></div></div>
+            <div class="rating__stars" aria-label="5 из 5"><Icon name="star" /><Icon name="star" /><Icon name="star" /><Icon name="star" /><Icon name="star" /></div>
+            <p class="review__text">Хороший парк, быстро выдают авто, мелкие детали устраняют на месте, всё объяснили и показали. Забираю «Комфорт+».</p>
+            <p class="review__foot"><a href="https://yandex.ru/maps/org/taksimaniya/178258624214/reviews/" target="_blank" rel="noopener">На Яндекс Картах <Icon name="arrow-ur" /></a></p>
+          </article>
+          <article class="review">
+            <div class="review__head"><span class="review__ava" aria-hidden="true">РС</span><div><p class="review__name">Рамазан Саторов</p><p class="review__date">4 сентября 2026</p></div></div>
+            <div class="rating__stars" aria-label="5 из 5"><Icon name="star" /><Icon name="star" /><Icon name="star" /><Icon name="star" /><Icon name="star" /></div>
+            <p class="review__text">Получил хорошую машину, персонал адекватный, взял «Эконом» по выгодной цене, доволен.</p>
+            <p class="review__foot"><a href="https://yandex.ru/maps/org/taksimaniya/178258624214/reviews/" target="_blank" rel="noopener">На Яндекс Картах <Icon name="arrow-ur" /></a></p>
+          </article>
+          <article class="review">
+            <div class="review__head"><span class="review__ava" aria-hidden="true">ЭЮ</span><div><p class="review__name">Эльгиз Ю.</p><p class="review__date">21 сентября 2026</p></div></div>
+            <div class="rating__stars" aria-label="5 из 5"><Icon name="star" /><Icon name="star" /><Icon name="star" /><Icon name="star" /><Icon name="star" /></div>
+            <p class="review__text">Нравятся цены, условия аренды, отношение к клиенту — всё прозрачно и понятно. Могу рекомендовать другим.</p>
+            <p class="review__foot"><a href="https://yandex.ru/maps/org/taksimaniya/178258624214/reviews/" target="_blank" rel="noopener">На Яндекс Картах <Icon name="arrow-ur" /></a></p>
+          </article>
+          <article class="review">
+            <div class="review__head"><span class="review__ava" aria-hidden="true">АШ</span><div><p class="review__name">Андрей Шестаев</p><p class="review__date">27 апреля 2026</p></div></div>
+            <div class="rating__stars" aria-label="5 из 5"><Icon name="star" /><Icon name="star" /><Icon name="star" /><Icon name="star" /><Icon name="star" /></div>
+            <p class="review__text">Всегда можно договориться, отзывчивый коллектив, ремонт авто без проблем, хороший управляющий. Желаю процветания!</p>
+            <p class="review__foot"><a href="https://yandex.ru/maps/org/taksimaniya/178258624214/reviews/" target="_blank" rel="noopener">На Яндекс Картах <Icon name="arrow-ur" /></a></p>
+          </article>
+          <article class="review">
+            <div class="review__head"><span class="review__ava" aria-hidden="true">FS</span><div><p class="review__name">Farid S.</p><p class="review__date">1 июля 2026</p></div></div>
+            <div class="rating__stars" aria-label="5 из 5"><Icon name="star" /><Icon name="star" /><Icon name="star" /><Icon name="star" /><Icon name="star" /></div>
+            <p class="review__text">Отличный парк, большой выбор авто, отличный сервис, обслуживание на высшем уровне — рекомендую всем!</p>
+            <p class="review__foot"><a href="https://yandex.ru/maps/org/taksimaniya/178258624214/reviews/" target="_blank" rel="noopener">На Яндекс Картах <Icon name="arrow-ur" /></a></p>
+          </article>
+          {archive && <article class="review">
+            <div class="review__head"><div><p class="review__name">Отзыв водителя</p><p class="review__date"><time datetime="2026-01-09">9 января 2026</time></p></div></div>
+            <p class="review__text">Дружный коллектив поддержит всегда! Работая в «Таксимании», я чувствую себя в безопасности. Компания очень серьезно относится к проверке водителей и поддерживает безопасность как для нас, так и для наших пассажиров.</p>
+          </article>}
+        </div>
+        <div class="slider__progress" aria-hidden="true"><i></i></div>
+      </div>
+    </div>
+  </section>

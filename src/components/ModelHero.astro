@@ -1,0 +1,34 @@
+---
+import CarGallery from "./CarGallery.astro";
+import CarHeading from "./CarHeading.astro";
+import HeroMedia from "./HeroMedia.astro";
+import { localizeLinks, sitePath } from "../lib/site-path.js";
+const { vars } = Astro.props;
+---
+<section class="model-hero" aria-labelledby="model-title" data-hide-float>
+  <HeroMedia vars={vars} />
+  <div class="container model-hero__content">
+    <div class="model-hero__heading"><CarHeading vars={vars} /></div>
+    <div class="model-hero__offer">
+      <dl class="model-hero__terms" aria-label="Условия для водителя">
+        <Fragment set:html={localizeLinks(vars.model_tariff)} />
+        <Fragment set:html={localizeLinks(vars.hero_rates)} />
+        <div class="model-hero__driver"><dt>Требования к водителю</dt><dd><a href={sitePath("/pravila-arendy/#requirements")}>От 21 года · стаж от 3 лет</a></dd></div>
+      </dl>
+      <div class="model-hero__actions"><Fragment set:html={localizeLinks(vars.hero_actions)} /></div>
+    </div>
+  </div>
+</section>
+<section class="section section--tight model-overview" id="about-model" aria-labelledby="overview-title">
+  <div class="container">
+    <h2 class="h2" id="overview-title">О модели {vars.model_name}</h2>
+    <div class="detail model-summary">
+      <CarGallery vars={vars} />
+      <div class="detail__info">
+        <h3 class="h3">Характеристики</h3>
+        <dl class="detail__specs"><Fragment set:html={localizeLinks(vars.specs)} /></dl>
+        <Fragment set:html={localizeLinks(vars.offer_details)} />
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,33 @@
+---
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import Calculator from "../components/Calculator.astro";
+import Contacts from "../components/Contacts.astro";
+import EditorialContent from "../components/EditorialContent.astro";
+import Faq from "../components/Faq.astro";
+import Requirements from "../components/Requirements.astro";
+import Reviews from "../components/Reviews.astro";
+import { localizeLinks } from "../lib/site-path.js";
+const { vars } = Astro.props;
+---
+<main id="main">
+  <section class="page-hero" aria-labelledby="page-title" data-hide-float>
+    <div class="container">
+      <Breadcrumbs items={vars.seo.crumbs} />
+      <div class="page-hero__grid">
+        <div>
+          <p class="eyebrow">Таксимания</p>
+          <h1 class="h1" id="page-title">{vars.heading}</h1>
+          <p class="lead">{vars.intro}</p>
+        </div>
+        <div class="hero__actions"><Fragment set:html={localizeLinks(vars.cta)} /></div>
+      </div>
+    </div>
+  </section>
+  {vars.section === "rules" && <Requirements />}
+  <Fragment set:html={localizeLinks(vars.content)} />
+  {vars.section === "rules" && <Faq />}
+  {vars.section === "calculator" && <Calculator vars={vars} />}
+  {vars.section === "contacts" && <Contacts />}
+  {vars.section === "reviews" && <Reviews archive />}
+  {vars.entry && <EditorialContent entry={vars.entry} />}
+</main>

@@ -1,0 +1,36 @@
+---
+import Arrow from "./Arrow.astro";
+import Icon from "./Icon.astro";
+---
+<section class="section" id="requirements" aria-labelledby="req-title">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <p class="eyebrow" data-reveal>Водителям</p>
+          <h2 class="h2" id="req-title" data-split>Требования <span class="tone">и&nbsp;документы</span></h2>
+        </div>
+        <p class="sec-head__side" data-reveal style="--d:150">Проверьте, подходите ли вы. Если остались сомнения — позвоните, менеджер подскажет.</p>
+      </div>
+      <div class="req">
+        <div class="req__grid" data-stagger data-step="80">
+          <article class="req__card"><p class="req__big">21+</p><h3>Возраст от 21 года</h3><p>Работаем с водителями, достигшими 21 года.</p></article>
+          <article class="req__card"><p class="req__big">3 года</p><h3>Стаж вождения от 3 лет</h3><p>Опыт на дорогах помогает обеспечивать безопасность во время работы.</p></article>
+          <article class="req__card"><p class="req__big">РФ · РБ · KG</p><h3>Права России, Беларуси или Киргизии</h3><p>Водительское удостоверение, выданное в одной из этих стран.</p></article>
+          <article class="req__card"><p class="req__big">АРТ</p><h3>Сертификат КИС «АРТ»</h3><p>Комплексная информационная система «Аналитика работы такси».</p></article>
+          <article class="req__card req__card--wide"><p class="req__big"><Icon name="user" /></p><div><h3>Не передавать авто третьим лицам</h3><p>Передавать автомобиль другим людям без разрешения компании запрещено.</p></div></article>
+        </div>
+        <aside class="docs on-dark" data-reveal style="--d:150">
+          <p class="eyebrow">Для оформления</p>
+          <h3 class="h3">Документы, которые понадобятся</h3>
+          <ol class="docs__list">
+            <li><div><b>Водительское удостоверение</b></div></li>
+            <li><div><b>Паспорт</b><span>Иностранным гражданам — также регистрация</span></div></li>
+            <li><div><b>Сертификат КИС «АРТ»</b></div></li>
+            <li><div><b>СНИЛС</b></div></li>
+            <li><div><b>Справка об отсутствии судимости</b><span>Иностранным гражданам — справки РФ и страны гражданства</span></div></li>
+          </ol>
+          <div class="docs__foot"><button class="btn btn--light" type="button" data-enquiry data-heading="Задать вопрос менеджеру">Задать вопрос <Arrow /></button></div>
+        </aside>
+      </div>
+    </div>
+  </section>

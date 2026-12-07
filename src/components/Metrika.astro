@@ -1,0 +1,19 @@
+---
+const { id } = Astro.props;
+---
+<script define:vars={{ id }}>
+  window.addEventListener("load", () => {
+    if (window.ym) return;
+    const queue = [];
+    const ym = (...args) => queue.push(args);
+    ym.a = queue;
+    ym.l = Date.now();
+    window.ym = ym;
+    ym(id, "init", { trackLinks: true, accurateTrackBounce: true });
+
+    const tag = document.createElement("script");
+    tag.src = "https://mc.yandex.ru/metrika/tag.js";
+    tag.async = true;
+    document.head.append(tag);
+  }, { once: true });
+</script>

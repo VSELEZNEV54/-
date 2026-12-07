@@ -1,0 +1,44 @@
+---
+import { cars, carUrl } from "../data/cars.js";
+import { sitePath } from "../lib/site-path.js";
+
+const models = cars.filter(car => car.video);
+---
+<main id="main">
+  <section class="page-hero">
+    <div class="container">
+      <h1 class="h1">Видео автопарка</h1>
+      <p class="lead">Проезды в формате MP4 для компьютера и телефона.</p>
+    </div>
+  </section>
+  <section class="section section--tight" aria-label="Скачать видео">
+    <div class="container">
+      <ul class="downloads">
+        {models.map(car => (
+          <li class="downloads__row">
+            <a class="downloads__model" href={sitePath(carUrl(car))}>{car.name}</a>
+            <div class="downloads__links">
+              <a class="btn btn--sm btn--outline" href={sitePath(car.video.src)} download aria-label={`Скачать ${car.name} для компьютера, 16:9`}>16:9 для ПК</a>
+              <a class="btn btn--sm btn--outline" href={sitePath(car.video.portraitSrc)} download aria-label={`Скачать ${car.name} для телефона, 9:16`}>9:16 для телефона</a>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</main>
+
+<style>
+  .downloads { list-style: none; margin: 0; padding: 0; }
+  .downloads__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    padding-block: 16px;
+    border-bottom: 1px solid var(--line);
+  }
+  .downloads__model { font-size: 1.125rem; font-weight: 600; }
+  .downloads__links { display: flex; flex-wrap: wrap; gap: 8px; }
+</style>

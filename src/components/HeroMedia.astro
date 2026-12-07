@@ -1,0 +1,10 @@
+---
+import FilmMedia from "./FilmMedia.astro";
+import { sitePath } from "../lib/site-path.js";
+const { vars } = Astro.props;
+---
+{vars.film
+  ? <FilmMedia vars={vars} />
+  : <div class="model-hero__media model-hero__media--photo" aria-hidden="true">
+      <img src={sitePath(vars.hero_photo)} alt="" fetchpriority="high">
+    </div>}

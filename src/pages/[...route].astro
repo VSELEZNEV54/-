@@ -1,0 +1,40 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import Home from "../views/Home.astro";
+import Rental from "../views/Rental.astro";
+import Buyout from "../views/Buyout.astro";
+import Tariff from "../views/Tariff.astro";
+import Model from "../views/Model.astro";
+import Information from "../views/Information.astro";
+import Downloads from "../views/Downloads.astro";
+import { pages } from "../lib/pages.js";
+import { legacyRedirect, redirects } from "../lib/legacy.js";
+import { sitePath } from "../lib/site-path.js";
+
+export function getStaticPaths() {
+  const params = route => ({ route: route.replace(/^\/|\/$/g, "") || undefined });
+  const content = Array.from(pages, ([route, page]) => ({ params: params(route), props: { route, page, to: null } }));
+  const aliases = Object.entries(redirects).filter(([route]) => !route.endsWith(".html")).map(([route, to]) => {
+    if (!pages.has(to)) throw new Error(`Адрес перенаправления отсутствует: ${route} → ${to}`);
+    return { params: params(route), props: { route, page: null, to } };
+  });
+  return [...content, ...aliases];
+}
+
+const { route, page, to } = Astro.props;
+const views = { index: Home, avtopark: Rental, buyout: Buyout, tariff: Tariff, model: Model, information: Information, downloads: Downloads };
+const View = page && views[page.view];
+---
+{page && View ? (
+  <SiteLayout route={route} vars={page.vars}><View vars={page.vars} /></SiteLayout>
+) : (
+  <html lang="ru">
+    <head>
+      <meta charset="utf-8">
+      <meta name="robots" content="noindex, follow">
+      <title>Новый адрес страницы — Таксимания</title>
+      <script is:inline set:html={legacyRedirect(route, sitePath(to), sitePath("/"))} />
+    </head>
+    <body><p><a href={sitePath(to)}>Перейти на новый адрес</a></p></body>
+  </html>
+)}

@@ -1,0 +1,22 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import { pages } from "../lib/pages.js";
+import { sitePath } from "../lib/site-path.js";
+
+const home = pages.get("/").vars;
+const vars = { ...home, seo: { ...home.seo, title: "Страница не найдена — Таксимания", description: "Откройте каталог аренды или выкупа автомобилей Таксимании." } };
+---
+<SiteLayout route="/404.html" vars={vars} indexable={false}>
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <h1 class="h1">Страница не найдена</h1>
+        <p class="lead">Выберите автомобиль в каталоге или вернитесь на главную.</p>
+        <div class="hero__actions" style="margin-top:24px">
+          <a class="btn" href={sitePath("/arenda-avto/")}>Открыть каталог</a>
+          <a class="btn btn--outline" href={sitePath("/")}>На главную</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</SiteLayout>
