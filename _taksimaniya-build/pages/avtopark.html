@@ -10,7 +10,7 @@
 <main id="main">
 
   <!-- ============ PAGE HERO ============ -->
-  <section class="model-hero fleet-hero" aria-labelledby="page-title" data-hide-float>
+  <section class="model-hero fleet-hero" aria-labelledby="page-title">
     {{> model-media}}
     <div class="container model-hero__content">
       <div>
@@ -23,16 +23,13 @@
       </div>
     </div>
   </section>
-  <section class="fleet-classes" aria-label="Условия парка и выбор тарифа">
+  <section class="fleet-classes" aria-label="Условия парка">
     <div class="container">
       <ul class="page-hero__stats">
         <li class="stat stat--orange"><b>1 600 ₽</b><span>минимальная цена аренды в сутки</span></li>
         <li class="stat"><b>0 ₽</b><span>залог за автомобиль</span></li>
         <li class="stat"><b>10 мин</b><span>решение по выдаче авто</span></li>
       </ul>
-      <div class="class-strip" data-stagger data-step="70" role="group" aria-label="Выбор тарифа">
-        {{rental_classes}}
-      </div>
     </div>
   </section>
 

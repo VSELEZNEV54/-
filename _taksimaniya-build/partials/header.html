@@ -2,14 +2,14 @@
 <header class="header">
   <div class="container">
     <div class="header__bar">
-      <a class="logo" href="/" aria-label="Таксимания — на главную">
+      <a class="logo" href="/" aria-label="Таксимания — официальный таксопарк в Москве с опытом 10 лет. На главную">
         <img src="assets/img/logo.webp" alt="" width="135" height="212">
-        <span class="logo__text"><span class="logo__name">Таксимания</span><span class="logo__sub">Аренда авто под такси</span></span>
+        <span class="logo__descriptor">Официальный таксопарк в Москве с опытом 10&nbsp;лет</span>
       </a>
       <nav class="nav" aria-label="Основная навигация">
         <div class="nav__item" data-mega>
-          <a class="nav__link" href="/arenda-avto/" data-mega-trigger aria-haspopup="true" aria-expanded="false"{{cur:rent}}>Аренда авто {{i:chevron}}</a>
-          <div class="mega" id="mega-park">
+          <a class="nav__link" href="/arenda-avto/" data-mega-trigger aria-controls="mega-park" aria-expanded="false"{{cur:rent}}>Аренда авто {{i:chevron}}</a>
+          <div class="mega" id="mega-park" inert>
             <div class="mega__col">
               <p class="mega__title">Тарифы</p>
               <a class="mega__link" href="{{url:econom}}">Эконом <small>от {{price:econom}} ₽</small></a>
@@ -31,31 +31,26 @@
           </div>
         </div>
         <a class="nav__link" href="/vykup-avto/"{{cur:buyout}}>Выкуп авто</a>
-        <a class="nav__link" href="/pravila-arendy/"{{cur:rules}}>Правила аренды</a>
-        <a class="nav__link" href="/ceny/"{{cur:prices}}>Цены и заработок</a>
-        <div class="nav__item" data-mega>
-          <a class="nav__link" href="/o-kompanii/" data-mega-trigger aria-haspopup="true" aria-expanded="false"{{cur:company}}>О компании {{i:chevron}}</a>
-          <div class="mega" id="mega-company">
-            <div class="mega__col"><a class="mega__link" href="/otzyvy/">Отзывы {{i:arrow}}</a></div>
-            <div class="mega__col"><a class="mega__link" href="/stati/">Статьи {{i:arrow}}</a></div>
-            <div class="mega__col"><a class="mega__link" href="/kontakty/">Контакты {{i:arrow}}</a></div>
-          </div>
-        </div>
+        <a class="nav__link" href="/ceny/#calc"{{cur:prices}}>Калькулятор</a>
+        <a class="nav__link" href="/o-kompanii/"{{cur:company}}>О компании</a>
+        <a class="nav__link" href="/otzyvy/"{{cur:reviews}}>Отзывы</a>
+        <a class="nav__link" href="/stati/"{{cur:articles}}>Блог</a>
+        <a class="nav__link" href="/kontakty/"{{cur:contacts}}>Контакты</a>
       </nav>
       <div class="header__right">
         <div class="header__phone"><a href="tel:+74950851616">+7 (495) 085-16-16</a><span>Работаем&nbsp;круглосуточно</span></div>
-        <button class="btn btn--sm header__cta" type="button" data-enquiry><span class="header__cta-long">Оставить заявку</span><span class="header__cta-short">Заявка</span> {{i:arrow-ur}}</button>
+        <button class="btn btn--sm header__cta" type="button" data-enquiry data-enquiry-short><span class="header__cta-long">Оставить заявку</span><span class="header__cta-short">Заявка</span> {{i:arrow-ur}}</button>
         <button class="icon-btn burger" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Открыть меню">{{i:menu}}</button>
       </div>
     </div>
   </div>
 </header>
 
-<div class="mobile-menu" id="mobile-menu" aria-hidden="true" aria-label="Меню" role="dialog" aria-modal="true">
+<div class="mobile-menu" id="mobile-menu" inert aria-hidden="true" aria-label="Меню" role="dialog" aria-modal="true">
   <div class="mobile-menu__top">
-    <a class="logo" href="/" aria-label="Таксимания — на главную">
+    <a class="logo" href="/" aria-label="Таксимания — официальный таксопарк в Москве с опытом 10 лет. На главную">
       <img src="assets/img/logo.webp" alt="" width="135" height="212">
-      <span class="logo__text"><span class="logo__name">Таксимания</span><span class="logo__sub">Аренда авто под такси</span></span>
+      <span class="logo__descriptor">Официальный таксопарк в Москве с опытом 10&nbsp;лет</span>
     </a>
     <button class="icon-btn" type="button" data-menu-close aria-label="Закрыть меню">{{i:close}}</button>
   </div>
@@ -65,16 +60,15 @@
       <a href="{{url:econom}}">Эконом</a><a href="{{url:comfort}}">Комфорт</a><a href="{{url:comfort-plus}}">Комфорт+</a><a href="{{url:business}}">Бизнес</a>
     </div>
     <a href="/vykup-avto/"{{cur:buyout}}>Выкуп авто {{i:arrow}}</a>
-    <a href="/pravila-arendy/"{{cur:rules}}>Правила аренды {{i:arrow}}</a>
-    <a href="/ceny/"{{cur:prices}}>Цены и заработок {{i:arrow}}</a>
-    <a href="/o-kompanii/"{{cur:company}}>О компании {{i:arrow}}</a>
+    <a href="/ceny/#calc"{{cur:prices}}>Калькулятор {{i:arrow}}</a>
     <a href="/otzyvy/"{{cur:reviews}}>Отзывы {{i:arrow}}</a>
-    <a href="/stati/"{{cur:articles}}>Статьи {{i:arrow}}</a>
+    <a href="/stati/"{{cur:articles}}>Блог {{i:arrow}}</a>
     <a href="/kontakty/"{{cur:contacts}}>Контакты {{i:arrow}}</a>
+    <a href="/o-kompanii/"{{cur:company}}>О компании {{i:arrow}}</a>
   </nav>
   <div class="mobile-menu__foot">
     <a class="phone-big" href="tel:+74950851616">+7 (495) 085-16-16</a>
     <span class="text-muted">Работаем круглосуточно · Загородное шоссе, 1к2с10</span>
-    <button class="btn btn--block" type="button" data-enquiry>Оставить заявку {{arrow}}</button>
+    <button class="btn btn--block" type="button" data-enquiry data-enquiry-short>Оставить заявку {{arrow}}</button>
   </div>
 </div>

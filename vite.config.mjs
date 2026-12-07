@@ -1,6 +1,7 @@
 import { execFileSync } from "node:child_process";
 import path from "node:path";
 import { defineConfig } from "vite";
+import { renderReview } from "./_taksimaniya-build/review.mjs";
 
 const site = path.join(import.meta.dirname, "taksimaniya-demo");
 const templates = path.join(import.meta.dirname, "_taksimaniya-build");
@@ -19,6 +20,11 @@ export default defineConfig({
     name: "taximania-preview",
     configureServer(server) {
       buildPages();
+      server.middlewares.use("/__review", (req, res, next) => {
+        if (!["GET", "HEAD"].includes(req.method) || req.url.split("?")[0] !== "/") return next();
+        res.setHeader("Content-Type", "text/html; charset=utf-8");
+        res.end(req.method === "HEAD" ? undefined : renderReview(site));
+      });
       server.watcher.add(templates);
       server.watcher.on("all", (event, file) => {
         if (!["add", "change", "unlink"].includes(event)) return;

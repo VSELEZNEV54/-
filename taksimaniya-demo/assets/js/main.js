@@ -28,6 +28,7 @@
   addEventListener("resize", onScroll);
 
   const plansFor = window.TAXI_PLANS;
+  const earnings = window.TAXI_EARNINGS;
 
   function bestOffer(tariff, format) {
     let best = null;
@@ -37,13 +38,6 @@
       }
     }
     return best;
-  }
-
-  function earnings(tariff, plan, days, hours) {
-    const gross = CLASSES[tariff].hour * hours * days;
-    const weekly = plan.daily * 7;
-    const nextWeek = (plan.laterDaily || plan.daily) * 7;
-    return { gross, weekly, net: gross - weekly, month: gross * 4.3 - weekly - nextWeek * 3.3 };
   }
 
   function setRangeFill(range) {
@@ -66,51 +60,79 @@
   /* ---------- Mega menu ---------- */
   $$("[data-mega]").forEach(item => {
     const trigger = $("[data-mega-trigger]", item);
+    const menu = $(".mega", item);
+    const pointerHover = matchMedia("(hover: hover) and (pointer: fine)");
     let timer;
-    const set = v => { item.classList.toggle("is-open", v); trigger && trigger.setAttribute("aria-expanded", String(v)); };
-    const canHover = () => matchMedia("(hover: hover)").matches;
-    item.addEventListener("mouseenter", () => { if (!canHover()) return; clearTimeout(timer); set(true); });
-    item.addEventListener("mouseleave", () => { timer = setTimeout(() => set(false), 180); });
-    item.addEventListener("focusin", () => set(true));
-    item.addEventListener("focusout", e => { if (!item.contains(e.relatedTarget)) set(false); });
+
+    function setOpen(open, instant = false) {
+      clearTimeout(timer);
+      item.toggleAttribute("data-instant", instant);
+      item.classList.toggle("is-open", open);
+      trigger.setAttribute("aria-expanded", String(open));
+      menu.inert = !open;
+    }
+
+    item.addEventListener("mouseenter", () => {
+      if (pointerHover.matches) setOpen(true);
+    });
+    item.addEventListener("mouseleave", () => {
+      if (!pointerHover.matches || menu.contains(document.activeElement)) return;
+      timer = setTimeout(() => setOpen(false), 140);
+    });
+    item.addEventListener("focusin", e => setOpen(true, e.target.matches(":focus-visible")));
+    item.addEventListener("focusout", e => {
+      if (!item.contains(e.relatedTarget)) setOpen(false, e.target.matches(":focus-visible"));
+    });
+    trigger.addEventListener("keydown", e => {
+      if (e.key !== "ArrowDown") return;
+      e.preventDefault();
+      setOpen(true, true);
+      $("a[href]", menu)?.focus();
+    });
     document.addEventListener("keydown", e => {
-      if (e.key === "Escape" && item.classList.contains("is-open")) { set(false); trigger && trigger.focus(); }
+      if (e.key !== "Escape" || !item.classList.contains("is-open")) return;
+      if (item.contains(document.activeElement)) trigger.focus();
+      setOpen(false, true);
     });
   });
 
   /* ---------- Mobile menu ---------- */
   const burger = $(".burger");
   const mobile = $("#mobile-menu");
-  const setMenu = (open, returnFocus = true) => {
-    if (!mobile) return;
+  function setMenu(open, instant = false) {
+    mobile.toggleAttribute("data-instant", instant);
+    if (!open) burger.focus({ preventScroll: true });
+    mobile.inert = !open;
     mobile.classList.toggle("is-open", open);
     mobile.setAttribute("aria-hidden", String(!open));
-    burger && burger.setAttribute("aria-expanded", String(open));
+    burger.setAttribute("aria-expanded", String(open));
     root.classList.toggle("lock", open);
-    if (open) setTimeout(() => { const f = $("[data-menu-close]", mobile); f && f.focus(); }, 60);
-    else if (returnFocus && burger) burger.focus();
-  };
-  burger && burger.addEventListener("click", () => setMenu(true));
-  if (mobile) {
+    if (open) $("[data-menu-close]", mobile).focus({ preventScroll: true });
+  }
+
+  if (mobile && burger) {
+    burger.addEventListener("click", e => setMenu(true, e.detail === 0));
     mobile.addEventListener("click", e => {
-      if (e.target.closest("[data-menu-close]")) setMenu(false);
-      else if (e.target.closest("a[href]")) setMenu(false, false);
+      if (e.target.closest("[data-menu-close], a[href]")) setMenu(false, e.detail === 0);
     });
     mobile.addEventListener("keydown", e => {
-      if (e.key === "Escape") setMenu(false);
+      if (e.key === "Escape") setMenu(false, true);
       if (e.key !== "Tab") return;
       const f = $$("a[href], button:not([disabled])", mobile);
       if (!f.length) return;
       if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
       else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
     });
-    matchMedia("(min-width: 1141px)").addEventListener("change", e => { if (e.matches && mobile.classList.contains("is-open")) setMenu(false, false); });
+    matchMedia("(min-width: 1141px)").addEventListener("change", e => {
+      if (e.matches && mobile.classList.contains("is-open")) setMenu(false, true);
+    });
   }
 
   /* ---------- Inline films ---------- */
   function setupLoop(video) {
     const canAnimate = matchMedia("(prefers-reduced-motion: no-preference)");
-    const mobileFilm = matchMedia("(max-width: 760px)");
+    const isHomeFilm = Boolean(video.closest(".home-hero"));
+    const mobileFilm = matchMedia(isHomeFilm ? "(max-width: 760px) and (orientation: portrait)" : "(max-width: 760px)");
     const portraitFilm = video.dataset.portraitSrc && matchMedia("(max-aspect-ratio: 3/4)");
     let inView = !("IntersectionObserver" in window);
 
@@ -123,7 +145,7 @@
       }
       let source = video.dataset.src;
       if (mobileFilm.matches && video.dataset.mobileSrc) source = video.dataset.mobileSrc;
-      if (portraitFilm?.matches) source = video.dataset.portraitSrc;
+      if (portraitFilm?.matches && !(isHomeFilm && mobileFilm.matches)) source = video.dataset.portraitSrc;
       if (video.getAttribute("src") !== source) {
         video.classList.remove("is-ready");
         video.src = source;
@@ -149,25 +171,17 @@
   const heroLoop = $("[data-hero-loop]");
   if (heroLoop) setupLoop(heroLoop);
 
-  /* ---------- Dialog: sections and enquiries ---------- */
+  /* ---------- Enquiry dialog ---------- */
   const dlg = $("#dlg");
   let opener = null;
 
-  function showPanel(name) {
-    $$("[data-panel]", dlg).forEach(p => { p.hidden = p.dataset.panel !== name; });
-    const title = $(`[data-panel="${name}"] [data-title]`, dlg);
+  function openDialog(trigger, animate) {
+    opener = trigger;
+    dlg.toggleAttribute("data-motion", animate && !matchMedia("(prefers-reduced-motion: reduce)").matches);
+    dlg.showModal();
+    root.classList.add("lock");
     dlg.scrollTop = 0;
-    if (title) { dlg.setAttribute("aria-label", title.textContent); title.focus({ preventScroll: true }); }
-  }
-
-  function openDialog(trigger, panel) {
-    if (!dlg) return;
-    if (!dlg.open) {
-      opener = trigger;
-      dlg.showModal();
-      root.classList.add("lock");
-    }
-    showPanel(panel);
+    $("[data-title]", dlg).focus({ preventScroll: true });
   }
 
   function resetForms(scope) {
@@ -180,17 +194,9 @@
     });
   }
 
-  function setupSection(trigger) {
-    const name = (trigger.dataset.section || trigger.textContent).trim();
-    $("[data-section-title]", dlg).textContent = name;
-    $("[data-section-text]", dlg).textContent =
-      `Раздел «${name}» не входит в демо-макет. Он будет разработан на следующем этапе проекта вместе с остальными страницами сайта.`;
-  }
-
   let enquiryTrigger;
   function syncEnquiry() {
-    const panel = $('[data-panel="enquiry"]', dlg);
-    const form = $("form", panel);
+    const form = $("form", dlg);
     const select = form.elements.model;
     const fixedCar = byId(enquiryTrigger.dataset.car);
     const tariff = enquiryTrigger.dataset.tariff || fixedCar?.cls || "";
@@ -208,13 +214,11 @@
     form.elements.schedule.value = enquiryTrigger.dataset.schedule || "";
     form.elements.plan.value = plan?.key || "";
     const cls = CLASSES[form.elements.tariff.value];
-    const heading = $("[data-title]", panel);
+    const heading = $("[data-title]", dlg);
     if (car) heading.textContent = format === "rent" ? "Заявка на аренду" : "Заявка на выкуп";
     else if (cls) heading.textContent = `Заявка на тариф «${cls.name}»`;
     else heading.textContent = enquiryTrigger.dataset.heading || "Оставить заявку";
-    dlg.setAttribute("aria-label", heading.textContent);
-
-    const context = $("[data-context]", panel);
+    const context = $("[data-context]", dlg);
     context.replaceChildren();
     context.hidden = !cls && !car && !form.elements.schedule.value;
     if (context.hidden) return;
@@ -233,13 +237,16 @@
   }
 
   function setupEnquiry(trigger) {
-    const panel = $('[data-panel="enquiry"]', dlg);
-    resetForms(panel);
+    resetForms(dlg);
     enquiryTrigger = trigger;
     const car = byId(trigger.dataset.car);
     const format = trigger.dataset.format || document.body.dataset.offerFormat || (car && !car.rent ? "buyout" : "rent");
-    $("select[name=model]", panel).value = "";
-    $(`input[name=format][value="${format}"]`, panel).checked = true;
+    const short = trigger.hasAttribute("data-enquiry-short");
+    $("[data-enquiry-options]", dlg).hidden = short;
+    $("[data-enquiry-privacy]", dlg).hidden = !short;
+    $("input[name=agree]", dlg).disabled = short;
+    $("select[name=model]", dlg).value = "";
+    $(`input[name=format][value="${format}"]`, dlg).checked = true;
     syncEnquiry();
   }
 
@@ -272,30 +279,28 @@
 
   if (dlg) {
     document.addEventListener("click", e => {
-      const sec = e.target.closest("[data-section]");
-      if (sec) {
-        e.preventDefault();
-        if (mobile && mobile.classList.contains("is-open")) setMenu(false, false);
-        setupSection(sec); openDialog(sec, "section"); return;
-      }
       const enq = e.target.closest("[data-enquiry]");
       if (enq) {
         e.preventDefault();
         const inMenu = mobile?.classList.contains("is-open");
-        if (inMenu) setMenu(false, false);
+        const keyboard = e.detail === 0;
+        if (inMenu) setMenu(false, keyboard);
         setupEnquiry(enq);
-        openDialog(inMenu ? burger : enq, "enquiry");
+        openDialog(inMenu ? burger : enq, !keyboard);
       }
     });
     dlg.addEventListener("click", e => {
-      if (e.target === dlg || e.target.closest("[data-close]")) dlg.close();
+      if (e.target !== dlg && !e.target.closest("[data-close]")) return;
+      if (e.detail === 0) dlg.removeAttribute("data-motion");
+      dlg.close();
     });
+    dlg.addEventListener("cancel", () => dlg.removeAttribute("data-motion"));
     dlg.addEventListener("change", e => {
       if (e.target.matches('input[name="format"], select[name="model"]')) syncEnquiry();
     });
     dlg.addEventListener("close", () => {
+      if (dlg.open) return;
       root.classList.remove("lock");
-      resetForms(dlg);
       if (opener && opener.isConnected) opener.focus({ preventScroll: true });
       opener = null;
     });
@@ -334,7 +339,7 @@
 
   function validate(form) {
     let firstBad = null;
-    $$("[required]", form).forEach(el => {
+    $$("[required]:not(:disabled)", form).forEach(el => {
       let ok = true;
       if (el.type === "checkbox") ok = el.checked;
       else if (el.type === "tel") ok = el.value.replace(/\D/g, "").length === 11;
@@ -362,17 +367,24 @@
     const again = e.target.closest("[data-form-again]");
     if (!again) return;
     const box = again.closest("[data-form-box]");
-    $("[data-success]", box).hidden = true;
-    const f = $("form", box); f.hidden = false; $("input", f).focus();
+    resetForms(box);
+    $("input:not([type=hidden])", box).focus();
   });
-  $$("form[data-demo-form]").filter(form => !dlg?.contains(form)).forEach(form => {
-    const select = form.elements.model;
-    const refresh = () => fillModels(select, CARS.filter(car =>
-      plansFor(car).some(plan => plan.format === form.elements.format.value)), select.value);
-    form.addEventListener("change", e => { if (e.target.name === "format") refresh(); });
-    form.addEventListener("reset", () => queueMicrotask(refresh));
-    refresh();
-  });
+
+  /* ---------- Keep the last three words together when they fit ---------- */
+  function keepTextTail(paragraph) {
+    const tail = paragraph.lastChild;
+    if (tail?.nodeType !== Node.TEXT_NODE) return;
+    const words = Array.from(tail.data.matchAll(/\S*[\p{L}\p{N}]\S*/gu));
+    if (words.length < 3) return;
+    const start = words.at(-3).index;
+    if (start === 0 && tail === paragraph.firstChild) return;
+    const phrase = document.createElement("span");
+    phrase.className = "prose-tail";
+    phrase.append(tail.splitText(start));
+    paragraph.append(phrase);
+  }
+  $$("p:not(.eyebrow), .sec-head__side").forEach(keepTextTail);
 
   /* ---------- Split headings into words ---------- */
   function splitWords(el) {
@@ -417,16 +429,17 @@
   /* ---------- Count-up numbers ---------- */
   const counters = $$("[data-count]");
   if (!reduce && "IntersectionObserver" in window) {
-    const fmtNum = (v, dec) => dec ? v.toFixed(dec).replace(".", ",") : money(v);
+    const fmtNum = (v, dec, separator) => dec ? v.toFixed(dec).replace(".", separator) : money(v);
     const cio = new IntersectionObserver(entries => {
       entries.forEach(en => {
         if (!en.isIntersecting) return;
         cio.unobserve(en.target);
         const el = en.target, end = parseFloat(el.dataset.count), dec = +(el.dataset.decimals || 0);
+        const separator = el.dataset.decimalSeparator || ",";
         const t0 = performance.now(), dur = 1600;
         const tick = now => {
           const p = clamp((now - t0) / dur, 0, 1), e = 1 - Math.pow(2, -10 * p);
-          el.textContent = fmtNum(p === 1 ? end : end * e, dec);
+          el.textContent = fmtNum(p === 1 ? end : end * e, dec, separator);
           if (p < 1) requestAnimationFrame(tick);
         };
         requestAnimationFrame(tick);
@@ -451,21 +464,7 @@
   /* ---------- Sliders ---------- */
   $$("[data-slider]").forEach(sl => {
     const track = $(".slider__track", sl);
-    const prev = $("[data-prev]", sl), next = $("[data-next]", sl), bar = $(".slider__progress i", sl);
     if (!track) return;
-    const step = () => { const it = track.children[0]; return it ? it.getBoundingClientRect().width + 16 : 320; };
-    prev && prev.addEventListener("click", () => track.scrollBy({ left: -step(), behavior: reduce ? "auto" : "smooth" }));
-    next && next.addEventListener("click", () => track.scrollBy({ left: step(), behavior: reduce ? "auto" : "smooth" }));
-    const upd = () => {
-      const max = track.scrollWidth - track.clientWidth;
-      const vis = track.clientWidth / track.scrollWidth;
-      const p = max > 0 ? track.scrollLeft / max : 0;
-      if (bar) { bar.style.width = `${vis * 100}%`; bar.style.transform = `translateX(${p * (1 / vis - 1) * 100}%)`; }
-      if (prev) prev.disabled = track.scrollLeft <= 2;
-      if (next) next.disabled = track.scrollLeft >= max - 2;
-    };
-    track.addEventListener("scroll", upd, { passive: true });
-    addEventListener("resize", upd); upd();
     // drag to scroll with mouse
     let down = false, sx = 0, sl0 = 0, moved = false;
     track.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse") return; down = true; moved = false; sx = e.clientX; sl0 = track.scrollLeft; });
@@ -545,24 +544,24 @@
     const cta = $("[data-calc-cta]", calc);
     let tariff = car?.cls || "comfort";
     function update() {
-      const plan = car ? plansFor(car).find(p => p.key === choice.value) : (bestOffer(tariff, "rent") || bestOffer(tariff, "buyout")).plan;
-      const total = earnings(tariff, plan, Number(days.value), Number(hours.value));
+      const plan = car ? plansFor(car).find(p => p.key === choice.value) : null;
       for (const [key, value] of Object.entries({
-        days: days.value, hours: hours.value, gross: `${money(total.gross)} ₽`, rent: `− ${money(total.weekly)} ₽`,
-        month: `≈ ${money(total.month)} ₽`, net: money(total.net), tariff: CLASSES[tariff].name
+        days: days.value, hours: hours.value, tariff: CLASSES[tariff].name,
+        shift: `${money(earnings(tariff, 1, Number(hours.value)))} ₽`,
+        week: money(earnings(tariff, Number(days.value), Number(hours.value)))
       })) $(`[data-out="${key}"]`, calc).textContent = value;
       buttons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.tariff === tariff)));
       [days, hours].forEach(setRangeFill);
       cta.dataset.tariff = tariff;
-      cta.dataset.format = plan.format;
+      cta.dataset.format = plan?.format || "rent";
       cta.dataset.schedule = `${days.value} ${plural(+days.value, ["смена", "смены", "смен"])} в неделю по ${hours.value} ч`;
-      if (car) cta.dataset.plan = plan.key;
-      $("[data-calc-label]", cta).textContent = car
-        ? `Заявка на ${plan.format === "rent" ? "аренду" : "выкуп"}`
-        : `Оставить заявку на тариф «${CLASSES[tariff].name}»`;
+      if (plan) {
+        cta.dataset.plan = plan.key;
+        $("[data-calc-label]", cta).textContent = plan.format === "rent" ? "Заявка на аренду" : "Заявка на выкуп";
+      }
     }
     buttons.forEach(button => button.addEventListener("click", () => { tariff = button.dataset.tariff; update(); }));
-    [days, hours].forEach(range => range.addEventListener("input", update));
+    [days, hours].forEach(input => input.addEventListener("input", update));
     choice?.addEventListener("change", update);
     update();
   }
@@ -570,13 +569,23 @@
   /* ---------- Подбор по формату, тарифу и графику ---------- */
   const quiz = $("[data-quiz]");
   if (quiz) {
+    const intro = $("[data-quiz-intro]", quiz);
+    const start = $("[data-quiz-start]", intro);
     const form = $("[data-quiz-form]", quiz);
     const steps = $$("[data-quiz-step]", form);
     const result = $("[data-quiz-result]", quiz);
-    const apply = $("[data-quiz-apply]", result);
+    const contact = $("form[data-demo-form]", result);
+    const photo = $("[data-quiz-photo]", quiz);
     const days = form.elements.days;
     const tariffs = $$('input[name="tariff"]', form);
     let step = 0;
+    const showCar = car => {
+      const image = $("img", photo);
+      image.src = siteUrl(car.img[0]);
+      image.alt = `${car.name} из парка Таксимании`;
+      $("figcaption strong", photo).textContent = car.name;
+      $("figcaption span", photo).textContent = `Тариф «${CLASSES[car.cls].name}»`;
+    };
     const updateClasses = () => {
       for (const radio of tariffs) {
         radio.disabled = !bestOffer(radio.value, form.elements.format.value);
@@ -584,8 +593,9 @@
       }
       if (!tariffs.some(radio => radio.checked && !radio.disabled)) tariffs.find(radio => !radio.disabled).checked = true;
     };
-    const go = (next, focus = true) => {
+    const go = next => {
       step = next;
+      intro.hidden = true;
       form.hidden = false;
       result.hidden = true;
       steps.forEach((panel, i) => { panel.hidden = i !== step; });
@@ -593,7 +603,7 @@
       $("progress", form).value = step + 1;
       $("[data-quiz-back]", form).hidden = step === 0;
       $("[data-quiz-next]", form).textContent = step === 2 ? "Подобрать машину" : "Далее";
-      if (focus) $("legend", steps[step]).focus({ preventScroll: true });
+      $("legend", steps[step]).focus({ preventScroll: true });
     };
     days.addEventListener("input", () => {
       $("[data-quiz-days]", form).textContent = days.value;
@@ -605,70 +615,225 @@
       if (step < 2) { go(step + 1); return; }
       const tariff = form.elements.tariff.value, format = form.elements.format.value;
       const { car, plan } = bestOffer(tariff, format);
-      const totals = earnings(tariff, plan, Number(days.value), 10);
+      const total = earnings(tariff, Number(days.value), 10);
       const schedule = `${days.value} ${plural(+days.value, ["смена", "смены", "смен"])} в неделю по 10 ч`;
       $("[data-quiz-name]", result).textContent = car.name;
-      $("[data-quiz-summary]", result).textContent = `${CLASSES[tariff].name} · ${plan.label}. ${schedule}.`;
+      const summary = $("[data-quiz-summary]", result);
+      summary.textContent = `${CLASSES[tariff].name} · ${plan.label}. ${schedule}.`;
+      keepTextTail(summary);
       $("[data-quiz-price]", result).textContent = `${money(plan.daily)} ₽`;
-      $("[data-quiz-income]", result).textContent = `≈ ${money(totals.net)} ₽`;
-      $("[data-quiz-model]", result).href = siteUrl(window.TAXI_MODEL_URL(car, format));
-      Object.assign(apply.dataset, { car: car.id, tariff, format, plan: plan.key, schedule });
+      $("[data-quiz-income]", result).textContent = `≈ ${money(total)} ₽`;
+      resetForms(result);
+      for (const [name, value] of Object.entries({ model: car.id, tariff, format, plan: plan.key, schedule })) {
+        contact.elements[name].value = value;
+      }
+      showCar(car);
       form.hidden = true;
       result.hidden = false;
       $("[data-quiz-name]", result).focus({ preventScroll: true });
     });
     $("[data-quiz-back]", quiz).addEventListener("click", () => go(step - 1));
-    $("[data-quiz-edit]", result).addEventListener("click", () => go(0));
-    go(0, false);
+    $("[data-quiz-edit]", result).addEventListener("click", () => {
+      showCar(byId(photo.dataset.quizPhoto));
+      go(0);
+    });
+    start.hidden = false;
+    start.addEventListener("click", () => go(0));
   }
 
-
-  /* ---------- Pinned horizontal steps ---------- */
-  const steps = $(".steps");
-  if (steps) {
-    const pin = $(".steps__pin", steps), track = $(".steps__track", steps), big = $(".steps__big", steps);
-    let dist = 0, bigDist = 0, pinned = false;
-    const setup = () => {
-      pinned = innerWidth > 1140 && innerHeight > 620 && !reduce;
-      steps.classList.toggle("is-pinned", pinned);
-      steps.style.setProperty("--track-x", "0px");
-      if (!pinned) { steps.style.removeProperty("--pin-h"); return; }
-      const pad = parseFloat(getComputedStyle(root).getPropertyValue("--pad")) || 40;
-      const r = track.getBoundingClientRect();
-      dist = Math.max(0, r.left + r.width - (innerWidth - pad));
-      bigDist = Math.max(0, big.scrollWidth - innerWidth + pad * 2) + innerWidth * .1;
-      steps.style.setProperty("--pin-h", `${innerHeight + dist * 1.1}px`);
-      upd();
-    };
-    const upd = () => {
-      if (!pinned) return;
-      const r = pin.getBoundingClientRect();
-      const total = r.height - innerHeight;
-      const p = total > 0 ? clamp(-r.top / total, 0, 1) : 0;
-      steps.style.setProperty("--track-x", `${-p * dist}px`);
-      steps.style.setProperty("--big-x", `${-p * bigDist}px`);
-      steps.style.setProperty("--p", p.toFixed(4));
-    };
-    scrollHandlers.push(upd);
-    let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(setup, 120); });
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(setup);
-    setup();
-  }
 
   /* ---------- Floating CTA ---------- */
   const float = $(".float-cta");
   if (float) {
+    const header = $(".header");
+    const heroAction = $("main > section:first-child .btn");
     const blockers = $$("[data-hide-float]");
-    const visible = new Set();
-    if ("IntersectionObserver" in window) {
-      const bio = new IntersectionObserver(es => { es.forEach(en => en.isIntersecting ? visible.add(en.target) : visible.delete(en.target)); onScroll(); });
-      blockers.forEach(b => bio.observe(b));
-    }
-    scrollHandlers.push(() => {
-      const show = scrollY > innerHeight * .75 && visible.size === 0;
+
+    function updateFloat() {
+      const headerBottom = header.getBoundingClientRect().bottom;
+      const heroActionPassed = heroAction
+        ? heroAction.getBoundingClientRect().bottom <= headerBottom
+        : scrollY >= headerBottom + 32;
+      const dockTop = innerHeight - float.offsetHeight - 24;
+      const dockBlocked = blockers.some(section => {
+        const box = section.getBoundingClientRect();
+        return box.top < innerHeight && box.bottom > dockTop;
+      });
+      const show = scrollY > 0 && heroActionPassed && !dockBlocked;
       float.classList.toggle("is-visible", show);
-      float.toggleAttribute("inert", !show);
+      float.inert = !show;
+    }
+
+    scrollHandlers.push(updateFloat);
+    onScroll();
+  }
+
+  /* ---------- Contact widget ---------- */
+  const contact = $("#contact-widget");
+  const contactLauncher = $("[data-contact-launcher]");
+  if (contact && contactLauncher) {
+    const homeHero = $(".home-hero");
+    const options = $("[data-contact-options]", contact);
+    const conversation = $("[data-contact-conversation]", contact);
+    const chatButton = $("[data-contact-chat]", contact);
+    const thread = $("[data-contact-thread]", contact);
+    const messages = $("[data-contact-messages]", contact);
+    const typing = $("[data-contact-typing]", contact);
+    const details = $("[data-contact-details]", contact);
+    const confirmation = $("[data-contact-confirmation]", contact);
+    const form = $("[data-contact-form]", contact);
+    const input = form.elements.message;
+    const send = $('button[type="submit"]', form);
+    const storageKey = "taximania.chat.preview";
+    const viewport = window.visualViewport;
+    const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+    let history = [], replyAfter = null, detailsSubmitted = false, reply;
+
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(storageKey));
+      const savedMessages = Array.isArray(saved) ? saved : saved?.messages;
+      if (Array.isArray(savedMessages)) history = savedMessages.filter(message => typeof message === "string").slice(-30);
+      if (history.length) {
+        replyAfter = Number.isInteger(saved?.replyAfter) ? clamp(saved.replyAfter, 0, history.length) : history.length;
+        detailsSubmitted = saved?.detailsSubmitted === true;
+      }
+    } catch { /* The chat can still be previewed if storage is unavailable. */ }
+
+    function saveConversation() {
+      try {
+        sessionStorage.setItem(storageKey, JSON.stringify({ messages: history, replyAfter, detailsSubmitted }));
+      } catch { /* The current conversation stays available until the page is closed. */ }
+    }
+
+    function addMessage(text, outgoing = false) {
+      const bubble = document.createElement("p");
+      bubble.className = "contact-chat__bubble";
+      if (outgoing) bubble.classList.add("contact-chat__bubble--outgoing");
+      bubble.textContent = text;
+      typing.before(bubble);
+      return bubble;
+    }
+
+    function showReply() {
+      reply = addMessage("Спасибо, записали ваш вопрос. Как к вам обращаться и на какой номер перезвонить?");
+      details.hidden = detailsSubmitted;
+      confirmation.hidden = !detailsSubmitted;
+    }
+
+    function scrollThread(toReply = false) {
+      if (conversation.hidden || !contact.open) return;
+      if (toReply && reply) {
+        thread.scrollTop += reply.getBoundingClientRect().top - thread.getBoundingClientRect().top - 12;
+      } else {
+        thread.scrollTop = thread.scrollHeight;
+      }
+    }
+
+    function setView(chat, animate = false) {
+      contact.toggleAttribute("data-chat-open", chat);
+      contact.toggleAttribute("data-view-motion", animate && !reduceMotion.matches);
+      contact.setAttribute("aria-labelledby", chat ? "contact-chat-title" : "contact-widget-title");
+      options.hidden = chat;
+      conversation.hidden = !chat;
+      if (chat) scrollThread(!details.hidden);
+    }
+
+    function syncPosition() {
+      if (!contact.open || !viewport) return;
+      const offset = Math.max(0, innerHeight - viewport.height - viewport.offsetTop);
+      contact.style.setProperty("--contact-keyboard-offset", offset + "px");
+    }
+
+    if (replyAfter === 0) showReply();
+    history.forEach((text, index) => {
+      addMessage(text, true);
+      if (index + 1 === replyAfter) showReply();
     });
+
+    function updateContactLauncher() {
+      contactLauncher.hidden = homeHero ? homeHero.getBoundingClientRect().bottom > 0 : scrollY <= 0;
+    }
+
+    scrollHandlers.push(updateContactLauncher);
+    updateContactLauncher();
+
+    contactLauncher.addEventListener("click", event => {
+      setView(false);
+      contact.toggleAttribute("data-motion", event.detail > 0 && !reduceMotion.matches);
+      contact.showModal();
+      root.classList.add("lock");
+      contactLauncher.setAttribute("aria-expanded", "true");
+      syncPosition();
+    });
+
+    chatButton.addEventListener("click", event => {
+      setView(true, event.detail > 0);
+      const target = matchMedia("(pointer: coarse)").matches ? $("#contact-chat-title") : input;
+      target.focus({ preventScroll: true });
+    });
+    $("[data-contact-back]", contact).addEventListener("click", event => {
+      setView(false, event.detail > 0);
+      chatButton.focus({ preventScroll: true });
+    });
+    contact.addEventListener("click", event => {
+      if (event.target !== contact && !event.target.closest("[data-contact-close]")) return;
+      if (event.detail === 0) contact.removeAttribute("data-motion");
+      contact.close();
+    });
+    contact.addEventListener("cancel", () => contact.removeAttribute("data-motion"));
+    contact.addEventListener("close", () => {
+      if (contact.open) return;
+      root.classList.remove("lock");
+      contactLauncher.setAttribute("aria-expanded", "false");
+      contactLauncher.focus({ preventScroll: true });
+    });
+
+    input.addEventListener("input", () => { send.disabled = !input.value.trim(); });
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      const message = input.value.trim().slice(0, input.maxLength);
+      if (!message) return;
+
+      history.push(message);
+      addMessage(message, true);
+      if (history.length > 30) {
+        history.shift();
+        $(".contact-chat__bubble--outgoing", messages).remove();
+        if (replyAfter !== null) replyAfter = Math.max(0, replyAfter - 1);
+      }
+      saveConversation();
+      input.value = "";
+      send.disabled = true;
+      input.focus({ preventScroll: true });
+
+      if (replyAfter === null && typing.hidden) {
+        typing.hidden = false;
+        setTimeout(() => {
+          typing.hidden = true;
+          replyAfter = history.length;
+          showReply();
+          saveConversation();
+          scrollThread(true);
+        }, 1200);
+      }
+      scrollThread();
+    });
+
+    details.addEventListener("submit", event => {
+      event.preventDefault();
+      if (detailsSubmitted || !validate(details)) return;
+
+      detailsSubmitted = true;
+      details.reset();
+      details.hidden = true;
+      confirmation.hidden = false;
+      saveConversation();
+      confirmation.focus({ preventScroll: true });
+      scrollThread();
+    });
+
+    viewport?.addEventListener("resize", syncPosition);
+    viewport?.addEventListener("scroll", syncPosition);
   }
 
   /* ---------- Фильтры и сортировка внутри выбранного тарифа ---------- */

@@ -2,118 +2,87 @@
 <html lang="ru">
 <head>
 {{> seo-head}}
+<link rel="stylesheet" href="assets/css/home-hero.css">
 </head>
 <body>
 {{> sprite}}
 {{> header}}
 
-<main id="main">
+<main class="home" id="main">
 
-  <section class="hero model-hero" aria-labelledby="hero-title" data-hide-float>
+  <section class="hero model-hero home-hero" aria-labelledby="hero-title">
     {{> film-media}}
     <div class="container model-hero__content">
-      <div>
-        <p class="hero__badge"><b>Яндекс Go</b> Официальный партнёр</p>
-        <h1 class="hero__title" id="hero-title">Аренда авто<br>под такси <span>в Москве</span></h1>
-      </div>
-      <div class="model-hero__offer hero__offer">
-        <p class="hero__lead">От 1 600 ₽ в сутки без залога. Выберите автомобиль для работы или оформите аренду с выкупом.</p>
-        <a class="btn" href="#park">Выбрать автомобиль {{arrow}}</a>
+      <div class="home-hero__intro">
+        <h1 class="hero__title" id="hero-title"><span>Аренда авто под такси</span> <span>в Москве</span> <span class="tone">от&nbsp;1600 рублей в сутки</span></h1>
+        <div class="home-hero__actions">
+          <button class="btn" type="button" data-enquiry data-enquiry-short data-heading="Стать водителем">Стать водителем {{arrow}}</button>
+        </div>
       </div>
     </div>
   </section>
-  <section class="hero__numbers" aria-label="Таксимания в цифрах" id="figures">
-    <ul class="container hero__facts">
-      <li><strong>1 000<span>+</span></strong><span>машин в автопарке</span></li>
-      <li><strong>10<span>+</span></strong><span>лет на рынке</span></li>
-      <li><strong>5.0<span aria-hidden="true">★</span></strong><a href="https://yandex.ru/maps/org/taksimaniya/178258624214/reviews/" target="_blank" rel="noopener">Безупречный рейтинг на Яндекс Картах {{i:arrow-ur}}</a></li>
-      <li><strong><span aria-hidden="true">≈</span><span class="sr-only">Около </span>2 500</strong><span>водителей работают с нами</span></li>
+
+  <section class="container home-figures" id="figures" aria-label="Таксимания в цифрах">
+    <ul class="home-figures__grid" data-stagger="fade" data-step="60">
+      <li>
+        <strong><span class="sr-only">13</span><span data-count="13" aria-hidden="true">13</span></strong>
+        <span>лет на рынке</span>
+      </li>
+      <li>
+        <strong><span class="sr-only">Больше 1 000</span><span aria-hidden="true"><span data-count="1000">1&nbsp;000</span>+</span></strong>
+        <span>машин в автопарке</span>
+      </li>
+      <li>
+        <strong><span class="sr-only">5 из 5</span><span data-count="5" data-decimals="1" data-decimal-separator="." aria-hidden="true">5.0</span></strong>
+        <span>Безупречная репутация</span>
+        <a href="https://yandex.ru/maps/org/taksimaniya/178258624214/reviews/" target="_blank" rel="noopener">500+ отзывов <span class="home-figures__review-source">на Яндекс <span class="home-figures__review-tail">Картах {{i:arrow-ur}}</span></span></a>
+      </li>
+      <li class="home-figures__partner">
+        <img src="assets/img/yandex-partner.webp" alt="Яндекс Go Такси" width="505" height="78">
+        <span>Официальный партнёр</span>
+      </li>
     </ul>
   </section>
 
-  <section class="section fleet-home" id="park" aria-labelledby="park-title" data-hide-float>
+  <section class="section fleet-home" id="park" aria-labelledby="park-title">
     <div class="container">
       <div class="sec-head fleet-home__head">
         <div>
           <h2 class="h2" id="park-title">Наш автопарк</h2>
           <p>{{fleet_count}} для аренды и выкупа.</p>
         </div>
-        <a class="link-arrow" href="/arenda-avto/#catalog">Каталог с фильтрами {{i:arrow}}</a>
       </div>
-      <div class="catalog-grid">{{fleet_cards}}</div>
+      <div class="catalog-grid">
+        {{fleet_cards}}
+        <a class="promo-card fleet-catalog-card" href="/arenda-avto/#catalog">
+          <div>
+            <h3 class="h3">Все автомобили парка</h3>
+            <p>Сравните цены и отфильтруйте машины по тарифу, кузову и типу топлива.</p>
+          </div>
+          <span class="btn btn--light">Каталог с фильтрами {{arrow}}</span>
+        </a>
+      </div>
     </div>
   </section>
 
   {{> quiz}}
 
-  <!-- ============ TARIFFS ============ -->
   <section class="section" id="tariffs" aria-labelledby="tariffs-title">
     <div class="container">
       <div class="sec-head">
-        <div>
-          <p class="eyebrow" data-reveal>Тарифы</p>
-          <h2 class="h2" id="tariffs-title" data-split>Машина под ваш тариф <span class="tone">в&nbsp;Яндекс Такси</span></h2>
-        </div>
-        <div class="sec-head__side" data-reveal style="--d:150">
-          <p>Выберите класс, в котором хотите работать, — покажем подходящие модели и цены. Сменить автомобиль или класс можно в любое рабочее время.</p>
-        </div>
+        <h2 class="h2" id="tariffs-title" data-split>Машины под ваш тариф <span class="tone">в Яндекс Такси</span></h2>
+        <p class="sec-head__side" data-reveal>Выберите класс, чтобы посмотреть модели и ставки аренды.</p>
       </div>
-      <div class="tariffs" data-stagger="scale" data-step="80">
-        <a class="tariff tariff--xl" href="{{url:comfort-plus}}">
-          <img src="assets/img/cars/dongfeng-1.webp" alt="" loading="lazy" width="1080" height="720">
-          <div class="tariff__top">
-            <div><p class="tariff__name">Комфорт+</p><p class="tariff__count">{{count:comfort-plus}} · самый большой выбор</p></div>
-            <span class="tariff__arrow">{{i:arrow-ur}}</span>
-          </div>
-          <div class="tariff__bottom">
-            <p class="tariff__price">от <b>{{price:comfort-plus}} ₽ / сутки</b></p>
-            <p class="tariff__models">TENET T7, Dongfeng Shine Max, Chery Tiggo 8 Pro Max, Kia K5 и другие</p>
-          </div>
-        </a>
-        <a class="tariff tariff--md" href="{{url:comfort}}">
-          <img src="assets/img/cars/geely-1.webp" alt="" loading="lazy" width="1100" height="733">
-          <div class="tariff__top">
-            <div><p class="tariff__name">Комфорт</p><p class="tariff__count">3 модели</p></div>
-            <span class="tariff__arrow">{{i:arrow-ur}}</span>
-          </div>
-          <div class="tariff__bottom">
-            <p class="tariff__price">от <b>{{price:comfort}} ₽ / сутки</b></p>
-            <p class="tariff__models">Geely Coolray, Kia Optima, Evolute i-Pro</p>
-          </div>
-        </a>
-        <a class="tariff tariff--sm" href="{{url:econom}}">
-          <img src="assets/img/cars/rio-1.webp" alt="" loading="lazy" width="1080" height="718">
-          <div class="tariff__top">
-            <div><p class="tariff__name">Эконом</p><p class="tariff__count">Самый доступный старт</p></div>
-            <span class="tariff__arrow">{{i:arrow-ur}}</span>
-          </div>
-          <div class="tariff__bottom">
-            <p class="tariff__price">от <b>{{price:econom}} ₽ / сутки</b></p>
-            <p class="tariff__models">Kia Rio</p>
-          </div>
-        </a>
-        <a class="tariff tariff--half" href="{{url:business}}">
-          <img src="assets/img/cars/hongqi-1.webp" alt="" loading="lazy" width="1100" height="733">
-          <div class="tariff__top">
-            <div><p class="tariff__name">Бизнес</p><p class="tariff__count">Премиальные поездки</p></div>
-            <span class="tariff__arrow">{{i:arrow-ur}}</span>
-          </div>
-          <div class="tariff__bottom">
-            <p class="tariff__price">от <b>{{price:business}} ₽ / сутки</b></p>
-            <p class="tariff__models">Hongqi H5</p>
-          </div>
-        </a>
-        <a class="tariff tariff--half" href="/arenda-avto/?fuel=electro">
-          <img src="assets/img/cars/evolute-1.webp" alt="" loading="lazy" width="1100" height="733">
-          <div class="tariff__top">
-            <div><p class="tariff__name">Электро</p><p class="tariff__count">До 350 км на одном заряде</p></div>
-            <span class="tariff__arrow">{{i:arrow-ur}}</span>
-          </div>
-          <div class="tariff__bottom">
-            <p class="tariff__price">от <b>3 000 ₽ / сутки</b></p>
-            <p class="tariff__models">Evolute i-Pro</p>
-          </div>
-        </a>
+      <div class="tariff-cards">
+        {{tariff_cards}}
+        <button class="tariff-card tariff-card--join" type="button" data-enquiry data-enquiry-short
+          data-heading="Стать водителем Яндекс Go" aria-labelledby="tariff-join-title" aria-describedby="tariff-join-text">
+          <span>
+            <strong id="tariff-join-title">Стать водителем Яндекс&nbsp;Go</strong>
+            <span class="tariff-card__description" id="tariff-join-text">Подберём машину под ваш тариф и поможем выйти на линию.</span>
+          </span>
+          <span class="btn btn--light">Оставить заявку {{arrow}}</span>
+        </button>
       </div>
     </div>
   </section>
@@ -133,7 +102,6 @@
           <h3 class="h2 format__title">Работаете на&nbsp;машине парка</h3>
           <p class="format__price">от <b>1 600 ₽</b> / сутки</p>
           <ul class="format__list">
-            <li>{{i:check}}<span>Без залога — вносить депозит за автомобиль не нужно</span></li>
             <li>{{i:check}}<span>Стоимость фиксируется в договоре и не меняется</span></li>
             <li>{{i:check}}<span>Сменить авто или класс можно в любое рабочее время</span></li>
             <li>{{i:check}}<span>Сдача машины — с предупреждением за неделю</span></li>
@@ -171,27 +139,27 @@
         <div class="why__sticky">
           <p class="eyebrow" data-reveal>Преимущества</p>
           <h2 class="h2" id="why-title" data-split>Почему водители <span class="tone">выбирают Таксиманию</span></h2>
-          <p class="lead" style="margin-top:24px" data-reveal>Больше 10 лет сдаём автомобили под такси в Москве и берём на себя всё, что мешает работать на линии.</p>
+          <p class="lead" style="margin-top:24px" data-reveal>Больше 10 лет помогаем водителям выбрать автомобиль, оформиться и выйти на линию.</p>
           <ul class="why__chips" data-stagger="fade" data-step="60">
             <li>{{i:shield}}Работа официально</li>
             <li>{{i:calendar}}Гибкий график</li>
             <li>{{i:fuel}}Яндекс Заправки</li>
             <li>{{i:clock}}Оформление в офисе</li>
-            <li>{{i:wallet}}Гарантированная выручка</li>
+
           </ul>
         </div>
         <div class="why__list">
           <article class="why__item" data-reveal>
             <p class="why__num"><span data-count="10">10</span><small>минут</small></p>
-            <div class="why__text"><h3>Авто ждать не придётся</h3><p>Принимаем решение по выдаче автомобиля в течение 10 минут.</p></div>
+            <div class="why__text"><h3>Решение по выдаче</h3><p>Проверяем документы и принимаем решение по выдаче машины в течение 10 минут.</p></div>
           </article>
           <article class="why__item" data-reveal>
-            <p class="why__num">0 ₽<small>залог</small></p>
-            <div class="why__text"><h3>Без залога и комиссий</h3><p>Для получения авто не нужно вносить залог, а в процессе аренды не списываются дополнительные комиссии.</p></div>
+            <p class="why__num">0 ₽<small>комиссии</small></p>
+            <div class="why__text"><h3>Без дополнительных комиссий за аренду</h3><p>Ставку фиксируем в договоре на выбранный автомобиль.</p></div>
           </article>
           <article class="why__item" data-reveal>
             <p class="why__num">до <span data-count="3">3</span><small>лет</small></p>
-            <div class="why__text"><h3>Машины в отличном состоянии</h3><p>Возраст автомобилей — не больше 3 лет. Все они своевременно обслуживаются в нашем сервисе.</p></div>
+            <div class="why__text"><h3>Обслуживаем машины в своём сервисе</h3><p>Следим за состоянием автомобилей и своевременно проводим техобслуживание.</p></div>
           </article>
           <article class="why__item" data-reveal>
             <p class="why__num">24/7</p>
@@ -203,77 +171,56 @@
           </article>
           <article class="why__item" data-reveal>
             <p class="why__num"><span data-count="1">1</span><small>день</small></p>
-            <div class="why__text"><h3>Первый день — бесплатно</h3><p>После оформления вы получаете первый день аренды бесплатно и сразу выходите на линию.</p></div>
+            <div class="why__text"><h3>Бесплатный первый день</h3><p>При оформлении уточните у менеджера, на каких условиях можно получить первый день аренды бесплатно.</p></div>
           </article>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ============ STEPS (pinned horizontal) ============ -->
-  <section class="steps" id="start" aria-labelledby="steps-title">
-    <div class="steps__pin">
-      <div class="steps__sticky">
-        <div class="steps__bg"><img src="assets/img/garage-2.webp" alt="" loading="lazy" width="1080" height="720" data-parallax="0.1" data-scale="1.15"></div>
-        <div class="steps__inner container">
-          <div class="steps__head on-dark">
-            <div>
-              <p class="eyebrow">Как начать</p>
-              <h2 class="h2" id="steps-title" data-split>Выход на&nbsp;линию <span class="tone">за 4 шага</span></h2>
-            </div>
-            <button class="btn" type="button" data-enquiry>Оставить заявку {{arrow}}</button>
-          </div>
-          <p class="steps__big" aria-hidden="true">4 шага до линии</p>
-          <ol class="steps__track">
-            <li class="step" data-reveal="fade">
-              <div class="step__top"><span class="step__icon">{{i:doc}}</span><span class="step__n">Шаг 1</span></div>
-              <h3>Заявка</h3>
-              <p>Оставляете заявку на сайте или звоните сами. Мы связываемся с вами и назначаем удобное время встречи.</p>
-            </li>
-            <li class="step" data-reveal="fade">
-              <div class="step__top"><span class="step__icon">{{i:pin}}</span><span class="step__n">Шаг 2</span></div>
-              <h3>Встреча в&nbsp;офисе</h3>
-              <p>Приезжаете в парк на Загородном шоссе. Показываем машины в наличии и помогаем выбрать.</p>
-            </li>
-            <li class="step" data-reveal="fade">
-              <div class="step__top"><span class="step__icon">{{i:key}}</span><span class="step__n">Шаг 3</span></div>
-              <h3>Оформление</h3>
-              <p>Вы выбираете автомобиль, мы оформляем необходимые документы и проводим инструктаж.</p>
-            </li>
-            <li class="step step--accent" data-reveal="fade">
-              <div class="step__top"><span class="step__icon">{{i:car}}</span><span class="step__n">Шаг 4</span></div>
-              <h3>Выход на&nbsp;линию</h3>
-              <p>Получаете первый день аренды бесплатно и выходите на линию.</p>
-            </li>
-          </ol>
-        </div>
-        <div class="steps__progress" aria-hidden="true"><i></i></div>
+  <section class="section" id="start" aria-labelledby="steps-title">
+    <div class="container">
+      <div class="sec-head">
+        <h2 class="h2" id="steps-title">Выход на линию <span class="tone">за четыре шага</span></h2>
+        <button class="btn" type="button" data-enquiry data-enquiry-short>Оставить заявку {{arrow}}</button>
       </div>
+      <ol class="steps__track" data-stagger="fade" data-step="85">
+        <li class="step">
+          <p class="step__n">Шаг <b>01</b></p>
+          <h3>Заявка</h3>
+          <p>Оставьте имя и телефон или позвоните. Мы свяжемся с вами и согласуем время встречи.</p>
+        </li>
+        <li class="step">
+          <p class="step__n">Шаг <b>02</b></p>
+          <h3>Встреча в офисе</h3>
+          <p>Приезжайте на Загородное шоссе. Проверим документы, покажем доступные машины и расскажем об условиях.</p>
+        </li>
+        <li class="step">
+          <p class="step__n">Шаг <b>03</b></p>
+          <h3>Оформление</h3>
+          <p>Вы выбираете автомобиль, мы оформляем документы и проводим инструктаж.</p>
+        </li>
+        <li class="step">
+          <p class="step__n">Шаг <b>04</b></p>
+          <h3>Выход на линию</h3>
+          <p>Получаете автомобиль и можете начинать работу. Условия бесплатного первого дня уточните при оформлении.</p>
+        </li>
+      </ol>
     </div>
   </section>
 
-  <!-- ============ REQUIREMENTS ============ -->
 {{> requirements}}
-  <div class="container"><a class="link-arrow" href="/pravila-arendy/">Все правила аренды {{i:arrow}}</a></div>
 
-  <!-- ============ REVIEWS ============ -->
 {{> reviews}}
-  <div class="container"><a class="link-arrow" href="/otzyvy/">Отзывы водителей {{i:arrow}}</a></div>
 
   <!-- ============ FAQ ============ -->
 {{> faq}}
 
-  <!-- ============ BLOG ============ -->
-  <section class="section" id="blog" aria-labelledby="blog-title">
+  <section class="section articles-slider" id="blog" aria-labelledby="blog-title" data-slider>
     <div class="container">
-      <div class="sec-head">
-        <div>
-          <p class="eyebrow" data-reveal>Блог</p>
-          <h2 class="h2" id="blog-title" data-split>Аренда и выкуп <span class="tone">автомобиля для такси</span></h2>
-        </div>
-        <div class="sec-head__side" data-reveal style="--d:150"><a class="btn btn--outline" href="/stati/">Все статьи {{arrow}}</a></div>
-      </div>
-      <div class="blog" data-stagger data-step="100">{{article_cards}}</div>
+      <h2 class="h2" id="blog-title" data-split>Полезное для <span class="tone">водителей такси в Москве</span></h2>
+      <div class="slider__track" id="home-articles" role="region" tabindex="0" aria-label="Статьи для водителей">{{article_cards}}</div>
+      <a class="btn btn--sm articles-slider__all" href="/stati/">Все статьи {{arrow}}</a>
     </div>
   </section>
 
@@ -285,16 +232,16 @@
       <div class="seo">
         <div>
           <p class="eyebrow" data-reveal>О компании</p>
-          <h2 class="h2" id="about-title" data-split>Аренда машины <span class="tone">под такси в&nbsp;Москве</span></h2>
+          <h2 class="h2" id="about-title" data-split>Таксопарк <span class="tone">на Загородном шоссе</span></h2>
         </div>
         <div class="seo__text" data-reveal>
           <div class="seo__clip" id="seo-clip">
             <p>«Таксимания» — парк аренды автомобилей для работы в такси с более чем 10-летним опытом. В автопарке больше 1000 машин классов <a href="{{url:econom}}">Эконом</a>, <a href="{{url:comfort}}">Комфорт</a>, <a href="{{url:comfort-plus}}">Комфорт+</a> и <a href="{{url:business}}">Бизнес</a> — от Kia Rio до Hongqi H5.</p>
-            <p>Сдаём автомобили не старше 3 лет без залога и дополнительных комиссий. Стоимость фиксируется в договоре, решение по выдаче принимаем за 10 минут. Офис находится на Загородном шоссе.</p>
+            <p>Обслуживаем автомобили в своём сервисе. Стоимость аренды фиксируем в договоре. Решение по выдаче принимаем после проверки документов.</p>
             <h3>Аренда с выкупом</h3>
             <p>Если хотите работать на своей машине, выберите <a href="/vykup-avto/">аренду с выкупом</a>: программы на срок от 1,5 до 4 лет, ежедневный платёж — от 2 000 ₽. После завершения программы автомобиль переходит в вашу собственность.</p>
             <h3>Кому подойдёт</h3>
-            <p>Водителям от 21 года со стажем от 3 лет и правами России, Беларуси или Киргизии. Для работы нужен сертификат КИС «АРТ». «Таксимания» — официальный партнёр Яндекс Такси.</p>
+            <p>Водителям от 21 года со стажем от 3 лет и правами России, Беларуси или Кыргызстана. Для работы нужен сертификат КИС «АРТ». «Таксимания» — официальный партнёр Яндекс Такси.</p>
           </div>
           <button class="link-arrow seo__toggle" type="button" data-seo-toggle aria-controls="seo-clip" aria-expanded="false"><span data-label>Читать полностью</span>{{i:chevron}}</button>
         </div>
