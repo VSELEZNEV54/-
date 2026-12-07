@@ -97,7 +97,13 @@ export const cars = [
     gearbox: "Робот", engine: "2,0 л", fuelLabel: "Бензин", usage: "8,2 л / 100 км",
     rent: 3000, rentNote: "",
     buyout: [],
-    img: ["assets/img/cars/tiggo7-1.webp", "assets/img/cars/tiggo7-2.webp", "assets/img/cars/tiggo7-3.webp"]
+    img: [
+      "assets/img/cars/tiggo7-front-quarter.webp",
+      "assets/img/cars/tiggo7-side.webp",
+      "assets/img/cars/tiggo7-rear-quarter.webp",
+      "assets/img/cars/tiggo7-front.webp",
+      "assets/img/cars/tiggo7-interior.webp"
+    ]
   },
   {
     id: "kia-rio", name: "Kia Rio", cls: "econom", body: "sedan", fuel: "petrol",
@@ -116,7 +122,7 @@ export const cars = [
     gearbox: "АКПП", engine: "2,0 л", fuelLabel: "Бензин", usage: "9,2 л / 100 км",
     rent: 2700, rentNote: "",
     buyout: [],
-    img: ["assets/img/cars/k5-1.webp", "assets/img/cars/k5-2.webp", "assets/img/cars/k5-3.webp"]
+    img: ["assets/img/cars/k5-front-quarter.webp", "assets/img/cars/k5-2.webp", "assets/img/cars/k5-1.webp"]
   }
 ];
 
