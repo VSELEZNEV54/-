@@ -1,0 +1,31 @@
+<dialog class="dialog" id="dlg" aria-labelledby="enquiry-title">
+  <div class="dialog__bar"><button class="dialog__close" type="button" data-close aria-label="Закрыть окно">{{i:close}}</button></div>
+
+  <div class="dialog__inner">
+    <h2 class="dialog__title" id="enquiry-title" data-title tabindex="-1">Оставить заявку</h2>
+    <p class="dialog__text">Менеджер свяжется с вами в ближайшее время и поможет с выбором автомобиля.</p>
+    <div class="dialog__context" data-context hidden></div>
+    <div data-form-box>
+      <form class="form" method="dialog" data-demo-form novalidate>
+        <input type="hidden" name="tariff"><input type="hidden" name="schedule"><input type="hidden" name="plan">
+        {{> lead-fields}}
+        <div class="form__options" data-enquiry-options>
+          <div class="radio-seg" role="radiogroup" aria-label="Формат работы">
+            <label><input type="radio" name="format" value="rent" checked><span>Аренда</span></label>
+            <label><input type="radio" name="format" value="buyout"><span>Аренда с выкупом</span></label>
+          </div>
+          <label class="field"><span class="field__label">Автомобиль</span><select class="select" name="model"><option value="">Пока не выбрал — нужна консультация</option></select></label>
+          <label class="check"><input type="checkbox" name="agree" required><span>Согласен с <a href="https://таксимания.рф/personaldata" target="_blank" rel="noopener">политикой обработки персональных данных</a> и <a href="https://таксимания.рф/offer-agreement" target="_blank" rel="noopener">публичной офертой</a></span></label>
+        </div>
+        <button class="btn btn--block" type="submit">Отправить заявку {{arrow}}</button>
+        <p class="form__privacy" data-enquiry-privacy hidden><a href="https://таксимания.рф/personaldata" target="_blank" rel="noopener">Политика обработки персональных данных</a></p>
+      </form>
+      <div class="form-success" data-success hidden>
+        <div class="form-success__icon">{{i:check}}</div>
+        <h3 data-success-title tabindex="-1">Заявка заполнена</h3>
+        <p>Это предварительная версия сайта. Данные не отправлены.</p>
+        <button class="btn btn--dark btn--plain" type="button" data-close>Закрыть</button>
+      </div>
+    </div>
+  </div>
+</dialog>

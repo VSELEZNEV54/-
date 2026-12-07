@@ -1,0 +1,68 @@
+<button class="contact-launcher icon-btn" type="button" data-contact-launcher hidden
+        aria-label="Связаться с Таксиманией" aria-haspopup="dialog" aria-controls="contact-widget" aria-expanded="false">{{i:chat}}</button>
+
+<dialog class="dialog contact-widget" id="contact-widget" aria-labelledby="contact-widget-title">
+  <section class="contact-widget__options" data-contact-options>
+    <header class="contact-widget__heading">
+      <h2 id="contact-widget-title">Свяжитесь с Таксиманией</h2>
+      <button class="icon-btn contact-widget__control" type="button" data-contact-close aria-label="Закрыть окно связи">{{i:close}}</button>
+    </header>
+    <div class="contact-widget__list">
+      <a class="contact-widget__option" href="https://t.me/taxinazagorodnom" target="_blank" rel="noopener">
+        <span class="contact-widget__symbol" aria-hidden="true">{{i:tg}}</span>
+        <strong>Telegram</strong>{{i:arrow-ur}}
+      </a>
+      <div class="contact-widget__option contact-widget__option--unavailable">
+        <span class="contact-widget__symbol" aria-hidden="true">{{i:whatsapp}}</span>
+        <span><strong>WhatsApp</strong><small>Ссылка уточняется</small></span>
+      </div>
+      <div class="contact-widget__option contact-widget__option--unavailable">
+        <span class="contact-widget__symbol" aria-hidden="true"><img src="assets/img/max-messenger.svg" alt="" width="100" height="100"></span>
+        <span><strong>MAX</strong><small>Ссылка уточняется</small></span>
+      </div>
+      <button class="contact-widget__option contact-widget__option--chat" type="button" data-contact-chat>
+        <img class="contact-widget__avatar" src="assets/img/chat-mikhail.jpg" alt="" width="256" height="256" loading="lazy">
+        <span><strong>Чат на сайте</strong><small>Михаил, менеджер парка</small></span>{{i:arrow}}
+      </button>
+      <a class="contact-widget__option" href="tel:+74950851616">
+        <span class="contact-widget__symbol" aria-hidden="true">{{i:phone}}</span>
+        <span><strong>+7 (495) 085-16-16</strong><small>Круглосуточно</small></span>
+      </a>
+    </div>
+  </section>
+
+  <section class="contact-chat" data-contact-conversation hidden>
+    <header class="contact-chat__header">
+      <button class="icon-btn contact-widget__control" type="button" data-contact-back aria-label="Вернуться к способам связи">{{i:arrow-left}}</button>
+      <img class="contact-widget__avatar" src="assets/img/chat-mikhail.jpg" alt="" width="256" height="256" loading="lazy">
+      <div>
+        <h2 id="contact-chat-title" tabindex="-1">Михаил</h2>
+        <p>Менеджер парка</p>
+      </div>
+      <button class="icon-btn contact-widget__control" type="button" data-contact-close aria-label="Закрыть чат">{{i:close}}</button>
+    </header>
+    <div class="contact-chat__thread" data-contact-thread>
+      <div class="contact-chat__messages" data-contact-messages role="log" aria-label="Сообщения">
+        <p class="contact-chat__bubble">Здравствуйте! Чем можем помочь с арендой или выкупом автомобиля?</p>
+        <p class="contact-chat__bubble contact-chat__typing" data-contact-typing hidden>
+          <span class="sr-only">Менеджер печатает</span>
+          <span class="contact-chat__dots" aria-hidden="true"><span></span><span></span><span></span></span>
+        </p>
+      </div>
+      <form class="contact-chat__details" method="dialog" data-contact-details novalidate hidden>
+        {{> lead-fields}}
+        <button class="btn btn--block" type="submit">Оставить контакты</button>
+      </form>
+      <p class="contact-chat__bubble contact-chat__confirmation" data-contact-confirmation role="status" tabindex="-1" hidden>Спасибо! Форма заполнена.</p>
+    </div>
+    <div class="contact-chat__compose">
+      <p class="contact-chat__note" id="contact-chat-note">Демочат · сообщения и контакты обрабатываются только в этой вкладке.</p>
+      <form class="contact-chat__form" method="dialog" data-contact-form>
+        <label class="sr-only" for="contact-message">Сообщение</label>
+        <input id="contact-message" class="input" name="message" type="text" placeholder="Напишите сообщение" maxlength="1500"
+               autocomplete="off" required aria-describedby="contact-chat-note">
+        <button class="icon-btn contact-chat__send" type="submit" aria-label="Отправить сообщение" disabled>{{i:send}}</button>
+      </form>
+    </div>
+  </section>
+</dialog>

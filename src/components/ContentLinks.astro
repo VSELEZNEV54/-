@@ -1,5 +1,0 @@
----
-import { localizeLinks } from "../lib/site-path.js";
-const html = await Astro.slots.render("default");
----
-<Fragment set:html={localizeLinks(html ?? "")} />

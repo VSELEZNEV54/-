@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru">
+<head>
+{{> seo-head}}
+</head>
+<body>
+{{> sprite}}
+{{> header}}
+<main id="main">
+  <section class="page-hero" aria-labelledby="page-title">
+    <div class="container">
+      {{breadcrumbs}}
+      <div class="page-hero__grid">
+        <div>
+          <p class="eyebrow">Таксимания</p>
+          <h1 class="h1" id="page-title">{{heading}}</h1>
+          <p class="lead">{{intro}}</p>
+        </div>
+        <div class="hero__actions">{{cta}}</div>
+      </div>
+    </div>
+  </section>
+  {{content}}
+</main>
+{{> footer}}
+{{> dialog}}
+<script src="assets/js/cars.js" defer></script>
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

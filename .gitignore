@@ -10,9 +10,6 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
-dist-release
-dist-nginx
-.astro
 *.local
 
 # Editor directories and files

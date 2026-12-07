@@ -1,0 +1,67 @@
+<section class="section section--tight quiz-section" id="quiz" aria-labelledby="quiz-title" data-hide-float>
+  <div class="container">
+    <div class="quiz" data-quiz>
+      <div class="quiz__panel">
+        <div class="quiz__intro" data-quiz-intro>
+          <h2 class="h2" id="quiz-title">Подберём автомобиль под ваш график</h2>
+          <p>Ответьте на три вопроса. Покажем подходящую машину, ставку и примерную выручку за неделю.</p>
+          <button class="btn btn--light" type="button" data-quiz-start hidden>Начать подбор {{arrow}}</button>
+          <noscript><a class="btn btn--light" href="/arenda-avto/">Открыть автопарк {{arrow}}</a></noscript>
+        </div>
+        <form data-quiz-form hidden>
+          <div class="quiz__progress"><span data-quiz-progress aria-live="polite">Шаг 1 из 3</span><progress value="1" max="3" aria-label="Прогресс подбора"></progress></div>
+          <fieldset data-quiz-step>
+            <legend tabindex="-1">Как хотите работать?</legend>
+            <label class="quiz-choice"><input type="radio" name="format" value="rent" checked><span><b>Аренда</b><small>Машина парка с оплатой за сутки</small></span></label>
+            <label class="quiz-choice"><input type="radio" name="format" value="buyout"><span><b>Аренда с выкупом</b><small>После последнего платежа машина ваша</small></span></label>
+          </fieldset>
+          <fieldset data-quiz-step hidden>
+            <legend tabindex="-1">В каком тарифе?</legend>
+            <div class="quiz__classes">{{quiz_classes}}</div>
+          </fieldset>
+          <fieldset data-quiz-step hidden>
+            <legend tabindex="-1">Сколько смен в неделю?</legend>
+            <label class="quiz__days" for="quiz-days">Рабочих дней <output for="quiz-days" data-quiz-days>5</output></label>
+            <input id="quiz-days" class="range" type="range" name="days" min="3" max="7" value="5" style="--p:50%">
+            <div class="range__scale" aria-hidden="true"><span>3</span><span>5</span><span>7</span></div>
+            <p class="quiz__hint">Для оценки выручки считаем смену по 10 часов.</p>
+          </fieldset>
+          <div class="quiz__actions">
+            <button class="link-arrow" type="button" data-quiz-back hidden>Назад</button>
+            <button class="btn btn--sm btn--dark" type="submit"><span data-quiz-next>Далее</span> {{arrow}}</button>
+          </div>
+        </form>
+        <div class="quiz__result" data-quiz-result hidden>
+          <p class="quiz__kicker">Вам подходит</p>
+          <h3 class="h3" data-quiz-name tabindex="-1"></h3>
+          <p data-quiz-summary></p>
+          <dl class="quiz__amounts">
+            <div><dt>Платёж в сутки</dt><dd data-quiz-price></dd></div>
+            <div><dt>Выручка за неделю</dt><dd data-quiz-income></dd></div>
+          </dl>
+          <p class="quiz__hint">Расчёт по калькулятору парка. Фактическая выручка зависит от заказов и времени на линии.</p>
+          <div class="quiz__contact" data-form-box>
+            <form class="form quiz__contact-form" method="dialog" data-demo-form aria-labelledby="quiz-contact-title" novalidate>
+              <h4 class="h4" id="quiz-contact-title">Оставьте контакты</h4>
+              <input type="hidden" name="model"><input type="hidden" name="tariff"><input type="hidden" name="format">
+              <input type="hidden" name="plan"><input type="hidden" name="schedule">
+              {{> lead-fields}}
+              <button class="btn btn--sm" type="submit">Оставить заявку {{arrow}}</button>
+              <p class="form__privacy"><a href="https://таксимания.рф/personaldata" target="_blank" rel="noopener">Политика обработки персональных данных</a></p>
+            </form>
+            <div class="form-success" data-success hidden>
+              <h4 class="h4" data-success-title tabindex="-1">Заявка заполнена</h4>
+              <p>Это предварительная версия сайта. Данные не отправлены.</p>
+              <button class="btn btn--dark btn--plain" type="button" data-form-again>Заполнить ещё раз</button>
+            </div>
+          </div>
+          <button class="quiz__again" type="button" data-quiz-edit>Изменить ответы</button>
+        </div>
+      </div>
+      <figure class="quiz__photo" data-quiz-photo="geely-coolray">
+        <img src="assets/img/cars/geely-1.webp" alt="Жёлтый Geely Coolray из парка Таксимании" loading="lazy" decoding="async" width="1100" height="733">
+        <figcaption><strong>Geely Coolray</strong><span>Тариф «Комфорт»</span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
