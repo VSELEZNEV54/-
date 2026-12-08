@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head>
+{{> seo-head}}
+</head>
+<body>
+{{> sprite}}
+{{> header}}
+<main id="main" class="article-page">
+  <section class="post-hero" aria-labelledby="page-title">
+    <div class="container">
+      <div class="post-hero__card">
+        <div class="post-hero__text">
+          {{breadcrumbs}}
+          <a class="post-hero__back" href="/blog/">{{i:arrow-left}} Все статьи</a>
+          <h1 class="post-hero__title" id="page-title">{{article_title}}</h1>
+          <p class="post-hero__meta"><span class="post-hero__cat">{{eyebrow}}</span><time datetime="{{article_modified}}">{{article_meta}}</time></p>
+        </div>
+        <figure class="post-hero__cover">
+          <img src="{{article_cover}}" alt="{{article_cover_alt}}" width="{{article_cover_w}}" height="{{article_cover_h}}" fetchpriority="high">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section article-section" aria-label="Текст статьи">
+    <div class="container">
+      <div class="article">
+        <article class="article__body">
+          <p class="article__lead">{{article_lead}}</p>
+          <nav class="article__toc" aria-labelledby="toc-title">
+            <h2 class="article__toc-title" id="toc-title">Содержание</h2>
+            <ol>{{article_toc}}</ol>
+          </nav>
+          {{article_blocks}}
+          {{article_faq}}
+          <a class="btn article__back" href="/blog/">Все статьи блога {{arrow}}</a>
+        </article>
+        <aside class="article__aside" aria-labelledby="article-form-title">
+          <div class="article-form" data-form-box>
+            <h2 class="article-form__title" id="article-form-title">Обсудить автомобиль</h2>
+            <p class="article-form__text">Оставьте телефон. Менеджер поможет выбрать модель и срок.</p>
+            <form class="form" method="dialog" data-demo-form novalidate>
+              <input type="hidden" name="source" value="Статья: {{article_card_title}}">
+              {{> lead-fields}}
+              <button class="btn btn--block" type="submit">Оставить заявку {{arrow}}</button>
+              <label class="check"><input type="checkbox" name="agree" required><span>Согласен с <a href="https://таксимания.рф/personaldata" target="_blank" rel="noopener">политикой обработки персональных данных</a> и <a href="https://таксимания.рф/offer-agreement" target="_blank" rel="noopener">публичной офертой</a></span></label>
+            </form>
+            <div class="form-success" data-success hidden>
+              <h3 data-success-title tabindex="-1">Заявка заполнена</h3>
+              <p>Это предварительная версия сайта. Данные не отправлены.</p>
+              <button class="btn btn--dark btn--plain" type="button" data-form-again>Заполнить ещё раз</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  {{article_related}}
+</main>
+{{> footer}}
+{{> dialog}}
+<script src="assets/js/cars.js" defer></script>
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

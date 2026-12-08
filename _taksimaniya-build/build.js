@@ -279,7 +279,6 @@ const defaults = {
   drivers_period: esc(drivers.period), drivers_rows: driverRows(), drivers_count: driverAmounts.length,
   drivers_average: money(Math.round(driverAmounts.reduce((sum, value) => sum + value, 0) / driverAmounts.length / 100) * 100),
   drivers_rest: drivers.others.length ? `Ещё ${drivers.others.length} водителей рейтинга заработали от <b>${money(Math.min(...drivers.others))} ₽</b> до <b>${money(Math.max(...drivers.others))} ₽</b>.` : "",
-  drivers_demo: drivers.demo ? `<p class="drivers__demo" role="note">Демо-данные: имена и суммы — заглушки до получения реальных показателей водителей.</p>` : "",
   arrow, cur: "", rental_count: models(byFormat("rent").length), buyout_count: models(byFormat("buyout").length), float_label: "Аренда от <b>1 600 ₽/сутки</b> · без залога",
   footer_rent_links: footerModelLinks("rent"), footer_buyout_links: footerModelLinks("buyout"),
   requirements_portrait: `<figure class="req__portrait">
@@ -357,7 +356,7 @@ const articleCards = list => list.map(article => `<a class="post" href="${articl
   <span class="post__body"><span class="post__cat">${esc(article.category)}</span>
     <span class="post__title">${esc(article.card_title)}</span>
     <span class="post__intro">${esc(article.intro)}</span>
-    <span class="post__more">Читать ${icon("arrow")}</span>
+    <span class="btn btn--block post__btn">Читать статью ${arrow}</span>
   </span></a>`).join("\n");
 const freshArticles = articles.filter(article => !article.archive);
 defaults.tariff_cards = homeTariffs;
@@ -526,9 +525,9 @@ addInfo("/otzyvy/", {
 });
 
 addInfo(blogUrl, {
-  nav: "articles", name: "Блог Таксимании", crumb: "Блог",
+  nav: "articles", name: "Блог Таксимании", crumb: "Блог", title: "Блог Таксимании — аренда и выкуп автомобилей для такси",
   intro: "Аренда, выкуп и работа на машине таксопарка. Разборы для водителей такси в Москве.",
-  faq: faqSets.blog,
+  faq: null, vars: { heading: 'Блог <span class="tone">Таксимании</span>', eyebrow: "Статьи для водителей" },
   content: `<section class="section" aria-label="Статьи блога"><div class="container">
     <div class="blog-group"><div class="blog">${articleCards(freshArticles)}</div></div>
     <div class="blog-group"><h2 class="blog-group__title">Ранее в блоге</h2><div class="blog">${articleCards(articles.filter(article => article.archive))}</div></div>
@@ -551,44 +550,50 @@ function articleBlock(block) {
   throw Error(`Неизвестный блок статьи: ${block.type}`);
 }
 
+function accentTitle(article) {
+  const title = esc(article.title);
+  const accent = article.accent && esc(article.accent);
+  return accent && title.includes(accent) ? title.replace(accent, `<span class="tone">${accent}</span>`) : title;
+}
+
 articles.forEach(article => {
   const route = articleUrl(article);
   const group = articles.filter(other => other.archive === article.archive);
   const at = group.indexOf(article);
   const related = [1, 2, 3].map(step => group[(at + step) % group.length]);
-  const toc = article.blocks.filter(block => block.type === "h2").map(block => `<li><a href="#${esc(block.id)}">${esc(block.text)}</a></li>`).join("");
-  addInfo(route, {
-    nav: "articles", name: article.title, crumbs: [["Блог", blogUrl]], crumb: article.card_title,
-    intro: plainText(article.lead), description: article.intro,
-    image: article.cover.src, ogType: "article",
-    faq: article.faq.length ? { title: 'Вопросы <span class="tone">водителей</span>', items: article.faq.map(item => [item.q, item.a]) } : faqSets.blog,
-    content: `<section class="section article-section" aria-label="Текст статьи"><div class="container"><div class="article">
-      <div class="article__body">
-        <p class="article__meta"><time datetime="${article.modified}">${esc(article.meta)}</time></p>
-        <figure class="article__cover"><img src="${esc(article.cover.src)}" alt="${esc(article.cover_alt)}" width="${article.cover.width}" height="${article.cover.height}" fetchpriority="high"></figure>
-        ${article.blocks.map(articleBlock).join("\n        ")}
-        <a class="btn btn--outline article__back" href="${blogUrl}">Все статьи блога ${arrow}</a>
-      </div>
-      <aside class="article__aside">
-        <nav class="article__toc" aria-label="Содержание статьи"><p>Содержание</p><ol>${toc}</ol></nav>
-        <div class="article__cta"><b>Обсудить автомобиль</b><p>Оставьте телефон. Менеджер поможет выбрать модель и срок.</p>
-          <button class="btn btn--light" type="button" data-enquiry data-enquiry-short data-heading="Обсудить автомобиль">Обсудить ${arrow}</button></div>
-      </aside>
-    </div></div></section>`,
-    after: `<section class="section" aria-labelledby="related-title"><div class="container">
+  const toc = article.blocks.filter(block => block.type === "h2").map(block => `<li><a href="#${esc(block.id)}">${icon("arrow")}<span>${esc(block.text)}</span></a></li>`);
+  const faq = article.faq.length ? article.faq : faqSets.blog.items.map(([q, a]) => ({ q, a }));
+  if (faq.length) toc.push(`<li><a href="#faq">${icon("arrow")}<span>Вопросы водителей</span></a></li>`);
+  const faqHtml = faq.length ? `<section class="article__faq" id="faq" aria-labelledby="faq-title">
+            <h2 id="faq-title">Вопросы водителей</h2>
+            ${faq.map(item => `<div class="article__qa"><h3>${esc(plainText(item.q))}</h3><p>${item.a}</p></div>`).join("\n            ")}
+          </section>` : "";
+  const ld = [{
+    "@context": "https://schema.org", "@type": "Article", headline: article.title, description: article.intro,
+    image: absolute(article.cover.src), datePublished: article.published, dateModified: article.modified,
+    author: { "@type": "Organization", name: "Таксимания" },
+    publisher: { "@type": "Organization", name: "Таксимания", logo: { "@type": "ImageObject", url: absolute("assets/img/logo.webp") } },
+    mainEntityOfPage: absolute(route)
+  }];
+  if (faq.length) ld.push({
+    "@context": "https://schema.org", "@type": "FAQPage",
+    mainEntity: faq.map(item => ({ "@type": "Question", name: plainText(item.q), acceptedAnswer: { "@type": "Answer", text: plainText(item.a) } }))
+  });
+  add(route, "article", {
+    ...seo(`${article.title} — Таксимания`, article.intro, article.cover.src, [["Блог", blogUrl], [article.card_title, route]], "article"),
+    cur: "articles", eyebrow: esc(article.category),
+    article_title: accentTitle(article), article_card_title: esc(article.card_title),
+    article_meta: esc(article.meta), article_modified: article.modified,
+    article_cover: esc(article.cover.src), article_cover_alt: esc(article.cover_alt),
+    article_cover_w: article.cover.width, article_cover_h: article.cover.height,
+    article_lead: article.lead, article_toc: toc.join(""),
+    article_blocks: article.blocks.map(articleBlock).join("\n          "),
+    article_faq: faqHtml,
+    article_related: `<section class="section" aria-labelledby="related-title"><div class="container">
       <div class="sec-head"><h2 class="h2" id="related-title">Читайте также</h2><a class="link-arrow" href="${blogUrl}">Все статьи ${icon("arrow")}</a></div>
       <div class="blog">${articleCards(related)}</div>
-    </div></section>{{> lead}}`,
-    vars: {
-      eyebrow: esc(article.category),
-      head_extra: `<script type="application/ld+json">${ldJson({
-        "@context": "https://schema.org", "@type": "Article", headline: article.title, description: article.intro,
-        image: absolute(article.cover.src), datePublished: article.published, dateModified: article.modified,
-        author: { "@type": "Organization", name: "Таксимания" },
-        publisher: { "@type": "Organization", name: "Таксимания", logo: { "@type": "ImageObject", url: absolute("assets/img/logo.webp") } },
-        mainEntityOfPage: absolute(route)
-      })}</script>`
-    }
+    </div></section>`,
+    head_extra: ld.map(item => `<script type="application/ld+json">${ldJson(item)}</script>`).join("\n")
   });
 });
 
