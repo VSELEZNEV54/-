@@ -1,40 +1,50 @@
 {
   "period": "ноябрь 2026 года",
-  "note": "Имена и суммы пока условные. Замените их реальными показателями водителей парка. growth — рост к прошлому месяцу в рублях; new: true — водитель-новичок. others — выручка остальных водителей рейтинга (без имён).",
+  "note": "Имена и суммы условные, портреты сгенерированы. avatar — путь к портрету. growth — рост к прошлому месяцу в рублях. new: true — водитель-новичок. others — выручка остальных водителей рейтинга (без имён).",
   "top": [
     {
       "name": "Сергей",
       "car": "hongqi-h5",
       "amount": 598400,
-      "growth": 84200
+      "growth": 84200,
+      "avatar": "assets/img/drivers/sergey.jpg"
     },
     {
       "name": "Олег",
       "car": "dongfeng-shine-max",
       "amount": 472900,
-      "growth": 61300
+      "growth": 61300,
+      "avatar": "assets/img/drivers/oleg.jpg"
     },
     {
-      "name": "Николай",
+      "name": "Хамид",
       "car": "tenet-t7",
       "amount": 455600,
-      "new": true
+      "new": true,
+      "avatar": "assets/img/drivers/hamid.jpg"
     },
     {
-      "name": "Алексей",
+      "name": "Джамшед",
       "car": "chery-tiggo-8-pro-max",
       "amount": 431200,
-      "growth": 22800
+      "growth": 22800,
+      "avatar": "assets/img/drivers/jamshid.jpg"
     },
     {
       "name": "Рустам",
       "car": "kia-k5",
       "amount": 418700,
-      "growth": 35100
+      "growth": 35100,
+      "avatar": "assets/img/drivers/rustam.jpg"
+    },
+    {
+      "name": "Руслан",
+      "car": "geely-coolray",
+      "amount": 392300,
+      "avatar": "assets/img/drivers/ruslan.jpg"
     }
   ],
   "others": [
-    392300,
     371800,
     350400,
     334900,

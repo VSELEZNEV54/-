@@ -262,12 +262,15 @@ function driverRows() {
     const car = cars.find(item => item.id === driver.car);
     if (!car) throw new Error(`drivers.json: неизвестная машина ${driver.car}`);
     const url = carUrl(car, car.rent ? "rent" : "buyout");
+    const [photo, photoWidth, photoHeight] = driver.avatar
+      ? [driver.avatar, 192, 192]
+      : [car.img[0], 1100, 733];
     const badge = driver.new
       ? `<span class="lb__badge lb__badge--new">Новичок</span>`
       : driver.growth ? `<span class="lb__badge"><span class="sr-only">рост к прошлому месяцу </span>+${money(driver.growth)} ₽</span>` : "";
     return `<li class="lb__row" style="--r:${(driver.amount / max).toFixed(3)}">
       <span class="lb__rank" aria-label="${index + 1} место">${String(index + 1).padStart(2, "0")}</span>
-      <img class="lb__photo" src="${esc(car.img[0])}" alt="" width="1100" height="733" loading="lazy" decoding="async">
+      <img class="lb__photo" src="${esc(photo)}" alt="" width="${photoWidth}" height="${photoHeight}" loading="lazy" decoding="async">
       <div class="lb__info"><p class="lb__name">${esc(driver.name)}</p><p class="lb__car"><a href="${url}">${esc(car.name)}</a> · ${esc(classes[car.cls].name)}</p></div>
       <div class="lb__value"><p class="lb__sum">${money(driver.amount)} ₽</p>${badge}</div>
       <span class="lb__track" aria-hidden="true"><span></span></span>
@@ -276,9 +279,10 @@ function driverRows() {
 }
 const defaults = {
   ...faqVars(faqSets.general),
-  drivers_period: esc(drivers.period), drivers_rows: driverRows(), drivers_count: driverAmounts.length,
+  drivers_period: esc(drivers.period), drivers_rows: driverRows(),
+  drivers_top_count: drivers.top.length, drivers_count: driverAmounts.length,
   drivers_average: money(Math.round(driverAmounts.reduce((sum, value) => sum + value, 0) / driverAmounts.length / 100) * 100),
-  drivers_rest: drivers.others.length ? `Ещё ${drivers.others.length} водителей рейтинга заработали от <b>${money(Math.min(...drivers.others))} ₽</b> до <b>${money(Math.max(...drivers.others))} ₽</b>.` : "",
+  drivers_rest: drivers.others.length ? `Выручка остальных ${drivers.others.length} водителей в примере — от <b>${money(Math.min(...drivers.others))} ₽</b> до <b>${money(Math.max(...drivers.others))} ₽</b>.` : "",
   arrow, cur: "", rental_count: models(byFormat("rent").length), buyout_count: models(byFormat("buyout").length), float_label: "Аренда от <b>1 600 ₽/сутки</b> · без залога",
   footer_rent_links: footerModelLinks("rent"), footer_buyout_links: footerModelLinks("buyout"),
   requirements_portrait: `<figure class="req__portrait">
