@@ -92,10 +92,10 @@
           </div>
         </div>
         <a class="nav__link" href="../vykup-avto/">Выкуп авто</a>
-        <a class="nav__link" href="../ceny/#calc">Калькулятор</a>
+        <a class="nav__link" href="../zarabotok-v-taksi/">Заработок</a>
         <a class="nav__link" href="../o-kompanii/">О компании</a>
         <a class="nav__link" href="../otzyvy/">Отзывы</a>
-        <a class="nav__link" href="../stati/">Блог</a>
+        <a class="nav__link" href="../blog/">Блог</a>
         <a class="nav__link" href="../kontakty/" aria-current="page">Контакты</a>
       </nav>
       <div class="header__right">
@@ -121,9 +121,9 @@
       <a href="../arenda-avto/ekonom/">Эконом</a><a href="../arenda-avto/komfort/">Комфорт</a><a href="../arenda-avto/komfort-plus/">Комфорт+</a><a href="../arenda-avto/biznes/">Бизнес</a>
     </div>
     <a href="../vykup-avto/">Выкуп авто <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
-    <a href="../ceny/#calc">Калькулятор <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+    <a href="../zarabotok-v-taksi/">Заработок <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
     <a href="../otzyvy/">Отзывы <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
-    <a href="../stati/">Блог <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+    <a href="../blog/">Блог <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
     <a href="../kontakty/" aria-current="page">Контакты <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
     <a href="../o-kompanii/">О компании <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
   </nav>
@@ -144,29 +144,87 @@
           <h1 class="h1" id="page-title">Контакты и выдача автомобилей</h1>
           <p class="lead">Офис «Таксимании» в Москве, адрес выдачи и способы связаться с парком перед визитом.</p>
         </div>
-        <div class="hero__actions"><a class="btn" href="tel:+74950851616">+7 (495) 085-16-16</a></div>
+        <div class="hero__actions"><a class="btn" href="tel:+74950851616">+7 (495) 085-16-16 <span class="btn__icon"><svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg><svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg></span></a></div>
       </div>
     </div>
   </section>
-  <section class="section section--tight contact-section" id="contacts" aria-labelledby="contacts-title" data-hide-float>
-  <div class="contacts">
-    <div class="container contacts__overlay">
-      <div class="contacts__card">
-        <h2 class="h2" id="contacts-title">Контакты</h2>
-        <dl class="contacts__list">
-          <div><dt>Телефон</dt><dd><a href="tel:+74950851616">+7 (495) 085-16-16</a><small>Круглосуточно</small></dd></div>
-          <div><dt>Почта</dt><dd><a href="mailto:maniatax@yandex.ru">maniatax@yandex.ru</a></dd></div>
-          <div><dt>Адрес</dt><dd>Москва, Загородное шоссе, 1, корп. 2, стр. 10</dd></div>
-        </dl>
-        <div class="contacts__actions">
-          <a class="btn btn--outline" href="https://yandex.ru/maps/?rtext=~55.697884%2C37.614931&amp;rtt=auto" target="_blank" rel="noopener">Построить маршрут <span class="btn__icon"><svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"></use></svg><svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"></use></svg></span></a>
-          <button class="btn" type="button" data-enquiry data-enquiry-short>Оставить заявку <span class="btn__icon"><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></span></button>
+  <section class="section section--tight contact-section" id="contacts" aria-labelledby="contact-cards-title" data-hide-float>
+  <div class="container">
+    <h2 class="sr-only" id="contact-cards-title">Способы связи и адрес</h2>
+    <ul class="contact-cards" data-stagger="fade" data-step="60">
+      <li class="contact-card contact-card--accent">
+        <span class="contact-card__ico" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg></span>
+        <p class="contact-card__label">Телефон</p>
+        <a class="contact-card__value" href="tel:+74950851616">+7 (495) 085-16-16</a>
+        <p class="contact-card__note">Круглосуточно, без выходных</p>
+        <a class="btn btn--sm btn--light" href="tel:+74950851616">Позвонить <span class="btn__icon"><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></span></a>
+      </li>
+      <li class="contact-card">
+        <span class="contact-card__ico" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-tg"></use></svg></span>
+        <p class="contact-card__label">Telegram</p>
+        <a class="contact-card__value" href="https://t.me/taxinazagorodnom" target="_blank" rel="noopener">@taxinazagorodnom</a>
+        <p class="contact-card__note">Вопросы об аренде, выкупе и выдаче</p>
+        <a class="btn btn--sm" href="https://t.me/taxinazagorodnom" target="_blank" rel="noopener">Написать <span class="btn__icon"><svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"></use></svg><svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"></use></svg></span></a>
+      </li>
+      <li class="contact-card">
+        <span class="contact-card__ico" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg></span>
+        <p class="contact-card__label">Почта</p>
+        <a class="contact-card__value" href="mailto:maniatax@yandex.ru">maniatax@yandex.ru</a>
+        <p class="contact-card__note">Документы и уведомления о сдаче автомобиля</p>
+        <a class="btn btn--sm" href="mailto:maniatax@yandex.ru">Написать письмо <span class="btn__icon"><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></span></a>
+      </li>
+      <li class="contact-card">
+        <span class="contact-card__ico" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg></span>
+        <p class="contact-card__label">Офис выдачи</p>
+        <p class="contact-card__value">Москва, Загородное шоссе, 1, корп. 2, стр. 10</p>
+        <p class="contact-card__note">5 минут от метро и МЦК</p>
+        <a class="btn btn--sm" href="https://yandex.ru/maps/?rtext=~55.697884%2C37.614931&amp;rtt=auto" target="_blank" rel="noopener">Построить маршрут <span class="btn__icon"><svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"></use></svg><svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"></use></svg></span></a>
+      </li>
+    </ul>
+    <div class="contacts-map">
+      <iframe src="https://yandex.ru/map-widget/v1/?z=15&amp;ol=biz&amp;oid=178258624214" title="Офис Таксимании на Яндекс Картах" loading="lazy" allowfullscreen></iframe>
+    </div>
+  </div>
+</section>
+  <section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="faq-wrap">
+        <div class="why__sticky">
+          <p class="eyebrow" data-reveal>Вопросы и ответы</p>
+          <h2 class="h2" id="faq-title" data-split>Как нас <span class="tone">найти</span></h2>
+          <p class="lead" style="margin-top:24px" data-reveal>Не нашли ответ? Позвоните — поддержка работает круглосуточно.</p>
+          <button class="btn" type="button" data-enquiry data-heading="Задать вопрос" data-reveal>Задать вопрос <span class="btn__icon"><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></span></button>
+        </div>
+        <div class="faq" data-stagger="fade" data-step="60">
+          <details>
+            <summary>Где выдают автомобили?<span class="faq__plus" aria-hidden="true"></span></summary>
+            <div class="faq__body"><p>В офисе парка: Москва, Загородное шоссе, 1, корп. 2, стр. 10.</p></div>
+          </details>
+          <details>
+            <summary>Как добраться до офиса?<span class="faq__plus" aria-hidden="true"></span></summary>
+            <div class="faq__body"><p>5 минут пешком от метро и МЦК. На машине удобно <a class="link-arrow" href="https://yandex.ru/maps/?rtext=~55.697884%2C37.614931&amp;rtt=auto" target="_blank" rel="noopener">построить маршрут в Яндекс Картах</a>.</p></div>
+          </details>
+          <details>
+            <summary>Нужно ли договариваться о визите заранее?<span class="faq__plus" aria-hidden="true"></span></summary>
+            <div class="faq__body"><p>Да, лучше оставить заявку или позвонить: менеджер согласует время встречи и проверит, свободна ли выбранная машина.</p></div>
+          </details>
+          <details>
+            <summary>Можно ли написать в мессенджер?<span class="faq__plus" aria-hidden="true"></span></summary>
+            <div class="faq__body"><p>Да, пишите нам в <a href="https://t.me/taxinazagorodnom" target="_blank" rel="noopener" style="text-decoration:underline">Telegram</a> или в чат на сайте — кнопка связи в правом нижнем углу.</p></div>
+          </details>
+          <details>
+            <summary>Как работает поддержка?<span class="faq__plus" aria-hidden="true"></span></summary>
+            <div class="faq__body"><p>Служба поддержки работает круглосуточно, без перерывов и выходных. Телефон — <a href="tel:+74950851616" style="text-decoration:underline">+7 (495) 085-16-16</a>.</p></div>
+          </details>
+          <details>
+            <summary>Как сдать автомобиль?<span class="faq__plus" aria-hidden="true"></span></summary>
+            <div class="faq__body"><p>Предупредите нас за неделю по электронной почте <a href="mailto:maniatax@yandex.ru" style="text-decoration:underline">maniatax@yandex.ru</a>: укажите ФИО и дату сдачи.</p></div>
+          </details>
         </div>
       </div>
     </div>
-    <iframe class="contacts__map" src="https://yandex.ru/map-widget/v1/?z=12&amp;ol=biz&amp;oid=178258624214" title="Офис Таксимании на Яндекс Картах" loading="lazy" allowfullscreen></iframe>
-  </div>
-</section>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Где выдают автомобили?","acceptedAnswer":{"@type":"Answer","text":"В офисе парка: Москва, Загородное шоссе, 1, корп. 2, стр. 10."}},{"@type":"Question","name":"Как добраться до офиса?","acceptedAnswer":{"@type":"Answer","text":"5 минут пешком от метро и МЦК. На машине удобно построить маршрут в Яндекс Картах."}},{"@type":"Question","name":"Нужно ли договариваться о визите заранее?","acceptedAnswer":{"@type":"Answer","text":"Да, лучше оставить заявку или позвонить: менеджер согласует время встречи и проверит, свободна ли выбранная машина."}},{"@type":"Question","name":"Можно ли написать в мессенджер?","acceptedAnswer":{"@type":"Answer","text":"Да, пишите нам в Telegram или в чат на сайте — кнопка связи в правом нижнем углу."}},{"@type":"Question","name":"Как работает поддержка?","acceptedAnswer":{"@type":"Answer","text":"Служба поддержки работает круглосуточно, без перерывов и выходных. Телефон — +7 (495) 085-16-16."}},{"@type":"Question","name":"Как сдать автомобиль?","acceptedAnswer":{"@type":"Answer","text":"Предупредите нас за неделю по электронной почте maniatax@yandex.ru: укажите ФИО и дату сдачи."}}]}</script>
+  </section>
 
 </main>
 <footer class="footer" data-hide-float>
@@ -239,9 +297,9 @@
         <ul class="footer__links">
           <li><a href="../pravila-arendy/">Правила аренды</a></li>
           <li><a href="../pravila-arendy/#requirements">Требования и документы</a></li>
-          <li><a href="../ceny/">Цены и заработок</a></li>
+          <li><a href="../zarabotok-v-taksi/">Заработок в такси</a></li>
           <li><a href="../pravila-arendy/#faq">Частые вопросы</a></li>
-          <li><a href="../stati/">Полезные статьи</a></li>
+          <li><a href="../blog/">Блог</a></li>
         </ul>
       </div>
       <div>
@@ -286,14 +344,6 @@
         <span class="contact-widget__symbol" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-tg"></use></svg></span>
         <strong>Telegram</strong><svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"></use></svg>
       </a>
-      <div class="contact-widget__option contact-widget__option--unavailable">
-        <span class="contact-widget__symbol" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg></span>
-        <span><strong>WhatsApp</strong><small>Ссылка уточняется</small></span>
-      </div>
-      <div class="contact-widget__option contact-widget__option--unavailable">
-        <span class="contact-widget__symbol" aria-hidden="true"><img src="../assets/img/max-messenger.svg" alt="" width="100" height="100"></span>
-        <span><strong>MAX</strong><small>Ссылка уточняется</small></span>
-      </div>
       <button class="contact-widget__option contact-widget__option--chat" type="button" data-contact-chat>
         <img class="contact-widget__avatar" src="../assets/img/chat-mikhail.jpg" alt="" width="256" height="256" loading="lazy">
         <span><strong>Чат на сайте</strong><small>Михаил, менеджер парка</small></span><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
@@ -351,21 +401,17 @@
 
   <div class="dialog__inner">
     <h2 class="dialog__title" id="enquiry-title" data-title tabindex="-1">Оставить заявку</h2>
-    <p class="dialog__text">Менеджер свяжется с вами в ближайшее время и поможет с выбором автомобиля.</p>
+    <p class="dialog__text" data-dialog-text>Менеджер свяжется с вами в ближайшее время и поможет с выбором автомобиля.</p>
     <div class="dialog__context" data-context hidden></div>
     <div data-form-box>
       <form class="form" method="dialog" data-demo-form novalidate>
-        <input type="hidden" name="tariff"><input type="hidden" name="schedule"><input type="hidden" name="plan">
+        <input type="hidden" name="format" value="rent"><input type="hidden" name="tariff"><input type="hidden" name="schedule"><input type="hidden" name="plan">
         <div class="form__row">
   <label class="field"><span class="field__label">Имя</span><input class="input" name="name" required placeholder="Как к вам обращаться" autocomplete="name"><span class="field__error">Укажите имя</span></label>
   <label class="field"><span class="field__label">Телефон</span><input class="input" type="tel" name="phone" required placeholder="+7 (___) ___-__-__" inputmode="tel" autocomplete="tel"><span class="field__error">Введите номер полностью</span></label>
 </div>
 
         <div class="form__options" data-enquiry-options>
-          <div class="radio-seg" role="radiogroup" aria-label="Формат работы">
-            <label><input type="radio" name="format" value="rent" checked><span>Аренда</span></label>
-            <label><input type="radio" name="format" value="buyout"><span>Аренда с выкупом</span></label>
-          </div>
           <label class="field"><span class="field__label">Автомобиль</span><select class="select" name="model"><option value="">Пока не выбрал — нужна консультация</option></select></label>
           <label class="check"><input type="checkbox" name="agree" required><span>Согласен с <a href="https://таксимания.рф/personaldata" target="_blank" rel="noopener">политикой обработки персональных данных</a> и <a href="https://таксимания.рф/offer-agreement" target="_blank" rel="noopener">публичной офертой</a></span></label>
         </div>

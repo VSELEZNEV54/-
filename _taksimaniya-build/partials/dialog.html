@@ -3,17 +3,13 @@
 
   <div class="dialog__inner">
     <h2 class="dialog__title" id="enquiry-title" data-title tabindex="-1">Оставить заявку</h2>
-    <p class="dialog__text">Менеджер свяжется с вами в ближайшее время и поможет с выбором автомобиля.</p>
+    <p class="dialog__text" data-dialog-text>Менеджер свяжется с вами в ближайшее время и поможет с выбором автомобиля.</p>
     <div class="dialog__context" data-context hidden></div>
     <div data-form-box>
       <form class="form" method="dialog" data-demo-form novalidate>
-        <input type="hidden" name="tariff"><input type="hidden" name="schedule"><input type="hidden" name="plan">
+        <input type="hidden" name="format" value="rent"><input type="hidden" name="tariff"><input type="hidden" name="schedule"><input type="hidden" name="plan">
         {{> lead-fields}}
         <div class="form__options" data-enquiry-options>
-          <div class="radio-seg" role="radiogroup" aria-label="Формат работы">
-            <label><input type="radio" name="format" value="rent" checked><span>Аренда</span></label>
-            <label><input type="radio" name="format" value="buyout"><span>Аренда с выкупом</span></label>
-          </div>
           <label class="field"><span class="field__label">Автомобиль</span><select class="select" name="model"><option value="">Пока не выбрал — нужна консультация</option></select></label>
           <label class="check"><input type="checkbox" name="agree" required><span>Согласен с <a href="https://таксимания.рф/personaldata" target="_blank" rel="noopener">политикой обработки персональных данных</a> и <a href="https://таксимания.рф/offer-agreement" target="_blank" rel="noopener">публичной офертой</a></span></label>
         </div>

@@ -1,0 +1,13 @@
+<section class="section section--tight model-overview" id="about-model" aria-labelledby="overview-title">
+  <div class="container">
+    <h2 class="h2" id="overview-title">О модели {{model_name}}</h2>
+    <div class="detail model-summary">
+      {{> car-gallery}}
+      <div class="detail__info">
+        <h3 class="h3">Характеристики</h3>
+        <dl class="detail__specs">{{specs}}</dl>
+        {{offer_details}}
+      </div>
+    </div>
+  </div>
+</section>

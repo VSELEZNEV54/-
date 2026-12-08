@@ -92,10 +92,10 @@
           </div>
         </div>
         <a class="nav__link" href="../../vykup-avto/" aria-current="page">Выкуп авто</a>
-        <a class="nav__link" href="../../ceny/#calc">Калькулятор</a>
+        <a class="nav__link" href="../../zarabotok-v-taksi/">Заработок</a>
         <a class="nav__link" href="../../o-kompanii/">О компании</a>
         <a class="nav__link" href="../../otzyvy/">Отзывы</a>
-        <a class="nav__link" href="../../stati/">Блог</a>
+        <a class="nav__link" href="../../blog/">Блог</a>
         <a class="nav__link" href="../../kontakty/">Контакты</a>
       </nav>
       <div class="header__right">
@@ -121,9 +121,9 @@
       <a href="../../arenda-avto/ekonom/">Эконом</a><a href="../../arenda-avto/komfort/">Комфорт</a><a href="../../arenda-avto/komfort-plus/">Комфорт+</a><a href="../../arenda-avto/biznes/">Бизнес</a>
     </div>
     <a href="../../vykup-avto/" aria-current="page">Выкуп авто <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
-    <a href="../../ceny/#calc">Калькулятор <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+    <a href="../../zarabotok-v-taksi/">Заработок <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
     <a href="../../otzyvy/">Отзывы <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
-    <a href="../../stati/">Блог <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+    <a href="../../blog/">Блог <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
     <a href="../../kontakty/">Контакты <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
     <a href="../../o-kompanii/">О компании <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
   </nav>
@@ -152,13 +152,54 @@
       <dl class="model-hero__terms" aria-label="Условия для водителя">
         <div><dt>Тариф</dt><dd>Комфорт+</dd></div>
         <div><dt>Выкуп на 1,5 года</dt><dd>3 200 <small>₽/сутки</small></dd></div>
-        <div class="model-hero__driver"><dt>Требования к водителю</dt><dd><a href="../../pravila-arendy/#requirements">От 21 года · стаж от 3 лет</a></dd></div>
       </dl>
       <div class="model-hero__actions"><button type="button" class="btn btn--dark" data-enquiry data-car="faw-bestune-b70" data-format="buyout">Заявка на выкуп<span class="btn__icon"><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></span></button></div>
     </div>
   </div>
 </section>
-<section class="section section--tight model-overview" id="about-model" aria-labelledby="overview-title">
+
+  <section class="section" id="calc" aria-labelledby="calc-title" data-hide-float>
+  <div class="container">
+    <div class="sec-head">
+      <h2 class="h2" id="calc-title" data-split>Сколько можно заработать <span class="tone">на FAW Bestune B70</span></h2>
+      <p class="sec-head__side" data-reveal>Укажите график смен на FAW Bestune B70 — калькулятор покажет примерную выручку за неделю, месяц и одну смену.</p>
+    </div>
+    <div class="calc" data-calc data-model="faw-bestune-b70">
+      <div class="calc__panel" data-reveal>
+        <div class="calc__group">
+          <label class="calc__label" for="calc-plan">Условия для FAW Bestune B70</label><select class="select" id="calc-plan" data-calc-plan><option value="buyout-0">Выкуп на 1,5 года · 3 200 ₽/сутки</option></select>
+        </div>
+        <div class="calc__group">
+          <label class="calc__label" for="calc-days">Рабочих дней в неделю <output data-out="days" for="calc-days">6</output></label>
+          <input class="range" id="calc-days" type="range" name="days" min="3" max="7" step="1" value="6">
+          <div class="range__scale" aria-hidden="true"><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span></div>
+        </div>
+        <div class="calc__group">
+          <label class="calc__label" for="calc-hours">Часов в день <output data-out="hours" for="calc-hours">10</output></label>
+          <input class="range" id="calc-hours" type="range" name="hours" min="6" max="12" step="1" value="10">
+          <div class="range__scale" aria-hidden="true"><span>6 ч</span><span>8 ч</span><span>10 ч</span><span>12 ч</span></div>
+        </div>
+      </div>
+      <div class="calc__result" data-reveal style="--d:120">
+        <div aria-live="polite">
+          <p class="calc__result-label">Примерная выручка на тарифе «<span data-out="tariff">Комфорт+</span>»</p>
+          <p class="calc__period">За неделю</p>
+          <p class="calc__sum"><span data-out="week">83 640</span> ₽</p>
+          <dl class="calc__rows">
+            <div class="calc__month"><dt>За месяц</dt><dd><span data-out="month">358 500</span> ₽</dd></div>
+            <div><dt>За одну смену</dt><dd data-out="shift">13 940 ₽</dd></div>
+          </dl>
+        </div>
+        <div class="calc__foot">
+          <button class="btn" type="button" data-enquiry data-enquiry-short data-calc-cta data-tariff="comfort-plus" data-car="faw-bestune-b70" data-format="buyout" data-plan="buyout-0"><span data-calc-label>Заявка на выкуп</span> <span class="btn__icon"><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></span></button>
+          <p class="calc__note">Примерная выручка зависит от заказов и времени на линии. Плата за машину и другие расходы считаются отдельно.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+  <section class="section section--tight model-overview" id="about-model" aria-labelledby="overview-title">
   <div class="container">
     <h2 class="h2" id="overview-title">О модели FAW Bestune B70</h2>
     <div class="detail model-summary">
@@ -181,7 +222,7 @@
         <h3 class="h3 detail__terms-title">Сроки и платежи по выкупу</h3>
       <div class="detail__prices"><div class="detail__price detail__price--buyout"><span>Выкуп на 1,5 года</span><b>3 200 ₽/сутки</b></div></div>
       <p class="detail__note">Первый взнос, график, общую сумму и порядок перехода собственности уточняйте по договору.</p>
-      <a class="link-arrow" href="../../arenda-avto/faw-bestune-b70/">Посмотреть обычную аренду <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+      <a class="link-arrow detail__switch" href="../../arenda-avto/faw-bestune-b70/">Посмотреть обычную аренду <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
       </div>
     </div>
   </div>
@@ -193,45 +234,6 @@
       <div class="model-benefits__grid"><article><span class="model-benefit-icon"><svg class="icon" aria-hidden="true"><use href="#i-car"></use></svg></span><h3>Короткий срок выкупа</h3><p>FAW Bestune B70 можно выкупить за полтора года. Для начала работы в «Комфорт+» есть и обычная аренда.</p></article><article><span class="model-benefit-icon"><svg class="icon" aria-hidden="true"><use href="#i-fuel"></use></svg></span><h3>Планирование затрат на бензин</h3><p>Расход FAW Bestune B70 — 9,5 л / 100 км. По нему можно заранее оценить расходы на топливо для своего пробега.</p></article><article><span class="model-benefit-icon"><svg class="icon" aria-hidden="true"><use href="#i-wrench"></use></svg></span><h3>Обслуживание в парке</h3><p>Плановое обслуживание FAW Bestune B70 проходит в сервисе Таксимании. С вопросами по машине можно обратиться в поддержку парка круглосуточно.</p></article></div>
     </div>
   </section>
-  <section class="section" id="calc" aria-labelledby="calc-title" data-hide-float>
-  <div class="container">
-    <div class="sec-head">
-      <h2 class="h2" id="calc-title" data-split>Сколько можно <span class="tone">заработать за неделю</span></h2>
-      <p class="sec-head__side" data-reveal>Укажите график для FAW Bestune B70, чтобы оценить выручку за смену и за неделю.</p>
-    </div>
-    <div class="calc" data-calc data-model="faw-bestune-b70">
-      <div class="calc__panel" data-reveal>
-        <div class="calc__group">
-          <label class="calc__label" for="calc-plan">Условия для FAW Bestune B70</label><select class="select" id="calc-plan" data-calc-plan><option value="buyout-0">Выкуп на 1,5 года · 3 200 ₽/сутки</option></select>
-        </div>
-        <div class="calc__group">
-          <label class="calc__label" for="calc-days">Рабочих дней в неделю <output data-out="days" for="calc-days">6</output></label>
-          <input class="range" id="calc-days" type="range" name="days" min="3" max="7" step="1" value="6">
-          <div class="range__scale" aria-hidden="true"><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span></div>
-        </div>
-        <div class="calc__group">
-          <label class="calc__label" for="calc-hours">Часов в день <output data-out="hours" for="calc-hours">10</output></label>
-          <input class="range" id="calc-hours" type="range" name="hours" min="6" max="12" step="1" value="10">
-          <div class="range__scale" aria-hidden="true"><span>6 ч</span><span>8 ч</span><span>10 ч</span><span>12 ч</span></div>
-        </div>
-      </div>
-      <div class="calc__result" data-reveal style="--d:120">
-        <div aria-live="polite">
-          <p class="calc__result-label">Выручка за неделю на тарифе «<span data-out="tariff">Комфорт+</span>»</p>
-          <p class="calc__sum"><span data-out="week">83 640</span> ₽</p>
-          <dl class="calc__rows">
-            <div><dt>Выручка за смену</dt><dd data-out="shift">13 940 ₽</dd></div>
-          </dl>
-        </div>
-        <div class="calc__foot">
-          <button class="btn" type="button" data-enquiry data-enquiry-short data-calc-cta data-tariff="comfort-plus" data-car="faw-bestune-b70" data-format="buyout" data-plan="buyout-0"><span data-calc-label>Заявка на выкуп</span> <span class="btn__icon"><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></span></button>
-          <p class="calc__note">Примерная выручка зависит от заказов и времени на линии. Плата за машину и другие расходы считаются отдельно.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
   <section class="section" aria-labelledby="related-title">
     <div class="container">
       <div class="sec-head"><h2 class="h2" id="related-title">Другие машины с выкупом</h2><a class="link-arrow" href="../../vykup-avto/">Смотреть каталог <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a></div>
@@ -282,16 +284,69 @@
   </article></div>
     </div>
   </section>
+    <section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="faq-wrap">
+        <div class="why__sticky">
+          <p class="eyebrow" data-reveal>Вопросы и ответы</p>
+          <h2 class="h2" id="faq-title" data-split>Вопросы <span class="tone">о FAW Bestune B70</span></h2>
+          <p class="lead" style="margin-top:24px" data-reveal>Не нашли ответ? Позвоните — поддержка работает круглосуточно.</p>
+          <button class="btn" type="button" data-enquiry data-heading="Задать вопрос" data-reveal>Задать вопрос <span class="btn__icon"><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></span></button>
+        </div>
+        <div class="faq" data-stagger="fade" data-step="60">
+          <details>
+            <summary>Сколько стоит FAW Bestune B70 в сутки?<span class="faq__plus" aria-hidden="true"></span></summary>
+            <div class="faq__body"><p>Выкуп на 1,5 года — 3 200 ₽ в сутки.</p></div>
+          </details>
+          <details>
+            <summary>Можно ли взять FAW Bestune B70 в обычную аренду?<span class="faq__plus" aria-hidden="true"></span></summary>
+            <div class="faq__body"><p>Да, FAW Bestune B70 можно взять и в обычную аренду — <a class="link-arrow" href="../../arenda-avto/faw-bestune-b70/">условия аренды</a>.</p></div>
+          </details>
+          <details>
+            <summary>Какой расход у FAW Bestune B70?<span class="faq__plus" aria-hidden="true"></span></summary>
+            <div class="faq__body"><p>9,5 л / 100 км. По расходу можно заранее оценить траты на топливо для своего пробега.</p></div>
+          </details>
+          <details>
+            <summary>Можно ли посмотреть машину до оформления?<span class="faq__plus" aria-hidden="true"></span></summary>
+            <div class="faq__body"><p>Да. Оставьте заявку или позвоните — менеджер согласует время встречи в офисе на Загородном шоссе, покажет доступные машины и расскажет об условиях.</p></div>
+          </details>
+          <details>
+            <summary>Нужен ли первый взнос?<span class="faq__plus" aria-hidden="true"></span></summary>
+            <div class="faq__body"><p>Сумму первого платежа и график указываем в договоре. Попросите менеджера рассчитать их для выбранного срока.</p></div>
+          </details>
+          <details>
+            <summary>Что нужно для оформления?<span class="faq__plus" aria-hidden="true"></span></summary>
+            <div class="faq__body"><p>Водительское удостоверение, паспорт, сертификат КИС «АРТ», СНИЛС и справка об отсутствии судимости. Иностранным гражданам также нужны регистрация и справки об отсутствии судимости в РФ и в стране гражданства.</p></div>
+          </details>
+        </div>
+      </div>
+    </div>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Сколько стоит FAW Bestune B70 в сутки?","acceptedAnswer":{"@type":"Answer","text":"Выкуп на 1,5 года — 3 200 ₽ в сутки."}},{"@type":"Question","name":"Можно ли взять FAW Bestune B70 в обычную аренду?","acceptedAnswer":{"@type":"Answer","text":"Да, FAW Bestune B70 можно взять и в обычную аренду — условия аренды."}},{"@type":"Question","name":"Какой расход у FAW Bestune B70?","acceptedAnswer":{"@type":"Answer","text":"9,5 л / 100 км. По расходу можно заранее оценить траты на топливо для своего пробега."}},{"@type":"Question","name":"Можно ли посмотреть машину до оформления?","acceptedAnswer":{"@type":"Answer","text":"Да. Оставьте заявку или позвоните — менеджер согласует время встречи в офисе на Загородном шоссе, покажет доступные машины и расскажет об условиях."}},{"@type":"Question","name":"Нужен ли первый взнос?","acceptedAnswer":{"@type":"Answer","text":"Сумму первого платежа и график указываем в договоре. Попросите менеджера рассчитать их для выбранного срока."}},{"@type":"Question","name":"Что нужно для оформления?","acceptedAnswer":{"@type":"Answer","text":"Водительское удостоверение, паспорт, сертификат КИС «АРТ», СНИЛС и справка об отсутствии судимости. Иностранным гражданам также нужны регистрация и справки об отсутствии судимости в РФ и в стране гражданства."}}]}</script>
+  </section>
+
   <section class="section section--tight contact-section" id="contacts" aria-labelledby="contacts-title" data-hide-float>
   <div class="contacts">
     <div class="container contacts__overlay">
       <div class="contacts__card">
         <h2 class="h2" id="contacts-title">Контакты</h2>
-        <dl class="contacts__list">
-          <div><dt>Телефон</dt><dd><a href="tel:+74950851616">+7 (495) 085-16-16</a><small>Круглосуточно</small></dd></div>
-          <div><dt>Почта</dt><dd><a href="mailto:maniatax@yandex.ru">maniatax@yandex.ru</a></dd></div>
-          <div><dt>Адрес</dt><dd>Москва, Загородное шоссе, 1, корп. 2, стр. 10</dd></div>
-        </dl>
+        <ul class="contacts__list">
+          <li>
+            <span class="contacts__ico" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg></span>
+            <span class="contacts__item"><small>Телефон · круглосуточно</small><a href="tel:+74950851616">+7 (495) 085-16-16</a></span>
+          </li>
+          <li>
+            <span class="contacts__ico" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-tg"></use></svg></span>
+            <span class="contacts__item"><small>Telegram</small><a href="https://t.me/taxinazagorodnom" target="_blank" rel="noopener">@taxinazagorodnom</a></span>
+          </li>
+          <li>
+            <span class="contacts__ico" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg></span>
+            <span class="contacts__item"><small>Почта</small><a href="mailto:maniatax@yandex.ru">maniatax@yandex.ru</a></span>
+          </li>
+          <li>
+            <span class="contacts__ico" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-pin"></use></svg></span>
+            <span class="contacts__item"><small>Офис выдачи · 5 минут от метро и МЦК</small><span>Москва, Загородное шоссе, 1, корп. 2, стр. 10</span></span>
+          </li>
+        </ul>
         <div class="contacts__actions">
           <a class="btn btn--outline" href="https://yandex.ru/maps/?rtext=~55.697884%2C37.614931&amp;rtt=auto" target="_blank" rel="noopener">Построить маршрут <span class="btn__icon"><svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"></use></svg><svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"></use></svg></span></a>
           <button class="btn" type="button" data-enquiry data-enquiry-short>Оставить заявку <span class="btn__icon"><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></span></button>
@@ -373,9 +428,9 @@
         <ul class="footer__links">
           <li><a href="../../pravila-arendy/">Правила аренды</a></li>
           <li><a href="../../pravila-arendy/#requirements">Требования и документы</a></li>
-          <li><a href="../../ceny/">Цены и заработок</a></li>
+          <li><a href="../../zarabotok-v-taksi/">Заработок в такси</a></li>
           <li><a href="../../pravila-arendy/#faq">Частые вопросы</a></li>
-          <li><a href="../../stati/">Полезные статьи</a></li>
+          <li><a href="../../blog/">Блог</a></li>
         </ul>
       </div>
       <div>
@@ -420,14 +475,6 @@
         <span class="contact-widget__symbol" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-tg"></use></svg></span>
         <strong>Telegram</strong><svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"></use></svg>
       </a>
-      <div class="contact-widget__option contact-widget__option--unavailable">
-        <span class="contact-widget__symbol" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg></span>
-        <span><strong>WhatsApp</strong><small>Ссылка уточняется</small></span>
-      </div>
-      <div class="contact-widget__option contact-widget__option--unavailable">
-        <span class="contact-widget__symbol" aria-hidden="true"><img src="../../assets/img/max-messenger.svg" alt="" width="100" height="100"></span>
-        <span><strong>MAX</strong><small>Ссылка уточняется</small></span>
-      </div>
       <button class="contact-widget__option contact-widget__option--chat" type="button" data-contact-chat>
         <img class="contact-widget__avatar" src="../../assets/img/chat-mikhail.jpg" alt="" width="256" height="256" loading="lazy">
         <span><strong>Чат на сайте</strong><small>Михаил, менеджер парка</small></span><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
@@ -485,21 +532,17 @@
 
   <div class="dialog__inner">
     <h2 class="dialog__title" id="enquiry-title" data-title tabindex="-1">Оставить заявку</h2>
-    <p class="dialog__text">Менеджер свяжется с вами в ближайшее время и поможет с выбором автомобиля.</p>
+    <p class="dialog__text" data-dialog-text>Менеджер свяжется с вами в ближайшее время и поможет с выбором автомобиля.</p>
     <div class="dialog__context" data-context hidden></div>
     <div data-form-box>
       <form class="form" method="dialog" data-demo-form novalidate>
-        <input type="hidden" name="tariff"><input type="hidden" name="schedule"><input type="hidden" name="plan">
+        <input type="hidden" name="format" value="rent"><input type="hidden" name="tariff"><input type="hidden" name="schedule"><input type="hidden" name="plan">
         <div class="form__row">
   <label class="field"><span class="field__label">Имя</span><input class="input" name="name" required placeholder="Как к вам обращаться" autocomplete="name"><span class="field__error">Укажите имя</span></label>
   <label class="field"><span class="field__label">Телефон</span><input class="input" type="tel" name="phone" required placeholder="+7 (___) ___-__-__" inputmode="tel" autocomplete="tel"><span class="field__error">Введите номер полностью</span></label>
 </div>
 
         <div class="form__options" data-enquiry-options>
-          <div class="radio-seg" role="radiogroup" aria-label="Формат работы">
-            <label><input type="radio" name="format" value="rent" checked><span>Аренда</span></label>
-            <label><input type="radio" name="format" value="buyout"><span>Аренда с выкупом</span></label>
-          </div>
           <label class="field"><span class="field__label">Автомобиль</span><select class="select" name="model"><option value="">Пока не выбрал — нужна консультация</option></select></label>
           <label class="check"><input type="checkbox" name="agree" required><span>Согласен с <a href="https://таксимания.рф/personaldata" target="_blank" rel="noopener">политикой обработки персональных данных</a> и <a href="https://таксимания.рф/offer-agreement" target="_blank" rel="noopener">публичной офертой</a></span></label>
         </div>

@@ -92,10 +92,10 @@
           </div>
         </div>
         <a class="nav__link" href="../vykup-avto/">Выкуп авто</a>
-        <a class="nav__link" href="../ceny/#calc">Калькулятор</a>
+        <a class="nav__link" href="../zarabotok-v-taksi/">Заработок</a>
         <a class="nav__link" href="../o-kompanii/">О компании</a>
         <a class="nav__link" href="../otzyvy/">Отзывы</a>
-        <a class="nav__link" href="../stati/">Блог</a>
+        <a class="nav__link" href="../blog/">Блог</a>
         <a class="nav__link" href="../kontakty/">Контакты</a>
       </nav>
       <div class="header__right">
@@ -121,9 +121,9 @@
       <a href="../arenda-avto/ekonom/">Эконом</a><a href="../arenda-avto/komfort/">Комфорт</a><a href="../arenda-avto/komfort-plus/">Комфорт+</a><a href="../arenda-avto/biznes/">Бизнес</a>
     </div>
     <a href="../vykup-avto/">Выкуп авто <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
-    <a href="../ceny/#calc">Калькулятор <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+    <a href="../zarabotok-v-taksi/">Заработок <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
     <a href="../otzyvy/">Отзывы <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
-    <a href="../stati/">Блог <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+    <a href="../blog/">Блог <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
     <a href="../kontakty/">Контакты <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
     <a href="../o-kompanii/">О компании <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
   </nav>
@@ -298,9 +298,9 @@
         <ul class="footer__links">
           <li><a href="../pravila-arendy/">Правила аренды</a></li>
           <li><a href="../pravila-arendy/#requirements">Требования и документы</a></li>
-          <li><a href="../ceny/">Цены и заработок</a></li>
+          <li><a href="../zarabotok-v-taksi/">Заработок в такси</a></li>
           <li><a href="../pravila-arendy/#faq">Частые вопросы</a></li>
-          <li><a href="../stati/">Полезные статьи</a></li>
+          <li><a href="../blog/">Блог</a></li>
         </ul>
       </div>
       <div>
@@ -345,14 +345,6 @@
         <span class="contact-widget__symbol" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-tg"></use></svg></span>
         <strong>Telegram</strong><svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"></use></svg>
       </a>
-      <div class="contact-widget__option contact-widget__option--unavailable">
-        <span class="contact-widget__symbol" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"></use></svg></span>
-        <span><strong>WhatsApp</strong><small>Ссылка уточняется</small></span>
-      </div>
-      <div class="contact-widget__option contact-widget__option--unavailable">
-        <span class="contact-widget__symbol" aria-hidden="true"><img src="../assets/img/max-messenger.svg" alt="" width="100" height="100"></span>
-        <span><strong>MAX</strong><small>Ссылка уточняется</small></span>
-      </div>
       <button class="contact-widget__option contact-widget__option--chat" type="button" data-contact-chat>
         <img class="contact-widget__avatar" src="../assets/img/chat-mikhail.jpg" alt="" width="256" height="256" loading="lazy">
         <span><strong>Чат на сайте</strong><small>Михаил, менеджер парка</small></span><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
@@ -410,21 +402,17 @@
 
   <div class="dialog__inner">
     <h2 class="dialog__title" id="enquiry-title" data-title tabindex="-1">Оставить заявку</h2>
-    <p class="dialog__text">Менеджер свяжется с вами в ближайшее время и поможет с выбором автомобиля.</p>
+    <p class="dialog__text" data-dialog-text>Менеджер свяжется с вами в ближайшее время и поможет с выбором автомобиля.</p>
     <div class="dialog__context" data-context hidden></div>
     <div data-form-box>
       <form class="form" method="dialog" data-demo-form novalidate>
-        <input type="hidden" name="tariff"><input type="hidden" name="schedule"><input type="hidden" name="plan">
+        <input type="hidden" name="format" value="rent"><input type="hidden" name="tariff"><input type="hidden" name="schedule"><input type="hidden" name="plan">
         <div class="form__row">
   <label class="field"><span class="field__label">Имя</span><input class="input" name="name" required placeholder="Как к вам обращаться" autocomplete="name"><span class="field__error">Укажите имя</span></label>
   <label class="field"><span class="field__label">Телефон</span><input class="input" type="tel" name="phone" required placeholder="+7 (___) ___-__-__" inputmode="tel" autocomplete="tel"><span class="field__error">Введите номер полностью</span></label>
 </div>
 
         <div class="form__options" data-enquiry-options>
-          <div class="radio-seg" role="radiogroup" aria-label="Формат работы">
-            <label><input type="radio" name="format" value="rent" checked><span>Аренда</span></label>
-            <label><input type="radio" name="format" value="buyout"><span>Аренда с выкупом</span></label>
-          </div>
           <label class="field"><span class="field__label">Автомобиль</span><select class="select" name="model"><option value="">Пока не выбрал — нужна консультация</option></select></label>
           <label class="check"><input type="checkbox" name="agree" required><span>Согласен с <a href="https://таксимания.рф/personaldata" target="_blank" rel="noopener">политикой обработки персональных данных</a> и <a href="https://таксимания.рф/offer-agreement" target="_blank" rel="noopener">публичной офертой</a></span></label>
         </div>

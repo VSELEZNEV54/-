@@ -16,8 +16,8 @@ export function renderReview(site) {
     ["Главная", page => page.route === "/"],
     ["Аренда авто", page => page.route.startsWith("/arenda-avto/")],
     ["Выкуп авто", page => page.route.startsWith("/vykup-avto/")],
-    ["Информация о парке", page => !/^\/(?:arenda-avto\/|vykup-avto\/|stati\/)/.test(page.route) && page.route !== "/"],
-    ["Статьи", page => page.route.startsWith("/stati/")]
+    ["Информация о парке", page => !/^\/(?:arenda-avto\/|vykup-avto\/|blog\/)/.test(page.route) && page.route !== "/"],
+    ["Блог", page => page.route.startsWith("/blog/")]
   ];
   const sections = groups.map(([heading, belongsToGroup]) => {
     const links = pages.filter(belongsToGroup).map(({ route, title }) =>

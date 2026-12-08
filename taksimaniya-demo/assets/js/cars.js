@@ -11,6 +11,8 @@ window.TAXI_CLASSES = {
 const TAXI_SHIFT_RATES = [5000, 5800, 6600, 7400, 8200, 9100, 10000];
 window.TAXI_EARNINGS = (tariff, days, hours) =>
   Math.round(TAXI_SHIFT_RATES[hours - 6] * window.TAXI_CLASSES[tariff].earningsFactor * days);
+// Месяц считаем как 30 дней при том же графике смен, с округлением до сотен рублей.
+window.TAXI_MONTH = week => Math.round(week * 30 / 7 / 100) * 100;
 
 const driveVideo = (id, revision = "") => {
   const query = revision ? `?v=${revision}` : "";

@@ -1,0 +1,19 @@
+<section class="section drivers" id="drivers" aria-labelledby="drivers-title">
+  <div class="container drivers__wrap">
+    <div class="drivers__aside">
+      <p class="eyebrow" data-reveal>Рейтинг водителей</p>
+      <h2 class="h2" id="drivers-title" data-split>Сколько зарабатывают <span class="tone">водители Таксимании</span></h2>
+      <p class="drivers__sub" data-reveal>Выручка за {{drivers_period}} — пять водителей парка с лучшим результатом.</p>
+      <div class="drivers__stat" data-reveal>
+        <p class="drivers__stat-value">{{drivers_average}} ₽</p>
+        <p class="drivers__stat-label">средняя выручка за месяц у {{drivers_count}} водителей рейтинга</p>
+      </div>
+      <a class="btn drivers__cta" href="/zarabotok-v-taksi/#calc">Рассчитать свой доход {{arrow}}</a>
+    </div>
+    <div class="drivers__board">
+      <ol class="lb" aria-label="Топ-5 водителей по выручке за {{drivers_period}}" data-stagger="fade" data-step="70">{{drivers_rows}}</ol>
+      <p class="lb__rest">{{drivers_rest}}</p>
+      {{drivers_demo}}
+    </div>
+  </div>
+</section>

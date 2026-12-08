@@ -195,15 +195,16 @@
   }
 
   let enquiryTrigger;
+  const FUNNEL_TEXT = {
+    rent: "Менеджер перезвонит, подберёт машину под ваш тариф и график смен и пригласит в офис на выдачу.",
+    buyout: "Менеджер перезвонит и расскажет о первом взносе, графике платежей и сроке выкупа выбранной машины."
+  };
   function syncEnquiry() {
     const form = $("form", dlg);
     const select = form.elements.model;
     const fixedCar = byId(enquiryTrigger.dataset.car);
     const tariff = enquiryTrigger.dataset.tariff || fixedCar?.cls || "";
     const pool = fixedCar ? [fixedCar] : CARS.filter(car => !tariff || car.cls === tariff);
-    const radios = $$("input[name=format]", form);
-    radios.forEach(r => { r.disabled = !pool.some(car => plansFor(car).some(plan => plan.format === r.value)); });
-    if (!radios.some(r => r.checked && !r.disabled)) radios.find(r => !r.disabled).checked = true;
     const format = form.elements.format.value;
     const allowed = pool.filter(car => plansFor(car).some(plan => plan.format === format));
     fillModels(select, allowed, fixedCar?.id || select.value, Boolean(fixedCar));
@@ -215,9 +216,11 @@
     form.elements.plan.value = plan?.key || "";
     const cls = CLASSES[form.elements.tariff.value];
     const heading = $("[data-title]", dlg);
-    if (car) heading.textContent = format === "rent" ? "Заявка на аренду" : "Заявка на выкуп";
-    else if (cls) heading.textContent = `Заявка на тариф «${cls.name}»`;
-    else heading.textContent = enquiryTrigger.dataset.heading || "Оставить заявку";
+    const funnelHeading = format === "buyout" ? "Заявка на выкуп" : "Заявка на аренду";
+    if (car) heading.textContent = funnelHeading;
+    else if (enquiryTrigger.dataset.heading) heading.textContent = enquiryTrigger.dataset.heading;
+    else if (cls && format === "rent") heading.textContent = `Заявка на тариф «${cls.name}»`;
+    else heading.textContent = funnelHeading;
     const context = $("[data-context]", dlg);
     context.replaceChildren();
     context.hidden = !cls && !car && !form.elements.schedule.value;
@@ -240,13 +243,17 @@
     resetForms(dlg);
     enquiryTrigger = trigger;
     const car = byId(trigger.dataset.car);
-    const format = trigger.dataset.format || document.body.dataset.offerFormat || (car && !car.rent ? "buyout" : "rent");
+    // Аренда и выкуп — разные воронки: формат задаёт кнопка или страница, в форме его не переключают.
+    let format = trigger.dataset.format || document.body.dataset.offerFormat || "rent";
+    if (car && !plansFor(car).some(plan => plan.format === format)) format = car.rent ? "rent" : "buyout";
+    dlg.dataset.funnel = format;
+    $("[data-dialog-text]", dlg).textContent = FUNNEL_TEXT[format];
     const short = trigger.hasAttribute("data-enquiry-short");
     $("[data-enquiry-options]", dlg).hidden = short;
     $("[data-enquiry-privacy]", dlg).hidden = !short;
     $("input[name=agree]", dlg).disabled = short;
     $("select[name=model]", dlg).value = "";
-    $(`input[name=format][value="${format}"]`, dlg).checked = true;
+    $("input[name=format]", dlg).value = format;
     syncEnquiry();
   }
 
@@ -296,7 +303,7 @@
     });
     dlg.addEventListener("cancel", () => dlg.removeAttribute("data-motion"));
     dlg.addEventListener("change", e => {
-      if (e.target.matches('input[name="format"], select[name="model"]')) syncEnquiry();
+      if (e.target.matches('select[name="model"]')) syncEnquiry();
     });
     dlg.addEventListener("close", () => {
       if (dlg.open) return;
@@ -548,7 +555,8 @@
       for (const [key, value] of Object.entries({
         days: days.value, hours: hours.value, tariff: CLASSES[tariff].name,
         shift: `${money(earnings(tariff, 1, Number(hours.value)))} ₽`,
-        week: money(earnings(tariff, Number(days.value), Number(hours.value)))
+        week: money(earnings(tariff, Number(days.value), Number(hours.value))),
+        month: money(window.TAXI_MONTH(earnings(tariff, Number(days.value), Number(hours.value))))
       })) $(`[data-out="${key}"]`, calc).textContent = value;
       buttons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.tariff === tariff)));
       [days, hours].forEach(setRangeFill);

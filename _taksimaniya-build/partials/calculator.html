@@ -1,7 +1,7 @@
 <section class="section" id="calc" aria-labelledby="calc-title" data-hide-float>
   <div class="container">
     <div class="sec-head">
-      <h2 class="h2" id="calc-title" data-split>Сколько можно <span class="tone">заработать за неделю</span></h2>
+      <h2 class="h2" id="calc-title" data-split>{{calc_title}}</h2>
       <p class="sec-head__side" data-reveal>{{calc_intro}}</p>
     </div>
     <div class="calc" data-calc data-model="{{calc_model}}">
@@ -22,10 +22,12 @@
       </div>
       <div class="calc__result" data-reveal style="--d:120">
         <div aria-live="polite">
-          <p class="calc__result-label">Выручка за неделю на тарифе «<span data-out="tariff">{{calc_tariff_name}}</span>»</p>
+          <p class="calc__result-label">Примерная выручка на тарифе «<span data-out="tariff">{{calc_tariff_name}}</span>»</p>
+          <p class="calc__period">За неделю</p>
           <p class="calc__sum"><span data-out="week">{{calc_week}}</span> ₽</p>
           <dl class="calc__rows">
-            <div><dt>Выручка за смену</dt><dd data-out="shift">{{calc_shift}} ₽</dd></div>
+            <div class="calc__month"><dt>За месяц</dt><dd><span data-out="month">{{calc_month}}</span> ₽</dd></div>
+            <div><dt>За одну смену</dt><dd data-out="shift">{{calc_shift}} ₽</dd></div>
           </dl>
         </div>
         <div class="calc__foot">

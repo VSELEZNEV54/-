@@ -14,7 +14,7 @@
     {{> film-media}}
     <div class="container model-hero__content">
       <div class="home-hero__intro">
-        <h1 class="hero__title" id="hero-title"><span>Аренда авто под такси</span> <span>в Москве</span> <span class="tone">от&nbsp;1600 рублей в сутки</span></h1>
+        <h1 class="hero__title" id="hero-title"><span>Аренда авто под такси</span> <span>в&nbsp;Москве</span> <span class="tone">от&nbsp;1600 рублей в сутки</span></h1>
         <div class="home-hero__actions">
           <button class="btn" type="button" data-enquiry data-enquiry-short data-heading="Стать водителем">Стать водителем {{arrow}}</button>
         </div>
@@ -22,27 +22,7 @@
     </div>
   </section>
 
-  <section class="container home-figures" id="figures" aria-label="Таксимания в цифрах">
-    <ul class="home-figures__grid" data-stagger="fade" data-step="60">
-      <li>
-        <strong><span class="sr-only">13</span><span data-count="13" aria-hidden="true">13</span></strong>
-        <span>лет на рынке</span>
-      </li>
-      <li>
-        <strong><span class="sr-only">Больше 1 000</span><span aria-hidden="true"><span data-count="1000">1&nbsp;000</span>+</span></strong>
-        <span>машин в автопарке</span>
-      </li>
-      <li>
-        <strong><span class="sr-only">5 из 5</span><span data-count="5" data-decimals="1" data-decimal-separator="." aria-hidden="true">5.0</span></strong>
-        <span>Безупречная репутация</span>
-        <a href="https://yandex.ru/maps/org/taksimaniya/178258624214/reviews/" target="_blank" rel="noopener">500+ отзывов <span class="home-figures__review-source">на Яндекс <span class="home-figures__review-tail">Картах {{i:arrow-ur}}</span></span></a>
-      </li>
-      <li class="home-figures__partner">
-        <img src="assets/img/yandex-partner.webp" alt="Яндекс Go Такси" width="505" height="78">
-        <span>Официальный партнёр</span>
-      </li>
-    </ul>
-  </section>
+{{> figures}}
 
   <section class="section fleet-home" id="park" aria-labelledby="park-title">
     <div class="container">
@@ -67,25 +47,7 @@
 
   {{> quiz}}
 
-  <section class="section" id="tariffs" aria-labelledby="tariffs-title">
-    <div class="container">
-      <div class="sec-head">
-        <h2 class="h2" id="tariffs-title" data-split>Машины под ваш тариф <span class="tone">в Яндекс Такси</span></h2>
-        <p class="sec-head__side" data-reveal>Выберите класс, чтобы посмотреть модели и ставки аренды.</p>
-      </div>
-      <div class="tariff-cards">
-        {{tariff_cards}}
-        <button class="tariff-card tariff-card--join" type="button" data-enquiry data-enquiry-short
-          data-heading="Стать водителем Яндекс Go" aria-labelledby="tariff-join-title" aria-describedby="tariff-join-text">
-          <span>
-            <strong id="tariff-join-title">Стать водителем Яндекс&nbsp;Go</strong>
-            <span class="tariff-card__description" id="tariff-join-text">Подберём машину под ваш тариф и поможем выйти на линию.</span>
-          </span>
-          <span class="btn btn--light">Оставить заявку {{arrow}}</span>
-        </button>
-      </div>
-    </div>
-  </section>
+{{> tariffs}}
 
   <!-- ============ FORMATS ============ -->
   <section class="section" id="formats" aria-labelledby="formats-title">
@@ -132,82 +94,11 @@
 
   {{> calculator}}
 
-  <!-- ============ WHY ============ -->
-  <section class="section" id="why" aria-labelledby="why-title">
-    <div class="container">
-      <div class="why">
-        <div class="why__sticky">
-          <p class="eyebrow" data-reveal>Преимущества</p>
-          <h2 class="h2" id="why-title" data-split>Почему водители <span class="tone">выбирают Таксиманию</span></h2>
-          <p class="lead" style="margin-top:24px" data-reveal>Больше 10 лет помогаем водителям выбрать автомобиль, оформиться и выйти на линию.</p>
-          <ul class="why__chips" data-stagger="fade" data-step="60">
-            <li>{{i:shield}}Работа официально</li>
-            <li>{{i:calendar}}Гибкий график</li>
-            <li>{{i:fuel}}Яндекс Заправки</li>
-            <li>{{i:clock}}Оформление в офисе</li>
+{{> drivers}}
 
-          </ul>
-        </div>
-        <div class="why__list">
-          <article class="why__item" data-reveal>
-            <p class="why__num"><span data-count="10">10</span><small>минут</small></p>
-            <div class="why__text"><h3>Решение по выдаче</h3><p>Проверяем документы и принимаем решение по выдаче машины в течение 10 минут.</p></div>
-          </article>
-          <article class="why__item" data-reveal>
-            <p class="why__num">0 ₽<small>комиссии</small></p>
-            <div class="why__text"><h3>Без дополнительных комиссий за аренду</h3><p>Ставку фиксируем в договоре на выбранный автомобиль.</p></div>
-          </article>
-          <article class="why__item" data-reveal>
-            <p class="why__num">до <span data-count="3">3</span><small>лет</small></p>
-            <div class="why__text"><h3>Обслуживаем машины в своём сервисе</h3><p>Следим за состоянием автомобилей и своевременно проводим техобслуживание.</p></div>
-          </article>
-          <article class="why__item" data-reveal>
-            <p class="why__num">24/7</p>
-            <div class="why__text"><h3>Поддержка без выходных</h3><p>Сотрудники офиса помогают решать любые вопросы — от мелких неисправностей до проблем с ДТП.</p></div>
-          </article>
-          <article class="why__item" data-reveal>
-            <p class="why__num"><span data-count="15000">15 000</span><small>₽</small></p>
-            <div class="why__text"><h3>Моментальный вывод денег</h3><p>Подключаем к технологии быстрого вывода: круглосуточно, до 15 тысяч рублей.</p></div>
-          </article>
-          <article class="why__item" data-reveal>
-            <p class="why__num"><span data-count="1">1</span><small>день</small></p>
-            <div class="why__text"><h3>Бесплатный первый день</h3><p>При оформлении уточните у менеджера, на каких условиях можно получить первый день аренды бесплатно.</p></div>
-          </article>
-        </div>
-      </div>
-    </div>
-  </section>
+{{> why}}
 
-  <section class="section" id="start" aria-labelledby="steps-title">
-    <div class="container">
-      <div class="sec-head">
-        <h2 class="h2" id="steps-title">Выход на линию <span class="tone">за четыре шага</span></h2>
-        <button class="btn" type="button" data-enquiry data-enquiry-short>Оставить заявку {{arrow}}</button>
-      </div>
-      <ol class="steps__track" data-stagger="fade" data-step="85">
-        <li class="step">
-          <p class="step__n">Шаг <b>01</b></p>
-          <h3>Заявка</h3>
-          <p>Оставьте имя и телефон или позвоните. Мы свяжемся с вами и согласуем время встречи.</p>
-        </li>
-        <li class="step">
-          <p class="step__n">Шаг <b>02</b></p>
-          <h3>Встреча в офисе</h3>
-          <p>Приезжайте на Загородное шоссе. Проверим документы, покажем доступные машины и расскажем об условиях.</p>
-        </li>
-        <li class="step">
-          <p class="step__n">Шаг <b>03</b></p>
-          <h3>Оформление</h3>
-          <p>Вы выбираете автомобиль, мы оформляем документы и проводим инструктаж.</p>
-        </li>
-        <li class="step">
-          <p class="step__n">Шаг <b>04</b></p>
-          <h3>Выход на линию</h3>
-          <p>Получаете автомобиль и можете начинать работу. Условия бесплатного первого дня уточните при оформлении.</p>
-        </li>
-      </ol>
-    </div>
-  </section>
+{{> steps}}
 
 {{> requirements}}
 
@@ -220,7 +111,7 @@
     <div class="container">
       <h2 class="h2" id="blog-title" data-split>Полезное для <span class="tone">водителей такси в Москве</span></h2>
       <div class="slider__track" id="home-articles" role="region" tabindex="0" aria-label="Статьи для водителей">{{article_cards}}</div>
-      <a class="btn btn--sm articles-slider__all" href="/stati/">Все статьи {{arrow}}</a>
+      <a class="btn btn--sm articles-slider__all" href="/blog/">Все статьи {{arrow}}</a>
     </div>
   </section>
 

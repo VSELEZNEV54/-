@@ -8,19 +8,21 @@
 {{> header}}
 <main id="main">
   {{> model-hero}}
+  {{> calculator}}
+  {{> model-overview}}
   <section class="section section--tight model-benefits" aria-labelledby="benefits-title">
     <div class="container">
       <h2 class="h2" id="benefits-title">Чем удобен {{model_name}}</h2>
       <div class="model-benefits__grid">{{benefits}}</div>
     </div>
   </section>
-  {{> calculator}}
   <section class="section" aria-labelledby="related-title">
     <div class="container">
       <div class="sec-head"><h2 class="h2" id="related-title">{{related_title}}</h2><a class="link-arrow" href="{{catalog_url}}">Смотреть каталог {{i:arrow}}</a></div>
       <div class="catalog-grid">{{related}}</div>
     </div>
   </section>
+  {{> faq}}
   {{> contacts}}
 </main>
 {{> footer}}
