@@ -169,6 +169,13 @@ function filmVars(film) {
   };
 }
 
+// Варианты ролика для main.js: ключ - значение фильтра каталога (body или fuel), all - ролик без фильтра.
+function filmVariants(films) {
+  const list = Object.fromEntries(Object.entries(films).filter(([, film]) => film)
+    .map(([key, film]) => [key, { src: film.src, portraitSrc: film.portraitSrc, poster: film.poster, portraitPoster: film.portraitPoster }]));
+  return ` data-variants="${esc(JSON.stringify(list))}"`;
+}
+
 function modelMedia(car, film = modelFilm(car)) {
   if (film) return { partials: { "model-media": "film-media" }, ...filmVars(film) };
   return { partials: { "model-media": "photo-media" }, hero_photo: esc(car.img[0]) };
@@ -302,7 +309,7 @@ const defaults = {
   </figure>`,
   lead_title: "Решение по выдаче авто за 10 минут",
   lead_text: "Оставьте имя и телефон. Менеджер подберет машину под ваш тариф и договорится о встрече в офисе.",
-  eyebrow: "Таксимания", head_extra: "",
+  eyebrow: "Таксимания", head_extra: "", film_variants: "",
   calc_title: 'Сколько можно <span class="tone">заработать за неделю</span>',
   float_cta: `<button class="btn btn--sm" type="button" data-enquiry data-heading="Аренда автомобиля">Арендовать авто ${arrow}</button>`
 };
@@ -334,6 +341,17 @@ const buyoutFilm = {
   ...fleetFilm,
   mobileSrc: buyoutReel.src, portraitSrc: buyoutReel.src,
   mobilePoster: buyoutReel.poster, portraitPoster: buyoutReel.poster
+};
+
+// Ролик в шапке каталога аренды меняется вместе с фильтром: кроссоверы и седаны - склейки проездов, электромобили - проезд электромобиля.
+const montageFilm = (slug, posterCar) => versionFilm({
+  src: `assets/video/${slug}.mp4`, portraitSrc: `assets/video/${slug}-portrait.mp4`,
+  poster: `assets/img/cars/${posterCar}-proezd.webp`, portraitPoster: `assets/img/cars/${posterCar}-proezd-portrait.webp`
+});
+const rentalFilms = {
+  crossover: montageFilm("arenda-krossovery", "chery-tiggo-7-pro"),
+  sedan: montageFilm("arenda-sedany", "kia-optima"),
+  electro: modelFilm(cars.find(car => car.fuel === "electro" && car.rent && car.video))
 };
 const coverImage = "assets/img/cars/tiggo8-1.webp";
 const homeTitle = "Аренда авто под такси в Москве от 1600 ₽ в сутки | Таксимания";
@@ -420,7 +438,7 @@ add("/", "index", {
 const rentalCover = byFormat("rent").find(car => car.id === "kia-rio") || byFormat("rent")[0];
 add(rentalUrl, "avtopark", {
   ...seo("Аренда авто под такси в Москве | Таксимания", "Каталог машин в обычную аренду. Ставки по моделям и классы Эконом, Комфорт, Комфорт+ и Бизнес.", rentalCover.img[0], [["Аренда авто", rentalUrl]]),
-  ...catalogVars("rent"), ...modelMedia(rentalCover), cur: "rent", seo_block: seoBlock(rentalUrl), ...faqVars(faqSets.rent)
+  ...catalogVars("rent"), ...modelMedia(rentalCover), film_variants: filmVariants({ all: modelFilm(rentalCover), ...rentalFilms }), cur: "rent", seo_block: seoBlock(rentalUrl), ...faqVars(faqSets.rent)
 });
 function buyoutTerms() {
   const years = byFormat("buyout").flatMap(car => car.buyout.map(offer => parseFloat(offer.term.replace(",", "."))));

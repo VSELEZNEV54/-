@@ -166,6 +166,7 @@
     portraitFilm?.addEventListener("change", syncLoop);
     navigator.connection?.addEventListener("change", syncLoop);
     document.addEventListener("visibilitychange", syncLoop);
+    video.addEventListener("tm:film", syncLoop);
     syncLoop();
   }
   const heroLoop = $("[data-hero-loop]");
@@ -861,6 +862,21 @@
       const value = params.get(key);
       if (filterValues[key].has(value)) state[key] = value;
     }
+    // Ролик в шапке под выбранный кузов или тип двигателя (варианты задает сборка в data-variants).
+    const film = $("[data-hero-loop][data-variants]");
+    const variants = film ? JSON.parse(film.dataset.variants) : null;
+    // Пути в вариантах от корня сайта, как в сборке; на странице к ним нужен тот же префикс, что у data-src.
+    const prefix = film ? film.dataset.src.slice(0, film.dataset.src.indexOf("assets/")) : "";
+    function showFilm(key) {
+      const next = variants && (variants[key] || variants.all);
+      if (!next || film.dataset.src === prefix + next.src) return;
+      Object.assign(film.dataset, { src: prefix + next.src, portraitSrc: prefix + next.portraitSrc });
+      const picture = film.parentElement.querySelector("picture");
+      $("img", picture).src = prefix + next.poster;
+      const portrait = $('source[media="(max-aspect-ratio: 3/4)"]', picture);
+      if (portrait) portrait.srcset = prefix + next.portraitPoster;
+      film.dispatchEvent(new Event("tm:film"));
+    }
     function apply(scroll = false) {
       const list = cards.filter(card =>
         (state.body === "all" || state.body === card.dataset.body) &&
@@ -885,6 +901,7 @@
         link.href = target;
       }
       history.replaceState(null, "", location.pathname + suffix + location.hash);
+      showFilm(state.fuel !== "all" ? state.fuel : state.body);
       if (scroll) $("#catalog").scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
     }
     document.addEventListener("click", e => {
