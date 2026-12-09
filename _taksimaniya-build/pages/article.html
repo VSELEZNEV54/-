@@ -43,13 +43,13 @@
             <form class="form" method="dialog" data-demo-form novalidate>
               <input type="hidden" name="source" value="Статья: {{article_card_title}}">
               {{> lead-fields}}
-              <button class="btn btn--block" type="submit">Оставить заявку {{arrow}}</button>
-              <label class="check"><input type="checkbox" name="agree" required><span>Согласен с <a href="https://таксимания.рф/personaldata" target="_blank" rel="noopener">политикой обработки персональных данных</a> и <a href="https://таксимания.рф/offer-agreement" target="_blank" rel="noopener">публичной офертой</a></span></label>
+              {{> consents}}
+              <button class="btn btn--block" type="submit">Подобрать автомобиль {{arrow}}</button>
             </form>
             <div class="form-success" data-success hidden>
-              <h3 data-success-title tabindex="-1">Заявка заполнена</h3>
+              <h3 data-success-title tabindex="-1">Форма заполнена</h3>
               <p>Это предварительная версия сайта. Данные не отправлены.</p>
-              <button class="btn btn--dark btn--plain" type="button" data-form-again>Заполнить ещё раз</button>
+              <button class="btn btn--dark btn--plain" type="button" data-form-again>Заполнить еще раз</button>
             </div>
           </div>
         </aside>

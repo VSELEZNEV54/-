@@ -1,9 +1,9 @@
 /* Автопарк «Таксимании». Модели, характеристики и цены перенесены со старого сайта таксимания.рф (ноябрь 2026).
-   В рабочей версии эти данные будут приходить из CMS / учётной системы парка. */
+   В рабочей версии эти данные будут приходить из CMS / учетной системы парка. */
 window.TAXI_CLASSES = {
-  "econom": {"name": "Эконом", "url": "/arenda-avto/ekonom/", "earningsFactor": 1, "intro": "Kia Rio — компактный седан для городских смен. Сравните стоимость обычной аренды и программы с выкупом."},
-  "comfort": {"name": "Комфорт", "url": "/arenda-avto/komfort/", "earningsFactor": 1.4, "intro": "Для городских смен можно выбрать седан, кроссовер или электромобиль. Сравните расход топлива, запас хода и ежедневный платёж."},
-  "comfort-plus": {"name": "Комфорт+", "url": "/arenda-avto/komfort-plus/", "earningsFactor": 1.7, "intro": "В парке есть седаны и кроссоверы для «Комфорт+». У каждой модели свои условия аренды и выкупа — их можно сравнить в каталоге."},
+  "econom": {"name": "Эконом", "url": "/arenda-avto/ekonom/", "earningsFactor": 1, "intro": "Kia Rio - компактный седан для городских смен. Сравните стоимость обычной аренды и программы с выкупом."},
+  "comfort": {"name": "Комфорт", "url": "/arenda-avto/komfort/", "earningsFactor": 1.4, "intro": "Для городских смен можно выбрать седан, кроссовер или электромобиль. Сравните расход топлива, запас хода и ежедневный платеж."},
+  "comfort-plus": {"name": "Комфорт+", "url": "/arenda-avto/komfort-plus/", "earningsFactor": 1.7, "intro": "В парке есть седаны и кроссоверы для «Комфорт+». У каждой модели свои условия аренды и выкупа - их можно сравнить в каталоге."},
   "business": {"name": "Бизнес", "url": "/arenda-avto/biznes/", "earningsFactor": 2.3, "intro": "Для поездок бизнес-класса в парке есть седан Hongqi H5. При выборе графика учитывайте разную стоимость первой и следующих недель."}
 };
 
@@ -56,7 +56,7 @@ window.TAXI_CARS = [
   {
     id: "geely-coolray", name: "Geely Coolray", cls: "comfort", body: "crossover", fuel: "petrol",
     video: driveVideo("geely-coolray"),
-    advantage: {"title": "Кроссовер в «Комфорте»", "text": "Geely Coolray подойдёт, если для городских заказов вам удобнее посадка кроссовера. В парке доступны аренда и две программы выкупа."},
+    advantage: {"title": "Кроссовер в «Комфорте»", "text": "Geely Coolray подойдет, если для городских заказов вам удобнее посадка кроссовера. В парке доступны аренда и две программы выкупа."},
     gearbox: "АКПП", engine: "1,5 л", fuelLabel: "Бензин", usage: "6,1 л / 100 км",
     rent: 2300, rentNote: "",
     buyout: [{ price: 3000, term: "3 года" }, { price: 3400, term: "2 года" }],
@@ -74,7 +74,7 @@ window.TAXI_CARS = [
   {
     id: "evolute-i-pro", name: "Evolute i-Pro", cls: "comfort", body: "sedan", fuel: "electro",
     video: driveVideo("evolute-i-pro"),
-    advantage: {"title": "Смена на электротяге", "text": "Evolute i-Pro работает на электричестве. Ориентир для планирования маршрута между зарядками — до 350 км."},
+    advantage: {"title": "Смена на электротяге", "text": "Evolute i-Pro работает на электричестве. Ориентир для планирования маршрута между зарядками - до 350 км."},
     gearbox: "АКПП", engine: "Электро", fuelLabel: "Электро", usage: "до 350 км на заряде",
     rent: 3000, rentNote: "",
     buyout: [{ price: 3000, term: "2 года" }],
@@ -102,7 +102,7 @@ window.TAXI_CARS = [
   {
     id: "chery-tiggo-7-pro", name: "Chery Tiggo 7 Pro", cls: "comfort-plus", body: "crossover", fuel: "petrol",
     video: driveVideo("chery-tiggo-7-pro"),
-    advantage: {"title": "Кроссовер в обычную аренду", "text": "Chery Tiggo 7 Pro подойдёт для работы в «Комфорт+», если вам удобен кроссовер с ежедневной арендной платой."},
+    advantage: {"title": "Кроссовер в обычную аренду", "text": "Chery Tiggo 7 Pro подойдет для работы в «Комфорт+», если вам удобен кроссовер с ежедневной арендной платой."},
     gearbox: "Робот", engine: "2,0 л", fuelLabel: "Бензин", usage: "8,2 л / 100 км",
     rent: 3000, rentNote: "",
     buyout: [],

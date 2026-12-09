@@ -2,7 +2,7 @@
   <div class="dialog__bar"><button class="dialog__close" type="button" data-close aria-label="Закрыть окно">{{i:close}}</button></div>
 
   <div class="dialog__inner">
-    <h2 class="dialog__title" id="enquiry-title" data-title tabindex="-1">Оставить заявку</h2>
+    <h2 class="dialog__title" id="enquiry-title" data-title tabindex="-1">Аренда автомобиля</h2>
     <p class="dialog__text" data-dialog-text>Менеджер свяжется с вами в ближайшее время и поможет с выбором автомобиля.</p>
     <div class="dialog__context" data-context hidden></div>
     <div data-form-box>
@@ -10,15 +10,14 @@
         <input type="hidden" name="format" value="rent"><input type="hidden" name="tariff"><input type="hidden" name="schedule"><input type="hidden" name="plan">
         {{> lead-fields}}
         <div class="form__options" data-enquiry-options>
-          <label class="field"><span class="field__label">Автомобиль</span><select class="select" name="model"><option value="">Пока не выбрал — нужна консультация</option></select></label>
-          <label class="check"><input type="checkbox" name="agree" required><span>Согласен с <a href="https://таксимания.рф/personaldata" target="_blank" rel="noopener">политикой обработки персональных данных</a> и <a href="https://таксимания.рф/offer-agreement" target="_blank" rel="noopener">публичной офертой</a></span></label>
+          <label class="field"><span class="field__label">Автомобиль</span><select class="select" name="model"><option value="">Пока не выбрал - нужна консультация</option></select></label>
         </div>
-        <button class="btn btn--block" type="submit">Отправить заявку {{arrow}}</button>
-        <p class="form__privacy" data-enquiry-privacy hidden><a href="https://таксимания.рф/personaldata" target="_blank" rel="noopener">Политика обработки персональных данных</a></p>
+        {{> consents}}
+        <button class="btn btn--block" type="submit">Отправить {{arrow}}</button>
       </form>
       <div class="form-success" data-success hidden>
         <div class="form-success__icon">{{i:check}}</div>
-        <h3 data-success-title tabindex="-1">Заявка заполнена</h3>
+        <h3 data-success-title tabindex="-1">Форма заполнена</h3>
         <p>Это предварительная версия сайта. Данные не отправлены.</p>
         <button class="btn btn--dark btn--plain" type="button" data-close>Закрыть</button>
       </div>

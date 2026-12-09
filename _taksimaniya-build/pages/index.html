@@ -16,7 +16,7 @@
       <div class="home-hero__intro">
         <h1 class="hero__title" id="hero-title"><span>Аренда авто</span> <span>под такси в&nbsp;Москве</span> <span class="tone">от&nbsp;1600 рублей в сутки</span></h1>
         <div class="home-hero__actions">
-          <button class="btn" type="button" data-enquiry data-enquiry-short data-heading="Стать водителем">Стать водителем {{arrow}}</button>
+          <button class="btn" type="button" data-enquiry data-enquiry-short data-heading="Присоединиться к автопарку">Присоединиться к&nbsp;автопарку {{arrow}}</button>
         </div>
       </div>
     </div>
@@ -55,7 +55,7 @@
       <div class="sec-head">
         <div>
           <p class="eyebrow" data-reveal>Форматы работы</p>
-          <h2 class="h2" id="formats-title" data-split>Аренда или выкуп — <span class="tone">как вам удобнее</span></h2>
+          <h2 class="h2" id="formats-title" data-split>Аренда или выкуп - <span class="tone">как вам удобнее</span></h2>
         </div>
       </div>
       <div class="formats">
@@ -66,7 +66,7 @@
           <ul class="format__list">
             <li>{{i:check}}<span>Стоимость фиксируется в договоре и не меняется</span></li>
             <li>{{i:check}}<span>Сменить авто или класс можно в любое рабочее время</span></li>
-            <li>{{i:check}}<span>Сдача машины — с предупреждением за неделю</span></li>
+            <li>{{i:check}}<span>Сдача машины - с предупреждением за неделю</span></li>
           </ul>
           <div class="format__foot">
             <a class="btn" href="/arenda-avto/">Машины для аренды {{arrow}}</a>
@@ -75,13 +75,13 @@
         </article>
         <article class="format format--dark on-dark" data-reveal style="--d:120">
           <div class="format__label"><span class="tag tag--orange">Аренда с выкупом</span><span style="font-size:14px;color:rgba(255,255,255,.5)">8 моделей</span></div>
-          <h3 class="h2 format__title">Работаете&nbsp;— и&nbsp;машина становится вашей</h3>
+          <h3 class="h2 format__title">Работаете&nbsp;- и&nbsp;машина становится вашей</h3>
           <p class="format__price">от <b>2 000 ₽</b> / сутки</p>
           <ul class="format__list">
             <li>{{i:check}}<span>Программы выкупа на срок от 1,5 до 4 лет</span></li>
             <li>{{i:check}}<span>После последнего платежа автомобиль переходит в вашу собственность</span></li>
-            <li>{{i:check}}<span>Новинка парка — TENET T7 2025 года, выкуп за 4 000 ₽/сутки</span></li>
-            <li>{{i:check}}<span>Поддержка 24/7 на всём сроке программы</span></li>
+            <li>{{i:check}}<span>Новинка парка - TENET T7 2025 года, выкуп за 4 000 ₽/сутки</span></li>
+            <li>{{i:check}}<span>Поддержка 24/7 на всем сроке программы</span></li>
           </ul>
           <div class="format__foot">
             <a class="btn btn--light" href="/vykup-avto/">Машины с выкупом {{arrow}}</a>
@@ -117,28 +117,7 @@
 
 {{> lead}}
 
-  <!-- ============ SEO TEXT ============ -->
-  <section class="section section--tight" id="about" aria-labelledby="about-title">
-    <div class="container">
-      <div class="seo">
-        <div>
-          <p class="eyebrow" data-reveal>О компании</p>
-          <h2 class="h2" id="about-title" data-split>Таксопарк <span class="tone">на Загородном шоссе</span></h2>
-        </div>
-        <div class="seo__text" data-reveal>
-          <div class="seo__clip" id="seo-clip">
-            <p>«Таксимания» — парк аренды автомобилей для работы в такси с более чем 10-летним опытом. В автопарке больше 1000 машин классов <a href="{{url:econom}}">Эконом</a>, <a href="{{url:comfort}}">Комфорт</a>, <a href="{{url:comfort-plus}}">Комфорт+</a> и <a href="{{url:business}}">Бизнес</a> — от Kia Rio до Hongqi H5.</p>
-            <p>Обслуживаем автомобили в своём сервисе. Стоимость аренды фиксируем в договоре. Решение по выдаче принимаем после проверки документов.</p>
-            <h3>Аренда с выкупом</h3>
-            <p>Если хотите работать на своей машине, выберите <a href="/vykup-avto/">аренду с выкупом</a>: программы на срок от 1,5 до 4 лет, ежедневный платёж — от 2 000 ₽. После завершения программы автомобиль переходит в вашу собственность.</p>
-            <h3>Кому подойдёт</h3>
-            <p>Водителям от 21 года со стажем от 3 лет и правами России, Беларуси или Кыргызстана. Для работы нужен сертификат КИС «АРТ». «Таксимания» — официальный партнёр Яндекс Такси.</p>
-          </div>
-          <button class="link-arrow seo__toggle" type="button" data-seo-toggle aria-controls="seo-clip" aria-expanded="false"><span data-label>Читать полностью</span>{{i:chevron}}</button>
-        </div>
-      </div>
-    </div>
-  </section>
+  {{seo_block}}
 
 {{> contacts}}
 </main>

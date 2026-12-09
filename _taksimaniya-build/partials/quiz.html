@@ -3,7 +3,7 @@
     <div class="quiz" data-quiz>
       <div class="quiz__panel">
         <div class="quiz__intro" data-quiz-intro>
-          <h2 class="h2" id="quiz-title">Подберём автомобиль под ваш график</h2>
+          <h2 class="h2" id="quiz-title">Подберем автомобиль под ваш график</h2>
           <p>Ответьте на три вопроса. Покажем подходящую машину, ставку и примерную выручку за неделю.</p>
           <button class="btn btn--light" type="button" data-quiz-start hidden>Начать подбор {{arrow}}</button>
           <noscript><a class="btn btn--light" href="/arenda-avto/">Открыть автопарк {{arrow}}</a></noscript>
@@ -36,30 +36,30 @@
           <h3 class="h3" data-quiz-name tabindex="-1"></h3>
           <p data-quiz-summary></p>
           <dl class="quiz__amounts">
-            <div><dt>Платёж в сутки</dt><dd data-quiz-price></dd></div>
+            <div><dt>Платеж в сутки</dt><dd data-quiz-price></dd></div>
             <div><dt>Выручка за неделю</dt><dd data-quiz-income></dd></div>
           </dl>
-          <p class="quiz__hint">Расчёт по калькулятору парка. Фактическая выручка зависит от заказов и времени на линии.</p>
+          <p class="quiz__hint">Расчет по калькулятору парка. Фактическая выручка зависит от заказов и времени на линии.</p>
           <div class="quiz__contact" data-form-box>
             <form class="form quiz__contact-form" method="dialog" data-demo-form aria-labelledby="quiz-contact-title" novalidate>
               <h4 class="h4" id="quiz-contact-title">Оставьте контакты</h4>
               <input type="hidden" name="model"><input type="hidden" name="tariff"><input type="hidden" name="format">
               <input type="hidden" name="plan"><input type="hidden" name="schedule">
               {{> lead-fields}}
-              <button class="btn btn--sm" type="submit">Оставить заявку {{arrow}}</button>
-              <p class="form__privacy"><a href="https://таксимания.рф/personaldata" target="_blank" rel="noopener">Политика обработки персональных данных</a></p>
+              {{> consents}}
+              <button class="btn btn--sm" type="submit">Отправить контакты {{arrow}}</button>
             </form>
             <div class="form-success" data-success hidden>
-              <h4 class="h4" data-success-title tabindex="-1">Заявка заполнена</h4>
+              <h4 class="h4" data-success-title tabindex="-1">Форма заполнена</h4>
               <p>Это предварительная версия сайта. Данные не отправлены.</p>
-              <button class="btn btn--dark btn--plain" type="button" data-form-again>Заполнить ещё раз</button>
+              <button class="btn btn--dark btn--plain" type="button" data-form-again>Заполнить еще раз</button>
             </div>
           </div>
           <button class="quiz__again" type="button" data-quiz-edit>Изменить ответы</button>
         </div>
       </div>
       <figure class="quiz__photo" data-quiz-photo="geely-coolray">
-        <img src="assets/img/cars/geely-1.webp" alt="Жёлтый Geely Coolray из парка Таксимании" loading="lazy" decoding="async" width="1100" height="733">
+        <img src="assets/img/cars/geely-1.webp" alt="Желтый Geely Coolray из парка Таксимании" loading="lazy" decoding="async" width="1100" height="733">
         <figcaption><strong>Geely Coolray</strong><span>Тариф «Комфорт»</span></figcaption>
       </figure>
     </div>

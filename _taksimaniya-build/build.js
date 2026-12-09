@@ -1,4 +1,4 @@
-// Статические страницы парка. Каталог и условия программ берём из одного набора данных.
+// Статические страницы парка. Каталог и условия программ берем из одного набора данных.
 const fs = require("node:fs");
 const { createHash } = require("node:crypto");
 const path = require("node:path");
@@ -44,9 +44,16 @@ function actions(car, withArrow = false, format) {
   const button = (format, label, theme = "") => `<button type="button" class="btn${size}${theme}" data-enquiry data-car="${car.id}" data-format="${format}">${label}${withArrow ? arrow : ""}</button>`;
   const withRent = Boolean(car.rent && format !== "buyout");
   return [
-    withRent ? button("rent", "Заявка на аренду") : "",
-    car.buyout.length && format !== "rent" ? button("buyout", "Заявка на выкуп", withRent ? " btn--dark" : "") : ""
+    withRent ? button("rent", "Арендовать") : "",
+    car.buyout.length && format !== "rent" ? button("buyout", "Выкупить", withRent ? " btn--dark" : "") : ""
   ].join("");
+}
+
+// Срок выкупа одной строкой: «4 года» или «2-3 года».
+function buyoutSpan(car) {
+  const years = car.buyout.map(offer => parseFloat(offer.term.replace(",", "."))).sort((a, b) => a - b);
+  const format = value => String(value).replace(".", ",");
+  return years.length > 1 ? `${format(years[0])}-${format(years.at(-1))} года` : car.buyout[0].term;
 }
 
 function card(car, onHome, format) {
@@ -56,21 +63,22 @@ function card(car, onHome, format) {
   const dailyPrice = format === "buyout" ? buyPrice : onHome ? regularDailyPrice(car) : car.rent || buyPrice;
   const cardClass = onHome && car.id === featuredHomeId ? "car-card car-card--featured" : "car-card";
   const images = car.img.slice(0, 3);
-  const photos = images.map((src, i) => `<img${i ? "" : ' class="is-active"'} src="${esc(src)}" alt="${name} — фото ${i + 1}" loading="lazy" decoding="async" width="1100" height="733">`);
+  const photos = images.map((src, i) => `<img${i ? "" : ' class="is-active"'} src="${esc(src)}" alt="${name} - фото ${i + 1}" loading="lazy" decoding="async" width="1100" height="733">`);
   const tags = [`<span class="tag">${cls}</span>`];
   if (car.badge && car.badge !== classes[car.cls].name && car.badge !== "Бизнес-класс") tags.push(`<span class="tag tag--orange">${esc(car.badge)}</span>`);
-  const specs = [["gear", car.gearbox], ["engine", car.engine], [car.fuel === "electro" ? "bolt" : "fuel", car.fuelLabel], ["route", car.usage]];
+  // В карточке характеристики идут в два столбца, поэтому запас хода пишем коротко.
+  const specs = [["gear", car.gearbox], ["engine", car.engine], [car.fuel === "electro" ? "bolt" : "fuel", car.fuelLabel], ["route", car.usage.replace(" на заряде", "")]];
   const prices = [];
   if (car.rent && format !== "buyout") {
     let label = "Аренда", note = "";
     if (car.rentLater) {
       label += onHome ? " со 2-й недели" : ", 1-я неделя";
-      const otherRate = onHome ? `1-я неделя — ${money(car.rent)} ₽/сут` : `далее ${money(car.rentLater)} ₽`;
+      const otherRate = onHome ? `1-я неделя - ${money(car.rent)} ₽/сут` : `далее ${money(car.rentLater)} ₽`;
       note = `<div class="price__note">${otherRate}</div>`;
     }
     prices.push(`<div class="price"><div class="price__label">${label}</div><div class="price__value">${money(dailyPrice)} ₽<small>/сут</small></div>${note}</div>`);
   }
-  if (car.buyout.length && format !== "rent") prices.push(`<div class="price price--buyout"><div class="price__label">С выкупом</div><div class="price__value">${car.buyout.length > 1 ? "от " : ""}${money(buyPrice)} ₽<small>/сут</small></div><div class="price__note">${car.buyout.map(b => esc(b.term)).join(" или ")}</div></div>`);
+  if (car.buyout.length && format !== "rent") prices.push(`<div class="price price--buyout"><div class="price__label">С выкупом на ${esc(buyoutSpan(car))}</div><div class="price__value">${car.buyout.length > 1 ? "от " : ""}${money(buyPrice)} ₽<small>/сут</small></div></div>`);
   return `<article class="${cardClass}" id="car-${car.id}" data-car="${car.id}" data-cls="${car.cls}" data-body="${car.body}" data-fuel="${car.fuel}" data-price="${dailyPrice}" data-order="${cars.indexOf(car)}">
     <a class="car-card__media" href="${carUrl(car, format)}" aria-label="Подробнее о ${name}" tabindex="-1">
       ${photos.join("\n      ")}
@@ -108,13 +116,13 @@ function calcVars(car, format) {
   return {
     calc_model: car?.id || "", calc_tariff_name: esc(tariff.name),
     calc_week: money(earnings(key, 6, 10)), calc_month: money(monthly(earnings(key, 6, 10))), calc_shift: money(earnings(key, 1, 10)),
-    calc_intro: car ? `Укажите график смен на ${esc(car.name)} — калькулятор покажет примерную выручку за неделю, месяц и одну смену.` : "Выберите тариф, количество рабочих дней и длительность смены. Калькулятор покажет примерную выручку за неделю и за месяц.",
+    calc_intro: car ? `Укажите график смен на ${esc(car.name)} - калькулятор покажет примерную выручку за неделю, месяц и одну смену.` : "Выберите тариф, количество рабочих дней и длительность смены. Калькулятор покажет примерную выручку за неделю и за месяц.",
     ...(car ? { calc_title: `Сколько можно заработать <span class="tone">на ${esc(car.name)}</span>` } : {}),
     calc_controls: car
       ? `<label class="calc__label" for="calc-plan">Условия для ${esc(car.name)}</label><select class="select" id="calc-plan" data-calc-plan>${options}</select>`
       : `<p class="calc__label" id="calc-tariff">Тариф</p><div class="seg" role="group" aria-labelledby="calc-tariff">${buttons}</div>`,
     calc_cta_attrs: `data-tariff="${key}"${car ? ` data-car="${car.id}" data-format="${plans[0].format}" data-plan="${plans[0].key}"` : ""}`,
-    calc_cta_label: car ? `Заявка на ${plans[0].format === "rent" ? "аренду" : "выкуп"}` : "Оставить заявку"
+    calc_cta_label: car ? `Заявка на ${plans[0].format === "rent" ? "аренду" : "выкуп"}` : "Подобрать автомобиль"
   };
 }
 
@@ -141,7 +149,7 @@ function filmFiles(slug, posterDir = "assets/img/cars") {
   };
 }
 
-// Каждому ролику и обложке — метка по содержимому файла, чтобы браузер не показывал старую версию из кэша.
+// Каждому ролику и обложке - метка по содержимому файла, чтобы браузер не показывал старую версию из кэша.
 const versionFilm = film => Object.fromEntries(Object.entries(film).map(([key, file]) => [key, versionedFilmAsset(file.split("?")[0])]));
 cars.forEach(car => { if (car.video && car.video !== true) car.video = versionFilm(car.video); });
 const modelFilm = car => car.video === true ? versionFilm(filmFiles(car.id)) : car.video;
@@ -176,8 +184,8 @@ function modelVars(car, format) {
   const plans = forOffer(car, format);
   const parent = buyout ? ["Выкуп авто", buyoutUrl] : ["Аренда авто", rentalUrl];
   const crumbs = [parent, ...(buyout ? [] : [[tariff.name, tariff.url]]), [car.name, carUrl(car, format)]];
-  const mediaDescription = film ? "Видео проезда, фотографии и характеристики." : "Фотографии, характеристики и расчёт дохода.";
-  const description = `${car.name} для тарифа «${tariff.name}» в Москве. ${plans.map(p => `${p.label} — ${money(p.daily)} ₽/сутки`).join(". ")}. ${mediaDescription}`;
+  const mediaDescription = film ? "Видео проезда, фотографии и характеристики." : "Фотографии, характеристики и расчет дохода.";
+  const description = `${car.name} для тарифа «${tariff.name}» в Москве. ${plans.map(p => `${p.label} - ${money(p.daily)} ₽/сутки`).join(". ")}. ${mediaDescription}`;
   const photoThumbs = car.img.map((src, i) => `<button type="button" data-thumb="${i}" aria-label="Фото ${i + 1} из ${car.img.length}" aria-current="${i === 0}"><img src="${esc(src)}" alt="" width="300" height="200" loading="lazy"></button>`);
   const specs = [["Кузов", car.body === "crossover" ? "Кроссовер" : "Седан"], ["Коробка передач", car.gearbox], ["Двигатель", car.engine], [car.fuel === "electro" ? "Запас хода" : "Расход топлива", car.usage]];
   if (car.year) specs.unshift(["Год выпуска", car.year]);
@@ -186,14 +194,14 @@ function modelVars(car, format) {
   const advantage = car.advantage || { title: car.body === "crossover" ? "Кроссовер для смен в такси" : "Седан для смен в такси", text: `${car.name} доступен для работы в тарифе «${tariff.name}» в Москве.` };
   const practical = car.fuel === "electro"
     ? ["bolt", "Без расходов на бензин", "При планировании смены учитывайте стоимость зарядки и расположение станций на маршруте."]
-    : ["fuel", "Планирование затрат на бензин", `Расход ${car.name} — ${car.usage}. По нему можно заранее оценить расходы на топливо для своего пробега.`];
+    : ["fuel", "Планирование затрат на бензин", `Расход ${car.name} - ${car.usage}. По нему можно заранее оценить расходы на топливо для своего пробега.`];
   const related = byFormat(format).filter(item => item !== car).sort((a, b) => Number(b.cls === car.cls) - Number(a.cls === car.cls) || Number(b.body === car.body) - Number(a.body === car.body)).slice(0, 3);
   const prices = plans.map(p => `<div class="detail__price${p.format === "buyout" ? " detail__price--buyout" : ""}"><span>${esc(p.label)}</span><b>${money(p.daily)} ₽/сутки</b></div>`).join("");
   const heroRate = (label, price) => `<div><dt>${esc(label)}</dt><dd>${price} <small>₽/сутки</small></dd></div>`;
   const heroRates = plans.filter(p => !buyout || plans.length === 1).map(p => heroRate(p.label, money(p.daily)));
   if (buyout && plans.length > 1) heroRates.push(heroRate("С выкупом", "от " + money(Math.min(...car.buyout.map(b => b.price)))));
   return {
-    ...seo(`${headline} — Таксимания`, description, film?.poster || car.img[0], crumbs),
+    ...seo(`${headline} | Таксимания`, description, film?.poster || car.img[0], crumbs),
     ...calcVars(car, format), ...faqVars(faqSets.model(car, format)), model_verb: verb, offer_format: format, model_id: car.id, model_name: name, cur: format,
     ...modelMedia(car, film), gallery_image: esc(car.img[0]), photo_count: car.img.length,
     hero_rates: heroRates.join(""),
@@ -286,17 +294,17 @@ const defaults = {
   drivers_period: esc(drivers.period), drivers_rows: driverRows(),
   drivers_top_count: drivers.top.length, drivers_count: driverAmounts.length,
   drivers_average: money(Math.round(driverAmounts.reduce((sum, value) => sum + value, 0) / driverAmounts.length / 100) * 100),
-  drivers_rest: drivers.others.length ? `Выручка остальных ${drivers.others.length} водителей в примере — от <b>${money(Math.min(...drivers.others))} ₽</b> до <b>${money(Math.max(...drivers.others))} ₽</b>.` : "",
+  drivers_rest: drivers.others.length ? `Выручка остальных ${drivers.others.length} водителей в примере - от <b>${money(Math.min(...drivers.others))} ₽</b> до <b>${money(Math.max(...drivers.others))} ₽</b>.` : "",
   arrow, cur: "", rental_count: models(byFormat("rent").length), buyout_count: models(byFormat("buyout").length), float_label: "Аренда от <b>1 600 ₽/сутки</b> · без залога",
   footer_rent_links: footerModelLinks("rent"), footer_buyout_links: footerModelLinks("buyout"),
   requirements_portrait: `<figure class="req__portrait">
     <img src="assets/img/driver-portrait.webp" alt="" width="1448" height="1086" loading="lazy" decoding="async">
   </figure>`,
   lead_title: "Решение по выдаче авто за 10 минут",
-  lead_text: "Оставьте имя и телефон. Менеджер подберёт машину под ваш тариф и договорится о встрече в офисе.",
+  lead_text: "Оставьте имя и телефон. Менеджер подберет машину под ваш тариф и договорится о встрече в офисе.",
   eyebrow: "Таксимания", head_extra: "",
   calc_title: 'Сколько можно <span class="tone">заработать за неделю</span>',
-  float_cta: `<button class="btn btn--sm" type="button" data-enquiry>Оставить заявку ${arrow}</button>`
+  float_cta: `<button class="btn btn--sm" type="button" data-enquiry data-heading="Аренда автомобиля">Арендовать авто ${arrow}</button>`
 };
 const pages = new Map();
 const add = (route, template, vars) => {
@@ -328,24 +336,21 @@ const buyoutFilm = {
   mobilePoster: buyoutReel.poster, portraitPoster: buyoutReel.poster
 };
 const coverImage = "assets/img/cars/tiggo8-1.webp";
-const homeTitle = "Аренда авто под такси в Москве от 1600 ₽ в сутки — Таксимания";
+const homeTitle = "Аренда авто под такси в Москве от 1600 ₽ в сутки | Таксимания";
 const articles = require("./blog.json");
 const reviews = require("./reviews");
-const mapsReviews = "https://yandex.ru/maps/org/taksimaniya/178258624214/reviews/";
 function reviewCards(items) {
-  return items.map(({ name, date, author, text }) => {
+  return items.map(({ name, date, text }) => {
     const initials = name.split(/\s+/).slice(0, 2).map(word => word[0]).join("").toUpperCase();
     const dateLabel = new Intl.DateTimeFormat("ru-RU", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })
       .format(new Date(date)).replace(/\sг\.$/, "");
-    const source = mapsReviews + `?reviews%5BpublicId%5D=${encodeURIComponent(author)}`;
     return `<article class="review">
       <header class="review__head">
         <span class="review__ava" aria-hidden="true">${esc(initials)}</span>
         <div><p class="review__name">${esc(name)}</p><time class="review__date" datetime="${date}">${dateLabel}</time></div>
         <span class="rating__stars" role="img" aria-label="5 из 5">${icon("star").repeat(5)}</span>
       </header>
-      <p class="review__text">${esc(text)}</p>
-      <p class="review__foot"><a href="${source}" target="_blank" rel="noopener">Читать отзыв на Картах ${icon("arrow-ur")}</a></p>
+      <p class="review__text">${esc(text).replace(/\n/g, "<br>")}</p>
     </article>`;
   }).join("\n");
 }
@@ -378,29 +383,53 @@ const articleCards = list => list.map(article => `<a class="post" href="${articl
 const freshArticles = articles.filter(article => !article.archive);
 defaults.tariff_cards = homeTariffs;
 
+// SEO-текст внизу страницы: свой для каждого адреса, тексты в seo-texts.js.
+const seoTextByRoute = require("./seo-texts")({ cars, classes, byClass, byFormat, priceDay, buyoutStart, money, models, earnings });
+function seoBlock(route) {
+  const text = seoTextByRoute[route];
+  if (!text) return "";
+  return `<section class="section section--tight" id="seo-text" aria-labelledby="seo-title">
+    <div class="container">
+      <div class="seo">
+        <div>
+          <p class="eyebrow" data-reveal>${text.eyebrow}</p>
+          <h2 class="h2" id="seo-title" data-split>${text.title}</h2>
+        </div>
+        <div class="seo__text" data-reveal>
+          <div class="seo__clip" id="seo-clip">
+            ${text.body}
+          </div>
+          <button class="link-arrow seo__toggle" type="button" data-seo-toggle aria-controls="seo-clip" aria-expanded="false"><span data-label>Читать полностью</span>${icon("chevron")}</button>
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+
 add("/", "index", {
+  seo_block: seoBlock("/"),
   ...seo(homeTitle, "Аренда от 1600 ₽ в сутки. Подберите автомобиль под свой тариф Яндекс Такси, посмотрите ставки и оставьте заявку в московский таксопарк «Таксимания».", coverImage),
   ...calcVars(), ...filmVars(homeFilm), cur: "home", fleet_count: models(cars.length),
   float_label: "Аренда от <b>1 600 ₽/сутки</b>",
   fleet_cards: cardsHtml(homeCars, true), article_cards: articleCards(freshArticles.slice(0, 6)),
   review_cards: reviewCards(reviews.slice(0, 9)),
-  reviews_cta: `<a class="btn" href="/otzyvy/">Все отзывы ${arrow}</a><a class="link-arrow" href="${mapsReviews}" target="_blank" rel="noopener">Мы на Яндекс Картах ${icon("arrow-ur")}</a>`,
+  reviews_cta: `<a class="btn" href="/otzyvy/">Все отзывы ${arrow}</a>`,
   quiz_classes: Object.entries(classes).map(([key, cl]) => `<label class="quiz-choice"><input type="radio" name="tariff" value="${key}"><span><b>${esc(cl.name)}</b></span></label>`).join(""),
   float_cta: `<button class="btn btn--sm" type="button" data-enquiry data-enquiry-short data-heading="Заявка на автомобиль">Выбрать автомобиль ${arrow}</button>`
 });
 const rentalCover = byFormat("rent").find(car => car.id === "kia-rio") || byFormat("rent")[0];
 add(rentalUrl, "avtopark", {
-  ...seo("Аренда авто под такси в Москве — Таксимания", "Каталог машин в обычную аренду. Ставки по моделям и классы Эконом, Комфорт, Комфорт+ и Бизнес.", rentalCover.img[0], [["Аренда авто", rentalUrl]]),
-  ...catalogVars("rent"), ...modelMedia(rentalCover), cur: "rent", ...faqVars(faqSets.rent)
+  ...seo("Аренда авто под такси в Москве | Таксимания", "Каталог машин в обычную аренду. Ставки по моделям и классы Эконом, Комфорт, Комфорт+ и Бизнес.", rentalCover.img[0], [["Аренда авто", rentalUrl]]),
+  ...catalogVars("rent"), ...modelMedia(rentalCover), cur: "rent", seo_block: seoBlock(rentalUrl), ...faqVars(faqSets.rent)
 });
 function buyoutTerms() {
   const years = byFormat("buyout").flatMap(car => car.buyout.map(offer => parseFloat(offer.term.replace(",", "."))));
   const format = value => String(value).replace(".", ",");
-  return `${format(Math.min(...years))}–${format(Math.max(...years))} года`;
+  return `${format(Math.min(...years))}-${format(Math.max(...years))} года`;
 }
 add(buyoutUrl, "buyout", {
-  ...seo("Выкуп авто под такси в Москве — Таксимания", "Автомобили для такси с правом выкупа. Сравните модели, платёж за сутки и срок выкупа.", coverImage, [["Выкуп авто", buyoutUrl]]),
-  ...catalogVars("buyout"), ...filmVars(buyoutFilm), cur: "buyout", ...faqVars(faqSets.buyout),
+  ...seo("Выкуп авто под такси в Москве | Таксимания", "Автомобили для такси с правом выкупа. Сравните модели, платеж за сутки и срок выкупа.", coverImage, [["Выкуп авто", buyoutUrl]]),
+  ...catalogVars("buyout"), ...filmVars(buyoutFilm), cur: "buyout", seo_block: seoBlock(buyoutUrl), ...faqVars(faqSets.buyout),
   float_label: `Выкуп авто от <b>${money(buyoutStart)} ₽/сутки</b>`,
   float_cta: `<button class="btn btn--sm" type="button" data-enquiry data-format="buyout">Заявка на выкуп ${arrow}</button>`,
   start_buyout: money(buyoutStart),
@@ -414,9 +443,9 @@ for (const [key, tariff] of Object.entries(classes)) {
   const price = priceDay(key);
   const cover = list.find(car => car.rent === price) || list.find(car => car.video) || list[0];
   add(tariff.url, "tariff", {
-    ...catalogVars("rent", key), ...seo(`Аренда авто под такси «${tariff.name}» в Москве — Таксимания`,
+    ...catalogVars("rent", key), ...seo(`Аренда авто под такси «${tariff.name}» в Москве | Таксимания`,
       `Аренда автомобилей для работы в тарифе «${tariff.name}» в Москве. В каталоге ${models(list.length)}, от ${money(price)} ₽ в сутки.`, cover.img[0], [["Аренда авто", rentalUrl], [tariff.name, tariff.url]]),
-    ...modelMedia(cover), cur: "rent", ...faqVars(faqSets.tariff(key)), tariff_name: esc(tariff.name), tariff_intro: esc(tariff.intro), price_day: money(price), count_models: models(list.length),
+    ...modelMedia(cover), cur: "rent", seo_block: seoBlock(tariff.url), ...faqVars(faqSets.tariff(key)), tariff_name: esc(tariff.name), tariff_intro: esc(tariff.intro), price_day: money(price), count_models: models(list.length),
     float_label: `${esc(tariff.name)} · <b>от ${money(price)} ₽/сутки</b>`,
     float_cta: `<button class="btn btn--sm" type="button" data-enquiry data-format="rent" data-tariff="${key}">Заявка на тариф ${arrow}</button>`
   });
@@ -427,8 +456,8 @@ for (const format of ["rent", "buyout"]) {
 
 function addInfo(route, { nav, name, title, description, crumb, intro, content, after = "", cta = "", crumbs, image = coverImage, ogType, faq = faqSets.general, vars = {} }) {
   add(route, "information", {
-    ...seo(title || `${name} — Таксимания`, description || intro, image, [...(crumbs || []), [crumb || name, route]], ogType),
-    cur: nav, heading: esc(name), intro: esc(intro), content: content + (faq ? "{{> faq}}" : "") + after, cta,
+    ...seo(title || `${name} | Таксимания`, description || intro, image, [...(crumbs || []), [crumb || name, route]], ogType),
+    cur: nav, heading: esc(name), intro: esc(intro), content: content + (faq ? "{{> faq}}" : "") + after + seoBlock(route), cta,
     ...calcVars(), ...(faq ? faqVars(faq) : {}), ...vars
   });
 }
@@ -472,7 +501,7 @@ addInfo("/pravila-arendy/", {
   content: `{{> requirements}}<section class="section section--tight" aria-labelledby="payment-heading"><div class="container">
     <div class="sec-head"><h2 class="h2" id="payment-heading">Оплата, обслуживание и возврат</h2></div>
     <div class="included">
-      ${quote("Первый платёж и график", "Перед выдачей проверьте ставку по модели и согласуйте сумму первого платежа. Порядок оплаты фиксируется в договоре.")}
+      ${quote("Первый платеж и график", "Перед выдачей проверьте ставку по модели и согласуйте сумму первого платежа. Порядок оплаты фиксируется в договоре.")}
       ${quote("Обслуживание и ДТП", "По вопросам обслуживания, неисправностей и ДТП обращайтесь в поддержку парка. Номер поддержки указан на странице контактов.")}
       ${quote("Возврат", "Согласуйте дату и место возврата заранее. Уточните, какие документы и комплект принадлежностей нужно вернуть с автомобилем.")}
     </div></div></section>`,
@@ -481,9 +510,9 @@ addInfo("/pravila-arendy/", {
 
 addInfo(earningsUrl, {
   nav: "prices", name: "Сколько можно заработать в такси", crumb: "Заработок в такси",
-  title: "Сколько можно заработать в такси в Москве — калькулятор дохода водителя | Таксимания",
+  title: "Сколько можно заработать в такси в Москве - калькулятор дохода водителя | Таксимания",
   description: `Рассчитайте выручку водителя такси в Москве по тарифу и графику смен. Аренда авто от ${money(priceDay("econom"))} ₽ в сутки, требования к водителю и выход на линию за 4 шага.`,
-  intro: "Посчитайте выручку за смену и за неделю на своём тарифе, сравните ставки аренды и узнайте, что нужно, чтобы выйти на линию.",
+  intro: "Посчитайте выручку за смену и за неделю на своем тарифе, сравните ставки аренды и узнайте, что нужно, чтобы выйти на линию.",
   faq: faqSets.earnings,
   cta: `<a class="btn" href="#calc">Рассчитать доход ${arrow}</a><a class="btn btn--outline" href="${rentalUrl}">Каталог машин ${arrow}</a>`,
   content: `{{> calculator}}
@@ -498,15 +527,19 @@ addInfo(earningsUrl, {
   {{> why}}
   {{> steps}}`,
   after: "{{> lead}}",
-  vars: { calc_title: 'Калькулятор <span class="tone">дохода водителя</span>', lead_title: "Выйдите на линию уже на этой неделе", lead_text: "Оставьте имя и телефон. Менеджер подберёт машину под ваш тариф и график смен и пригласит в офис." }
+  vars: { calc_title: 'Калькулятор <span class="tone">дохода водителя</span>', lead_title: "Выйдите на линию уже на этой неделе", lead_text: "Оставьте имя и телефон. Менеджер подберет машину под ваш тариф и график смен и пригласит в офис." }
 });
+
+// Марки считаем по каталогу, чтобы текст о парке не расходился с карточками машин.
+const fleetBrands = [...new Set(cars.map(car => car.name.split(" ")[0]))];
+const brandsLabel = n => `${n} ${({ one: "марки", few: "марок", many: "марок" })[plural.select(n)]}`;
 
 addInfo("/o-kompanii/", {
   nav: "company", name: "О компании",
-  intro: "«Таксимания» — московский парк для водителей такси. Помогаем выбрать автомобиль, оформить аренду или выкуп и выйти на линию.",
-  description: "Таксопарк «Таксимания» в Москве: 13 лет на рынке, больше 1 000 машин, рейтинг 5,0 на Яндекс Картах. Официальный партнёр Яндекс Go Такси.",
+  intro: `13 лет выдаем машины водителям такси в Москве. В парке больше 1 000 автомобилей - ${models(cars.length)} ${brandsLabel(fleetBrands.length)}, рейтинг 5,0 на Яндекс Картах. Решение по выдаче - за 10 минут, без залога.`,
+  description: "Таксопарк «Таксимания» в Москве: 13 лет на рынке, больше 1 000 машин, рейтинг 5,0 на Яндекс Картах. Официальный партнер Яндекс Go Такси.",
   faq: faqSets.company,
-  cta: `<a class="btn" href="${rentalUrl}">Выбрать авто ${arrow}</a><button class="btn btn--outline" type="button" data-enquiry data-enquiry-short>Оставить заявку ${arrow}</button>`,
+  cta: `<a class="btn" href="${rentalUrl}">Выбрать авто ${arrow}</a><button class="btn btn--outline" type="button" data-enquiry data-enquiry-short data-heading="Подобрать автомобиль">Подобрать с менеджером ${arrow}</button>`,
   content: `<section class="section" id="about-company" aria-labelledby="about-title">
     <div class="container">
       <div class="about">
@@ -515,14 +548,16 @@ addInfo("/o-kompanii/", {
           <h2 class="h2" id="about-title" data-split>Кто мы <span class="tone">и почему нам доверяют</span></h2>
         </div>
         <div class="about__text" data-reveal>
-          <p><strong>«Таксимания» — один из ведущих таксопарков Москвы.</strong> 13 лет помогаем водителям выбрать автомобиль, оформиться и выйти на линию в Яндекс Такси.</p>
-          <p><strong>Безупречная репутация.</strong> Рейтинг 5,0 и больше 500 отзывов водителей на <a href="${mapsReviews}" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px">Яндекс Картах</a>. «Таксимания» — официальный партнёр Яндекс Go Такси.</p>
-          <p><strong>Честные условия.</strong> Ставку фиксируем в договоре, дополнительных комиссий за аренду нет, машину выдаём без залога. В автопарке больше 1 000 автомобилей от Эконома до Бизнеса, в том числе новые машины 2025 года.</p>
+          <p><strong>«Таксимания» - таксопарк в Москве с опытом 13 лет и официальный партнер Яндекс Go Такси.</strong> В автопарке больше 1 000 машин: ${models(cars.length)} ${brandsLabel(fleetBrands.length)} - ${fleetBrands.join(", ")} - в четырех классах от Эконома до Бизнеса, есть электромобиль и новые машины 2025 года. ${models(byFormat("rent").length)} доступны в аренду, ${byFormat("buyout").length} - с правом выкупа.</p>
+          <p><strong>Безупречная репутация.</strong> За 13 лет у парка сложилась большая база постоянных водителей, а новые приходят по их рекомендациям. Рейтинг 5,0 и больше 500 отзывов на Яндекс Картах.</p>
+          <p><strong>Почему выбирают нас.</strong> Решаем по выдаче за 10 минут и не берем залог. Ставку фиксируем в договоре, дополнительных комиссий за аренду нет. Обслуживаем машины в своем сервисе с быстрой записью на ТО. Офис и сервис - на Загородном шоссе, в 5 минутах от метро и МЦК.</p>
           <ul class="about__points">
-            <li>${icon("wallet")}Прозрачное ценообразование</li>
-            <li>${icon("shield")}Без дополнительных комиссий</li>
-            <li>${icon("car")}Новые автомобили 2025 года</li>
+            <li>${icon("clock")}Выдача за 10 минут</li>
+            <li>${icon("shield")}Без залога и комиссий</li>
+            <li>${icon("car")}1 000+ машин, ${models(cars.length)}</li>
+            <li>${icon("wrench")}Быстрая запись на ТО</li>
             <li>${icon("pin")}5 минут от метро и МЦК</li>
+            <li>${icon("wallet")}Вывод денег 24/7</li>
           </ul>
         </div>
       </div>
@@ -532,24 +567,24 @@ addInfo("/o-kompanii/", {
   {{> why}}
   {{> steps}}
   {{> lead}}`,
-  vars: { lead_title: "Остались вопросы о парке?", lead_text: "Оставьте имя и телефон — менеджер расскажет об условиях, подберёт автомобиль и договорится о встрече в офисе." }
+  vars: { lead_title: "Остались вопросы о парке?", lead_text: "Оставьте имя и телефон - менеджер расскажет об условиях, подберет автомобиль и договорится о встрече в офисе." }
 });
 
 addInfo("/otzyvy/", {
   nav: "reviews", name: "Отзывы водителей", faq: faqSets.reviews,
-  intro: "Что водители рассказывают о выборе машин, выдаче и работе с парком. Оригиналы отзывов — на Яндекс Картах.",
-  cta: `<a class="btn btn--outline" href="${mapsReviews}" target="_blank" rel="noopener">Отзывы на Яндекс Картах ${externalIcon}</a>`,
+  intro: "Настоящие отзывы водителей о «Таксимании» с Яндекс Карт: рейтинг 5,0 и больше 500 отзывов.",
+  cta: `<a class="btn" href="/arenda-avto/">Выбрать авто ${arrow}</a>`,
   content: "{{> reviews}}{{> lead}}",
   vars: {
     review_cards: reviewCards(reviews),
-    reviews_cta: `<a class="btn btn--outline" href="${mapsReviews}" target="_blank" rel="noopener">Все отзывы на Яндекс Картах ${externalIcon}</a>`,
+    reviews_cta: "",
     lead_title: "Присоединяйтесь к водителям Таксимании",
-    lead_text: "Оставьте имя и телефон. Менеджер подберёт машину под ваш тариф и пригласит в офис на Загородном шоссе."
+    lead_text: "Оставьте имя и телефон. Менеджер подберет машину под ваш тариф и пригласит в офис на Загородном шоссе."
   }
 });
 
 addInfo(blogUrl, {
-  nav: "articles", name: "Блог Таксимании", crumb: "Блог", title: "Блог Таксимании — аренда и выкуп автомобилей для такси",
+  nav: "articles", name: "Блог Таксимании", crumb: "Блог", title: "Блог Таксимании - аренда и выкуп автомобилей для такси",
   intro: "Аренда, выкуп и работа на машине таксопарка. Разборы для водителей такси в Москве.",
   faq: null, vars: { heading: 'Блог <span class="tone">Таксимании</span>', eyebrow: "Статьи для водителей" },
   content: `<section class="section" aria-label="Статьи блога"><div class="container">
@@ -562,7 +597,6 @@ addInfo(blogUrl, {
 addInfo("/kontakty/", {
   nav: "contacts", name: "Контакты и выдача автомобилей", faq: faqSets.contacts,
   intro: "Офис «Таксимании» в Москве, адрес выдачи и способы связаться с парком перед визитом.",
-  cta: `<a class="btn" href="tel:+74950851616">+7 (495) 085-16-16 <span class="btn__icon">${icon("phone")}${icon("phone")}</span></a>`,
   content: "{{> contact-cards}}"
 });
 
@@ -604,7 +638,7 @@ articles.forEach(article => {
     mainEntity: faq.map(item => ({ "@type": "Question", name: plainText(item.q), acceptedAnswer: { "@type": "Answer", text: plainText(item.a) } }))
   });
   add(route, "article", {
-    ...seo(`${article.title} — Таксимания`, article.intro, article.cover.src, [["Блог", blogUrl], [article.card_title, route]], "article"),
+    ...seo(`${article.title} | Таксимания`, article.intro, article.cover.src, [["Блог", blogUrl], [article.card_title, route]], "article"),
     cur: "articles", eyebrow: esc(article.category),
     article_title: accentTitle(article), article_card_title: esc(article.card_title),
     article_meta: esc(article.meta), article_modified: article.modified,
@@ -653,7 +687,7 @@ function addAlias(file, route, legacyCatalog = false) {
   fs.mkdirSync(path.dirname(path.join(OUT, file)), { recursive: true });
   fs.writeFileSync(path.join(OUT, file), `<!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Таксимания — новый адрес страницы</title><meta name="robots" content="noindex, follow"><link rel="canonical" href="${canonical}">
+<title>Таксимания: новый адрес страницы</title><meta name="robots" content="noindex, follow"><link rel="canonical" href="${canonical}">
 <script>${redirect}</script></head><body><p><a href="${up}${route.slice(1)}">Перейти на новый адрес</a></p></body></html>
 `);
 }

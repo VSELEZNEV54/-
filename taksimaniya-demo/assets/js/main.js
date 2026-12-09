@@ -1,4 +1,4 @@
-/* Таксимания — демо-макет. Все формы локальные: данные никуда не отправляются. */
+/* Таксимания: демо-макет. Все формы локальные: данные никуда не отправляются. */
 (() => {
   "use strict";
   window.__taxiReady = true;
@@ -46,7 +46,7 @@
 
   function fillModels(select, candidates, selected = "", fixed = false) {
     select.replaceChildren();
-    if (!fixed) select.add(new Option("Пока не выбрал — нужна консультация", ""));
+    if (!fixed) select.add(new Option("Пока не выбрал - нужна консультация", ""));
     for (const [key, tariff] of Object.entries(CLASSES)) {
       const group = document.createElement("optgroup");
       group.label = tariff.name;
@@ -196,7 +196,7 @@
 
   let enquiryTrigger;
   const FUNNEL_TEXT = {
-    rent: "Менеджер перезвонит, подберёт машину под ваш тариф и график смен и пригласит в офис на выдачу.",
+    rent: "Менеджер перезвонит, подберет машину под ваш тариф и график смен и пригласит в офис на выдачу.",
     buyout: "Менеджер перезвонит и расскажет о первом взносе, графике платежей и сроке выкупа выбранной машины."
   };
   function syncEnquiry() {
@@ -243,15 +243,13 @@
     resetForms(dlg);
     enquiryTrigger = trigger;
     const car = byId(trigger.dataset.car);
-    // Аренда и выкуп — разные воронки: формат задаёт кнопка или страница, в форме его не переключают.
+    // Аренда и выкуп - разные воронки: формат задает кнопка или страница, в форме его не переключают.
     let format = trigger.dataset.format || document.body.dataset.offerFormat || "rent";
     if (car && !plansFor(car).some(plan => plan.format === format)) format = car.rent ? "rent" : "buyout";
     dlg.dataset.funnel = format;
     $("[data-dialog-text]", dlg).textContent = FUNNEL_TEXT[format];
     const short = trigger.hasAttribute("data-enquiry-short");
     $("[data-enquiry-options]", dlg).hidden = short;
-    $("[data-enquiry-privacy]", dlg).hidden = !short;
-    $("input[name=agree]", dlg).disabled = short;
     $("select[name=model]", dlg).value = "";
     $("input[name=format]", dlg).value = format;
     syncEnquiry();
@@ -266,7 +264,7 @@
     const show = next => {
       index = (next + thumbs.length) % thumbs.length;
       photo.src = siteUrl(car.img[index]);
-      photo.alt = `${car.name} — фото ${index + 1} из ${car.img.length}`;
+      photo.alt = `${car.name} - фото ${index + 1} из ${car.img.length}`;
       thumbs.forEach((thumb, i) => thumb.setAttribute("aria-current", String(i === index)));
     };
     gallery.addEventListener("click", e => {

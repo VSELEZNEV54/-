@@ -2,7 +2,7 @@
 <header class="header">
   <div class="container">
     <div class="header__bar">
-      <a class="logo" href="/" aria-label="Таксимания — официальный таксопарк в Москве с опытом более 10 лет. На главную">
+      <a class="logo" href="/" aria-label="Таксимания: официальный таксопарк в Москве с опытом более 10 лет. На главную">
         <img src="assets/img/logo.webp" alt="" width="135" height="212">
         <span class="logo__descriptor">Официальный таксопарк в&nbsp;Москве с&nbsp;опытом более 10&nbsp;лет</span>
       </a>
@@ -39,7 +39,7 @@
       </nav>
       <div class="header__right">
         <div class="header__phone"><a href="tel:+74950851616">+7 (495) 085-16-16</a><span>Работаем&nbsp;круглосуточно</span></div>
-        <button class="btn btn--sm header__cta" type="button" data-enquiry data-enquiry-short><span class="header__cta-long">Оставить заявку</span><span class="header__cta-short">Заявка</span> {{i:arrow-ur}}</button>
+        <button class="btn btn--sm header__cta" type="button" data-enquiry data-enquiry-short data-heading="Аренда автомобиля"><span class="header__cta-long">Арендовать авто</span><span class="header__cta-short">Арендовать</span> {{i:arrow-ur}}</button>
         <button class="icon-btn burger" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Открыть меню">{{i:menu}}</button>
       </div>
     </div>
@@ -48,7 +48,7 @@
 
 <div class="mobile-menu" id="mobile-menu" inert aria-hidden="true" aria-label="Меню" role="dialog" aria-modal="true">
   <div class="mobile-menu__top">
-    <a class="logo" href="/" aria-label="Таксимания — официальный таксопарк в Москве с опытом более 10 лет. На главную">
+    <a class="logo" href="/" aria-label="Таксимания: официальный таксопарк в Москве с опытом более 10 лет. На главную">
       <img src="assets/img/logo.webp" alt="" width="135" height="212">
       <span class="logo__descriptor">Официальный таксопарк в&nbsp;Москве с&nbsp;опытом более 10&nbsp;лет</span>
     </a>
@@ -62,13 +62,13 @@
     <a href="/vykup-avto/"{{cur:buyout}}>Выкуп авто {{i:arrow}}</a>
     <a href="/zarabotok-v-taksi/"{{cur:prices}}>Заработок {{i:arrow}}</a>
     <a href="/otzyvy/"{{cur:reviews}}>Отзывы {{i:arrow}}</a>
-    <a href="/blog/"{{cur:articles}}>Блог {{i:arrow}}</a>
-    <a href="/kontakty/"{{cur:contacts}}>Контакты {{i:arrow}}</a>
     <a href="/o-kompanii/"{{cur:company}}>О компании {{i:arrow}}</a>
+    <a href="/kontakty/"{{cur:contacts}}>Контакты {{i:arrow}}</a>
+    <a href="/blog/"{{cur:articles}}>Блог {{i:arrow}}</a>
   </nav>
   <div class="mobile-menu__foot">
     <a class="phone-big" href="tel:+74950851616">+7 (495) 085-16-16</a>
     <span class="text-muted">Работаем круглосуточно · Загородное шоссе, 1к2с10</span>
-    <button class="btn btn--block" type="button" data-enquiry data-enquiry-short>Оставить заявку {{arrow}}</button>
+    <button class="btn btn--block" type="button" data-enquiry data-enquiry-short data-heading="Аренда автомобиля">Арендовать авто {{arrow}}</button>
   </div>
 </div>
