@@ -140,7 +140,7 @@ p { text-wrap: pretty; }
 .btn--plain { padding-right: 28px; justify-content: center; }
 .btn--sm.btn--plain { padding-right: 22px; }
 .btn--light { --btn-bg: var(--card); --btn-hover: var(--bg-2); --btn-fg: var(--ink); --ic-bg: var(--orange); --ic-fg: #fff; }
-.btn--dark, .btn[data-format="buyout"] { --btn-bg: var(--buyout); --btn-hover: var(--ink-hover); --btn-fg: #fff; --ic-bg: #fff; --ic-fg: var(--ink); }
+.btn--dark { --btn-bg: var(--buyout); --btn-hover: var(--ink-hover); --btn-fg: #fff; --ic-bg: #fff; --ic-fg: var(--ink); }
 .btn--glass { --btn-bg: rgba(255, 255, 255, .14); --btn-hover: var(--ink); --btn-fg: #fff; --ic-bg: #fff; --ic-fg: var(--ink); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22); }
 .btn--outline { --btn-bg: transparent; --btn-hover: var(--bg-2); --btn-fg: var(--ink); --ic-bg: var(--ink); --ic-fg: #fff; box-shadow: inset 0 0 0 1.5px var(--input-border); }
 .btn--block { width: 100%; }

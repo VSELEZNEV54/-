@@ -14,11 +14,10 @@ window.TAXI_EARNINGS = (tariff, days, hours) =>
 // Месяц считаем как 30 дней при том же графике смен, с округлением до сотен рублей.
 window.TAXI_MONTH = week => Math.round(week * 30 / 7 / 100) * 100;
 
-const driveVideo = (id, revision = "") => {
-  const query = revision ? `?v=${revision}` : "";
+const driveVideo = id => {
   return {
-    src: `assets/video/proezdy/${id}.mp4${query}`,
-    portraitSrc: `assets/video/proezdy/${id}-portrait.mp4${query}`,
+    src: `assets/video/proezdy/${id}.mp4`,
+    portraitSrc: `assets/video/proezdy/${id}-portrait.mp4`,
     poster: `assets/img/cars/${id}-proezd.webp`,
     portraitPoster: `assets/img/cars/${id}-proezd-portrait.webp`
   };
@@ -47,7 +46,7 @@ window.TAXI_CARS = [
   },
   {
     id: "dongfeng-shine-max", name: "Dongfeng Shine Max", cls: "comfort-plus", body: "sedan", fuel: "petrol",
-    video: driveVideo("dongfeng-shine-max", "faacad5f898a"),
+    video: driveVideo("dongfeng-shine-max"),
     advantage: {"title": "Два срока выкупа", "text": "У Dongfeng Shine Max есть программы на два и на три года. Можно выбрать между меньшим ежедневным платежом и более быстрым выкупом."},
     gearbox: "АКПП", engine: "1,5 л", fuelLabel: "Бензин", usage: "6,2 л / 100 км",
     rent: 3500, rentNote: "",
@@ -65,7 +64,7 @@ window.TAXI_CARS = [
   },
   {
     id: "faw-bestune-b70", name: "FAW Bestune B70", cls: "comfort-plus", body: "sedan", fuel: "petrol",
-    video: driveVideo("faw-bestune-b70", "8a0ceceaed51"),
+    video: driveVideo("faw-bestune-b70"),
     advantage: {"title": "Короткий срок выкупа", "text": "FAW Bestune B70 можно выкупить за полтора года. Для начала работы в «Комфорт+» есть и обычная аренда."},
     gearbox: "АКПП", engine: "1,5 л", fuelLabel: "Бензин", usage: "9,5 л / 100 км",
     rent: 2500, rentNote: "",
@@ -74,7 +73,7 @@ window.TAXI_CARS = [
   },
   {
     id: "evolute-i-pro", name: "Evolute i-Pro", cls: "comfort", body: "sedan", fuel: "electro",
-    video: driveVideo("evolute-i-pro", "627ef2df2e68"),
+    video: driveVideo("evolute-i-pro"),
     advantage: {"title": "Смена на электротяге", "text": "Evolute i-Pro работает на электричестве. Ориентир для планирования маршрута между зарядками — до 350 км."},
     gearbox: "АКПП", engine: "Электро", fuelLabel: "Электро", usage: "до 350 км на заряде",
     rent: 3000, rentNote: "",
@@ -93,7 +92,7 @@ window.TAXI_CARS = [
   },
   {
     id: "chery-tiggo-8-pro-max", name: "Chery Tiggo 8 Pro Max", cls: "comfort-plus", body: "crossover", fuel: "petrol",
-    video: driveVideo("chery-tiggo-8-pro-max", "fc5cb58870cb"),
+    video: driveVideo("chery-tiggo-8-pro-max"),
     advantage: {"title": "Кроссовер с выбором программы", "text": "Chery Tiggo 8 Pro Max доступен для работы в «Комфорт+». Можно взять машину в аренду либо выкупить за два или три года."},
     gearbox: "Робот", engine: "2,0 л", fuelLabel: "Бензин", usage: "7,3 л / 100 км",
     rent: 4500, rentNote: "",
@@ -127,7 +126,7 @@ window.TAXI_CARS = [
   },
   {
     id: "kia-k5", name: "Kia K5", cls: "comfort-plus", body: "sedan", fuel: "petrol",
-    video: driveVideo("kia-k5", "59c7bd89fa28"),
+    video: driveVideo("kia-k5"),
     advantage: {"title": "Седан для «Комфорт+»", "text": "Kia K5 с двухлитровым двигателем и автоматической коробкой можно взять в обычную аренду для поездок в «Комфорт+»."},
     gearbox: "АКПП", engine: "2,0 л", fuelLabel: "Бензин", usage: "9,2 л / 100 км",
     rent: 2700, rentNote: "",

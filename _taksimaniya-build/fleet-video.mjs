@@ -32,14 +32,12 @@ shots.forEach((shot, i) => {
 });
 const concat = name => shots.map((_, i) => `[${name}${i}]`).join("") + `concat=n=${shots.length}:v=1:a=0`;
 filters.push(
-  concat("wide") + ",split=3[desktop][phone-wide][cover]",
-  "[phone-wide]crop=1280:640:0:32[landscape]",
+  concat("wide") + ",split=2[desktop][cover]",
   concat("vertical") + ",split=2[portrait][cover-portrait]"
 );
 
 const movies = [
   ["desktop", "fleet-drive.mp4"],
-  ["landscape", "taksimaniya-drive-mobile.mp4"],
   ["portrait", "fleet-drive-portrait.mp4"]
 ];
 const covers = [["cover", "fleet-drive-poster.webp"], ["cover-portrait", "fleet-drive-portrait.webp"]];

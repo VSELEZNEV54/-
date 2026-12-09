@@ -42,9 +42,10 @@ function priceDay(key) {
 function actions(car, withArrow = false, format) {
   const size = withArrow ? "" : " btn--sm btn--plain";
   const button = (format, label, theme = "") => `<button type="button" class="btn${size}${theme}" data-enquiry data-car="${car.id}" data-format="${format}">${label}${withArrow ? arrow : ""}</button>`;
+  const withRent = Boolean(car.rent && format !== "buyout");
   return [
-    car.rent && format !== "buyout" ? button("rent", "Заявка на аренду") : "",
-    car.buyout.length && format !== "rent" ? button("buyout", "Заявка на выкуп", " btn--dark") : ""
+    withRent ? button("rent", "Заявка на аренду") : "",
+    car.buyout.length && format !== "rent" ? button("buyout", "Заявка на выкуп", withRent ? " btn--dark" : "") : ""
   ].join("");
 }
 
@@ -140,7 +141,10 @@ function filmFiles(slug, posterDir = "assets/img/cars") {
   };
 }
 
-const modelFilm = car => car.video === true ? filmFiles(car.id) : car.video;
+// Каждому ролику и обложке — метка по содержимому файла, чтобы браузер не показывал старую версию из кэша.
+const versionFilm = film => Object.fromEntries(Object.entries(film).map(([key, file]) => [key, versionedFilmAsset(file.split("?")[0])]));
+cars.forEach(car => { if (car.video && car.video !== true) car.video = versionFilm(car.video); });
+const modelFilm = car => car.video === true ? versionFilm(filmFiles(car.id)) : car.video;
 
 function filmVars(film) {
   const sources = [["data-src", film.src], ["data-mobile-src", film.mobileSrc], ["data-portrait-src", film.portraitSrc]];
@@ -303,7 +307,7 @@ const homeCars = [
   ...cars.filter(car => car.id === featuredHomeId),
   ...cars.filter(car => car.id !== featuredHomeId).sort((a, b) => regularDailyPrice(b) - regularDailyPrice(a))
 ];
-const fleetFiles = { ...filmFiles("fleet-drive", "assets/img"), mobileSrc: "assets/video/taksimaniya-drive-mobile.mp4" };
+const fleetFiles = filmFiles("fleet-drive", "assets/img");
 function versionedFilmAsset(file) {
   const digest = createHash("sha256").update(fs.readFileSync(path.join(OUT, file))).digest("hex");
   return `${file}?v=${digest.slice(0, 12)}`;
@@ -313,6 +317,15 @@ const homeFilm = {
   ...fleetFilm,
   mobileSrc: versionedFilmAsset("assets/video/taksimaniya-home-mobile.mp4"),
   mobilePoster: versionedFilmAsset("assets/img/taksimaniya-home-mobile-poster.jpg")
+};
+const buyoutReel = {
+  src: versionedFilmAsset("assets/video/fleet-reel-portrait.mp4"),
+  poster: versionedFilmAsset("assets/img/fleet-reel-portrait.webp")
+};
+const buyoutFilm = {
+  ...fleetFilm,
+  mobileSrc: buyoutReel.src, portraitSrc: buyoutReel.src,
+  mobilePoster: buyoutReel.poster, portraitPoster: buyoutReel.poster
 };
 const coverImage = "assets/img/cars/tiggo8-1.webp";
 const homeTitle = "Аренда авто под такси в Москве от 1600 ₽ в сутки — Таксимания";
@@ -380,12 +393,19 @@ add(rentalUrl, "avtopark", {
   ...seo("Аренда авто под такси в Москве — Таксимания", "Каталог машин в обычную аренду. Ставки по моделям и классы Эконом, Комфорт, Комфорт+ и Бизнес.", rentalCover.img[0], [["Аренда авто", rentalUrl]]),
   ...catalogVars("rent"), ...modelMedia(rentalCover), cur: "rent", ...faqVars(faqSets.rent)
 });
+function buyoutTerms() {
+  const years = byFormat("buyout").flatMap(car => car.buyout.map(offer => parseFloat(offer.term.replace(",", "."))));
+  const format = value => String(value).replace(".", ",");
+  return `${format(Math.min(...years))}–${format(Math.max(...years))} года`;
+}
 add(buyoutUrl, "buyout", {
   ...seo("Выкуп авто под такси в Москве — Таксимания", "Автомобили для такси с правом выкупа. Сравните модели, платёж за сутки и срок выкупа.", coverImage, [["Выкуп авто", buyoutUrl]]),
-  ...catalogVars("buyout"), ...filmVars(fleetFilm), cur: "buyout", ...faqVars(faqSets.buyout),
+  ...catalogVars("buyout"), ...filmVars(buyoutFilm), cur: "buyout", ...faqVars(faqSets.buyout),
   float_label: `Выкуп авто от <b>${money(buyoutStart)} ₽/сутки</b>`,
   float_cta: `<button class="btn btn--sm" type="button" data-enquiry data-format="buyout">Заявка на выкуп ${arrow}</button>`,
-  start_buyout: money(buyoutStart)
+  start_buyout: money(buyoutStart),
+  buyout_terms: buyoutTerms(),
+  buyout_models: models(byFormat("buyout").length)
 });
 
 for (const [key, tariff] of Object.entries(classes)) {

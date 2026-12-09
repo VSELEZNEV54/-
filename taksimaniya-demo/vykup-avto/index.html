@@ -138,10 +138,11 @@
   <section class="model-hero fleet-hero" aria-labelledby="page-title">
     <div class="model-hero__media" aria-hidden="true">
   <picture>
-    <source media="(max-aspect-ratio: 3/4)" srcset="../assets/img/fleet-drive-portrait.webp?v=bf0f2e20be00">
+    <source media="(max-width: 760px) and (orientation: portrait)" srcset="../assets/img/fleet-reel-portrait.webp?v=be6736433d94">
+    <source media="(max-aspect-ratio: 3/4)" srcset="../assets/img/fleet-reel-portrait.webp?v=be6736433d94">
     <img src="../assets/img/fleet-drive-poster.webp?v=1322c1d2c19c" width="1280" height="720" alt="" fetchpriority="high">
   </picture>
-  <video class="hero__loop" data-hero-loop data-src="../assets/video/fleet-drive.mp4?v=cc282470cc6a" data-mobile-src="../assets/video/taksimaniya-drive-mobile.mp4?v=19d28129d51f" data-portrait-src="../assets/video/fleet-drive-portrait.mp4?v=1eaf52472c71" muted playsinline loop preload="none" tabindex="-1"></video>
+  <video class="hero__loop" data-hero-loop data-src="../assets/video/fleet-drive.mp4?v=cc282470cc6a" data-mobile-src="../assets/video/fleet-reel-portrait.mp4?v=890a05bb5a21" data-portrait-src="../assets/video/fleet-reel-portrait.mp4?v=890a05bb5a21" muted playsinline loop preload="none" tabindex="-1"></video>
 </div>
 
     <div class="container model-hero__content">
@@ -153,6 +154,15 @@
         <p class="hero__lead">8 моделей в аренду с правом выкупа. Платёж от 2 000 ₽ в сутки. На страницах моделей — доступные сроки и ставки.</p>
         <a class="btn" href="#catalog">Смотреть машины <span class="btn__icon"><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></span></a>
       </div>
+    </div>
+  </section>
+  <section class="fleet-classes" aria-label="Условия выкупа">
+    <div class="container">
+      <ul class="page-hero__stats">
+        <li class="stat stat--orange"><b>2 000 ₽</b><span>минимальный платёж за сутки</span></li>
+        <li class="stat"><b>1,5–4 года</b><span>срок выкупа автомобиля</span></li>
+        <li class="stat"><b>8 моделей</b><span>с правом выкупа</span></li>
+      </ul>
     </div>
   </section>
   <!-- ============ CATALOG ============ -->
@@ -200,7 +210,7 @@
       <h3 class="car-card__name"><a href="../vykup-avto/tenet-t7/">TENET T7</a></h3>
       <ul class="car-card__specs" aria-label="Характеристики"><li><svg class="icon" aria-hidden="true"><use href="#i-gear"></use></svg><span>Робот DCT7</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-engine"></use></svg><span>1,6 л</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-fuel"></use></svg><span>Бензин</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-route"></use></svg><span>7,7 л / 100 км</span></li></ul>
       <div class="car-card__prices"><div class="price price--buyout"><div class="price__label">С выкупом</div><div class="price__value">4 000 ₽<small>/сут</small></div><div class="price__note">4 года</div></div></div>
-      <div class="car-card__actions"><button type="button" class="btn btn--sm btn--plain btn--dark" data-enquiry data-car="tenet-t7" data-format="buyout">Заявка на выкуп</button></div>
+      <div class="car-card__actions"><button type="button" class="btn btn--sm btn--plain" data-enquiry data-car="tenet-t7" data-format="buyout">Заявка на выкуп</button></div>
     </div>
   </article>
 <article class="car-card" id="car-dongfeng-shine-max" data-car="dongfeng-shine-max" data-cls="comfort-plus" data-body="sedan" data-fuel="petrol" data-price="3000" data-order="2">
@@ -215,7 +225,7 @@
       <h3 class="car-card__name"><a href="../vykup-avto/dongfeng-shine-max/">Dongfeng Shine Max</a></h3>
       <ul class="car-card__specs" aria-label="Характеристики"><li><svg class="icon" aria-hidden="true"><use href="#i-gear"></use></svg><span>АКПП</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-engine"></use></svg><span>1,5 л</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-fuel"></use></svg><span>Бензин</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-route"></use></svg><span>6,2 л / 100 км</span></li></ul>
       <div class="car-card__prices"><div class="price price--buyout"><div class="price__label">С выкупом</div><div class="price__value">от 3 000 ₽<small>/сут</small></div><div class="price__note">3 года или 2 года</div></div></div>
-      <div class="car-card__actions"><button type="button" class="btn btn--sm btn--plain btn--dark" data-enquiry data-car="dongfeng-shine-max" data-format="buyout">Заявка на выкуп</button></div>
+      <div class="car-card__actions"><button type="button" class="btn btn--sm btn--plain" data-enquiry data-car="dongfeng-shine-max" data-format="buyout">Заявка на выкуп</button></div>
     </div>
   </article>
 <article class="car-card" id="car-geely-coolray" data-car="geely-coolray" data-cls="comfort" data-body="crossover" data-fuel="petrol" data-price="3000" data-order="3">
@@ -230,7 +240,7 @@
       <h3 class="car-card__name"><a href="../vykup-avto/geely-coolray/">Geely Coolray</a></h3>
       <ul class="car-card__specs" aria-label="Характеристики"><li><svg class="icon" aria-hidden="true"><use href="#i-gear"></use></svg><span>АКПП</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-engine"></use></svg><span>1,5 л</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-fuel"></use></svg><span>Бензин</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-route"></use></svg><span>6,1 л / 100 км</span></li></ul>
       <div class="car-card__prices"><div class="price price--buyout"><div class="price__label">С выкупом</div><div class="price__value">от 3 000 ₽<small>/сут</small></div><div class="price__note">3 года или 2 года</div></div></div>
-      <div class="car-card__actions"><button type="button" class="btn btn--sm btn--plain btn--dark" data-enquiry data-car="geely-coolray" data-format="buyout">Заявка на выкуп</button></div>
+      <div class="car-card__actions"><button type="button" class="btn btn--sm btn--plain" data-enquiry data-car="geely-coolray" data-format="buyout">Заявка на выкуп</button></div>
     </div>
   </article>
 <article class="car-card" id="car-faw-bestune-b70" data-car="faw-bestune-b70" data-cls="comfort-plus" data-body="sedan" data-fuel="petrol" data-price="3200" data-order="4">
@@ -245,7 +255,7 @@
       <h3 class="car-card__name"><a href="../vykup-avto/faw-bestune-b70/">FAW Bestune B70</a></h3>
       <ul class="car-card__specs" aria-label="Характеристики"><li><svg class="icon" aria-hidden="true"><use href="#i-gear"></use></svg><span>АКПП</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-engine"></use></svg><span>1,5 л</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-fuel"></use></svg><span>Бензин</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-route"></use></svg><span>9,5 л / 100 км</span></li></ul>
       <div class="car-card__prices"><div class="price price--buyout"><div class="price__label">С выкупом</div><div class="price__value">3 200 ₽<small>/сут</small></div><div class="price__note">1,5 года</div></div></div>
-      <div class="car-card__actions"><button type="button" class="btn btn--sm btn--plain btn--dark" data-enquiry data-car="faw-bestune-b70" data-format="buyout">Заявка на выкуп</button></div>
+      <div class="car-card__actions"><button type="button" class="btn btn--sm btn--plain" data-enquiry data-car="faw-bestune-b70" data-format="buyout">Заявка на выкуп</button></div>
     </div>
   </article>
 <article class="car-card" id="car-evolute-i-pro" data-car="evolute-i-pro" data-cls="comfort" data-body="sedan" data-fuel="electro" data-price="3000" data-order="5">
@@ -260,7 +270,7 @@
       <h3 class="car-card__name"><a href="../vykup-avto/evolute-i-pro/">Evolute i-Pro</a></h3>
       <ul class="car-card__specs" aria-label="Характеристики"><li><svg class="icon" aria-hidden="true"><use href="#i-gear"></use></svg><span>АКПП</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-engine"></use></svg><span>Электро</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-bolt"></use></svg><span>Электро</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-route"></use></svg><span>до 350 км на заряде</span></li></ul>
       <div class="car-card__prices"><div class="price price--buyout"><div class="price__label">С выкупом</div><div class="price__value">3 000 ₽<small>/сут</small></div><div class="price__note">2 года</div></div></div>
-      <div class="car-card__actions"><button type="button" class="btn btn--sm btn--plain btn--dark" data-enquiry data-car="evolute-i-pro" data-format="buyout">Заявка на выкуп</button></div>
+      <div class="car-card__actions"><button type="button" class="btn btn--sm btn--plain" data-enquiry data-car="evolute-i-pro" data-format="buyout">Заявка на выкуп</button></div>
     </div>
   </article>
 <article class="car-card" id="car-kia-optima" data-car="kia-optima" data-cls="comfort" data-body="sedan" data-fuel="petrol" data-price="2600" data-order="6">
@@ -275,7 +285,7 @@
       <h3 class="car-card__name"><a href="../vykup-avto/kia-optima/">Kia Optima</a></h3>
       <ul class="car-card__specs" aria-label="Характеристики"><li><svg class="icon" aria-hidden="true"><use href="#i-gear"></use></svg><span>АКПП</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-engine"></use></svg><span>2,0 л</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-fuel"></use></svg><span>Бензин</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-route"></use></svg><span>8,2 л / 100 км</span></li></ul>
       <div class="car-card__prices"><div class="price price--buyout"><div class="price__label">С выкупом</div><div class="price__value">2 600 ₽<small>/сут</small></div><div class="price__note">2 года</div></div></div>
-      <div class="car-card__actions"><button type="button" class="btn btn--sm btn--plain btn--dark" data-enquiry data-car="kia-optima" data-format="buyout">Заявка на выкуп</button></div>
+      <div class="car-card__actions"><button type="button" class="btn btn--sm btn--plain" data-enquiry data-car="kia-optima" data-format="buyout">Заявка на выкуп</button></div>
     </div>
   </article>
 <article class="car-card" id="car-chery-tiggo-8-pro-max" data-car="chery-tiggo-8-pro-max" data-cls="comfort-plus" data-body="crossover" data-fuel="petrol" data-price="3000" data-order="7">
@@ -290,7 +300,7 @@
       <h3 class="car-card__name"><a href="../vykup-avto/chery-tiggo-8-pro-max/">Chery Tiggo 8 Pro Max</a></h3>
       <ul class="car-card__specs" aria-label="Характеристики"><li><svg class="icon" aria-hidden="true"><use href="#i-gear"></use></svg><span>Робот</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-engine"></use></svg><span>2,0 л</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-fuel"></use></svg><span>Бензин</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-route"></use></svg><span>7,3 л / 100 км</span></li></ul>
       <div class="car-card__prices"><div class="price price--buyout"><div class="price__label">С выкупом</div><div class="price__value">от 3 000 ₽<small>/сут</small></div><div class="price__note">3 года или 2 года</div></div></div>
-      <div class="car-card__actions"><button type="button" class="btn btn--sm btn--plain btn--dark" data-enquiry data-car="chery-tiggo-8-pro-max" data-format="buyout">Заявка на выкуп</button></div>
+      <div class="car-card__actions"><button type="button" class="btn btn--sm btn--plain" data-enquiry data-car="chery-tiggo-8-pro-max" data-format="buyout">Заявка на выкуп</button></div>
     </div>
   </article>
 <article class="car-card" id="car-kia-rio" data-car="kia-rio" data-cls="econom" data-body="sedan" data-fuel="petrol" data-price="2000" data-order="9">
@@ -305,7 +315,7 @@
       <h3 class="car-card__name"><a href="../vykup-avto/kia-rio/">Kia Rio</a></h3>
       <ul class="car-card__specs" aria-label="Характеристики"><li><svg class="icon" aria-hidden="true"><use href="#i-gear"></use></svg><span>АКПП</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-engine"></use></svg><span>1,6 л</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-fuel"></use></svg><span>Бензин</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-route"></use></svg><span>7,5 л / 100 км</span></li></ul>
       <div class="car-card__prices"><div class="price price--buyout"><div class="price__label">С выкупом</div><div class="price__value">от 2 000 ₽<small>/сут</small></div><div class="price__note">3 года или 2 года</div></div></div>
-      <div class="car-card__actions"><button type="button" class="btn btn--sm btn--plain btn--dark" data-enquiry data-car="kia-rio" data-format="buyout">Заявка на выкуп</button></div>
+      <div class="car-card__actions"><button type="button" class="btn btn--sm btn--plain" data-enquiry data-car="kia-rio" data-format="buyout">Заявка на выкуп</button></div>
     </div>
   </article>
         <aside class="promo-card" data-promo>
