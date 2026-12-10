@@ -1,5 +1,5 @@
 // Каркас панели: вход с двухфакторной проверкой, навигация, публикация.
-import { $, $$, api, BASE, busy, esc, fail, icon, overlay, plural, toast, when } from "./lib.js";
+import { $, $$, api, BASE, busy, esc, fail, icon, overlay, plural, setSiteUrl, siteHref, toast, when } from "./lib.js";
 
 const app = document.getElementById("app");
 export const state = { me: null, roles: {}, statuses: [], newLeads: 0, pending: 0 };
@@ -41,7 +41,8 @@ window.addEventListener("tm:logout", () => { state.me = null; renderLogin(); });
 export async function refreshMe() {
   const data = await api("me");
   state.me = data.user;
-  if (data.user) Object.assign(state, { roles: data.roles, statuses: data.statuses, newLeads: data.newLeads, pending: data.pending, siteUrl: data.siteUrl });
+  if (data.user) Object.assign(state, { roles: data.roles, statuses: data.statuses, newLeads: data.newLeads, pending: data.pending, siteUrl: data.siteUrl, demoSite: data.demoSite });
+  if (data.user) setSiteUrl(data.siteUrl);
   updateChrome();
   return data.user;
 }
@@ -71,13 +72,14 @@ function shell() {
   const canPublish = ["admin", "editor"].includes(state.me.role);
   app.innerHTML = `
     <header class="top">
-      <a class="top__logo" href="${items[0].path}" data-nav><img src="/assets/img/logo.webp" alt="" width="135" height="212"><span>Таксимания<small>${state.me.noAuth ? "Локально, без входа" : "Панель управления"}</small></span></a>
+      <a class="top__logo" href="${items[0].path}" data-nav><img src="/assets/img/logo.webp" alt="" width="135" height="212"><span>Таксимания<small>${state.me.demo ? "Демо-версия" : state.me.noAuth ? "Локально, без входа" : "Панель управления"}</small></span></a>
       <nav class="nav" aria-label="Разделы">${items.map(item => `<a href="${item.path}" data-nav data-path="${item.path}">${icon(item.icon)}<span>${item.label}</span></a>`).join("")}</nav>
       <div class="top__end">
         ${canPublish ? `<button class="btn btn--sm publish-btn" type="button">${icon("rocket")}<span>Опубликовать</span></button>` : ""}
         <button class="user-btn" type="button" aria-haspopup="menu" aria-label="Профиль">${esc(initials)}</button>
       </div>
     </header>
+    ${state.me.demo ? `<div class="demo-bar">Демо-версия: данные хранятся только в этом браузере, настоящий сайт не меняется. Заявка с <a href="${esc(state.demoSite || "/")}" target="_blank" rel="noopener">тестового сайта</a>, отправленная в этом браузере, появится в «Заявках».</div>` : ""}
     <main id="view"></main>`;
   $(".publish-btn")?.addEventListener("click", openPublish);
   $(".user-btn").addEventListener("click", event => {
@@ -88,10 +90,16 @@ function shell() {
     menu.setAttribute("role", "menu");
     menu.innerHTML = `<p><b>${esc(state.me.name || state.me.login)}</b>${esc(state.roles[state.me.role] || "")} · ${esc(state.me.login)}</p>
       <a href="settings" data-nav role="menuitem">${icon("gear")} Настройки и пароль</a>
-      <a href="/" target="_blank" rel="noopener" role="menuitem">${icon("external")} Открыть сайт</a>
-      <button type="button" data-logout role="menuitem">${icon("logout")} Выйти</button>`;
+      <a href="${esc(siteHref("/"))}" target="_blank" rel="noopener" role="menuitem">${icon("external")} Открыть сайт</a>
+      ${state.me.demo
+        ? `<button type="button" data-demo-reset role="menuitem">${icon("refresh")} Сбросить демо-данные</button>`
+        : `<button type="button" data-logout role="menuitem">${icon("logout")} Выйти</button>`}`;
     document.body.append(menu);
-    menu.querySelector("[data-logout]").addEventListener("click", async () => {
+    menu.querySelector("[data-demo-reset]")?.addEventListener("click", async () => {
+      await api("_demo/reset", { method: "POST" }).catch(fail);
+      location.href = BASE;
+    });
+    menu.querySelector("[data-logout]")?.addEventListener("click", async () => {
       await api("auth/logout", { method: "POST" }).catch(() => {});
       menu.remove();
       state.me = null;

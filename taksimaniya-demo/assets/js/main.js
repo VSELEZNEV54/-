@@ -401,6 +401,15 @@
     return (form.elements.source?.value || heading?.textContent || document.title).trim().slice(0, 120);
   }
 
+  // На стенде без сервера заявка остается в этом браузере: ее покажет демо-версия панели (panel-demo/ рядом со стендом).
+  function keepDemoLead(body) {
+    try {
+      const list = JSON.parse(localStorage.getItem("tm-demo-leads") || "[]");
+      list.push({ ...body, at: new Date().toISOString() });
+      localStorage.setItem("tm-demo-leads", JSON.stringify(list.slice(-30)));
+    } catch (e) {}
+  }
+
   // Возвращает "sent", "demo" (на стенде нет сервера) или "error".
   async function sendLead(form, extra = {}) {
     const el = name => form.elements[name]?.value?.trim() || "";
@@ -417,7 +426,10 @@
         credentials: "omit", keepalive: true, signal: AbortSignal.timeout ? AbortSignal.timeout(12000) : undefined
       });
       if (response.ok) return "sent";
-      if ([404, 405, 501].includes(response.status)) return "demo";
+      if ([404, 405, 501].includes(response.status)) {
+        keepDemoLead(body);
+        return "demo";
+      }
       return "error";
     } catch (e) {
       return "error";

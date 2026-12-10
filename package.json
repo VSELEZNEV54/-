@@ -12,9 +12,12 @@
     "admin:local": "TM_ADMIN_NO_AUTH=1 node admin/server.mjs",
     "admin:setup": "node admin/cli.mjs setup",
     "admin:user": "node admin/cli.mjs user",
-    "admin:publish": "node admin/cli.mjs publish"
+    "admin:publish": "node admin/cli.mjs publish",
+    "admin:demo": "node admin/demo/build.mjs"
   },
   "devDependencies": {
+    "esbuild": "^0.28.2",
+    "sql.js": "^1.17.0",
     "vite": "8.3.8"
   },
   "dependencies": {

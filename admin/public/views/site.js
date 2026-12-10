@@ -1,5 +1,5 @@
 // Управление сайтом: все страницы, их SEO и переход в визуальный редактор.
-import { $, $$, api, busy, esc, fail, fromSite, icon, overlay, pickFile, toast, uploadImage, uploadUrl } from "../lib.js";
+import { $, $$, api, busy, esc, fail, fromSite, icon, overlay, pickFile, siteHref, toast, uploadImage, uploadUrl } from "../lib.js";
 
 export async function render({ view, query, navigate, setPending }) {
   let data;
@@ -21,7 +21,7 @@ export async function render({ view, query, navigate, setPending }) {
     if (shell) {
       view.innerHTML = `<div class="page">
         <div class="head"><div><h1>Сайт</h1><p>${data.pages.length} страниц. Наведите на строку: редактировать блоки и тексты, настроить SEO или открыть страницу.</p></div>
-          <div class="head__actions"><a class="btn btn--light" href="/" target="_blank" rel="noopener">${icon("external")} Открыть сайт</a></div></div>
+          <div class="head__actions"><a class="btn btn--light" href="${esc(siteHref("/"))}" target="_blank" rel="noopener">${icon("external")} Открыть сайт</a></div></div>
         ${data.stand ? `<div class="note" style="margin-bottom:16px">Тестовая сборка: адрес сайта не задан (TM_SITE_URL), поэтому весь сайт закрыт от индексации. На боевом сервере это уйдет само.</div>` : ""}
         <div class="toolbar"><label class="search" style="flex:1;max-width:420px"><span class="sr-only">Поиск страницы</span>${icon("search")}<input class="input" type="search" placeholder="Название или адрес страницы" data-q value="${esc(query.q || "")}"></label></div>
         <div class="plist" data-plist></div></div>`;
@@ -43,7 +43,7 @@ export async function render({ view, query, navigate, setPending }) {
     <div class="prow__actions">
       <a class="act" href="site/edit?route=${encodeURIComponent(page.route)}" data-nav>${icon("pen")} Редактировать</a>
       <button class="act" type="button" data-settings="${esc(page.route)}">${icon("gear")} Настройки</button>
-      <a class="act" href="${esc(page.route)}" target="_blank" rel="noopener">${icon("external")} Открыть</a>
+      <a class="act" href="${esc(siteHref(page.route))}" target="_blank" rel="noopener">${icon("external")} Открыть</a>
     </div>
   </div>`;
 

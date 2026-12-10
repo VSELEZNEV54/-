@@ -171,6 +171,11 @@ export function pickFile(accept = "image/*") {
   });
 }
 
+// Адрес сайта для ссылок «Открыть»: на сервере - домен сайта, локально - этот же адрес, в демо-версии - сайт внутри демо.
+let siteBase = "";
+export const setSiteUrl = url => { siteBase = String(url || "").replace(/\/+$/, ""); };
+export const siteHref = (route = "/") => siteBase + route;
+
 // Адрес загруженной картинки внутри панели (до публикации ее еще нет на сайте).
 export const uploadUrl = src => src?.startsWith("assets/uploads/") ? `${BASE}uploads/${src.slice(15)}` : src?.startsWith("/assets/uploads/") ? `${BASE}uploads/${src.slice(16)}` : src?.startsWith("assets/") ? `/${src}` : src || "";
 export const fromSite = src => {

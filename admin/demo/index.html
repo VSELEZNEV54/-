@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#171717">
+<title>Демо панели управления · Таксимания</title>
+<script>
+  // Адрес панели: папка демо, даже если открыт вложенный раздел (/panel-demo/leads).
+  (function () {
+    var base = document.createElement("base");
+    base.href = location.pathname.replace(/(\/panel-demo\/).*$/, "$1");
+    document.head.appendChild(base);
+  })();
+</script>
+<link rel="icon" href="../assets/img/favicon-96.png" type="image/png">
+<link rel="stylesheet" href="static/admin.css">
+</head>
+<body>
+<div id="app"><div class="loading"><span class="spinner"></span></div></div>
+<script>
+  // Демо-версия: сервер панели работает в Service Worker этого браузера. Ждем, пока он возьмет страницу под контроль.
+  (async function () {
+    var app = document.getElementById("app");
+    function fail(text) {
+      app.innerHTML = '<div class="auth"><div class="auth__card"><h1>Демо не запустилось</h1><p></p></div></div>';
+      app.querySelector("p").textContent = text;
+    }
+    if (!("serviceWorker" in navigator) || !window.indexedDB) return fail("Нужен современный браузер: Chrome, Safari, Firefox или Edge, не в режиме инкогнито.");
+    try {
+      var script = new URL("sw.js", document.baseURI).href;
+      var registration = await navigator.serviceWorker.register(script, { scope: "./" });
+      await navigator.serviceWorker.ready;
+      // Страницу может держать Service Worker стенда (он кэширует ролики): тогда просим свой забрать ее.
+      if (!navigator.serviceWorker.controller || navigator.serviceWorker.controller.scriptURL !== script) {
+        await new Promise(function (resolve, reject) {
+          navigator.serviceWorker.addEventListener("controllerchange", resolve, { once: true });
+          (registration.active || registration.waiting || registration.installing).postMessage("claim");
+          setTimeout(function () { reject(new Error("Service Worker не ответил. Обновите страницу.")); }, 8000);
+        });
+      }
+      // Заявки, отправленные с тестового сайта в этом браузере.
+      var saved = [];
+      try { saved = JSON.parse(localStorage.getItem("tm-demo-leads") || "[]"); } catch (e) {}
+      if (saved.length) {
+        var response = await fetch("api/_demo/import", {
+          method: "POST", headers: { "Content-Type": "application/json", "X-TM-Admin": "1" }, body: JSON.stringify({ leads: saved })
+        });
+        if (response.ok) localStorage.removeItem("tm-demo-leads");
+      }
+      // Вложенный раздел, открытый по прямой ссылке: страница 404 стенда передает его в ?to=.
+      var to = new URLSearchParams(location.search).get("to");
+      if (to && /^[a-z][\w\/?=&%.-]*$/i.test(to)) history.replaceState(null, "", document.baseURI + to);
+      await import(new URL("static/app.js", document.baseURI).href);
+    } catch (error) {
+      fail("Не удалось запустить демо: " + error.message);
+    }
+  })();
+</script>
+</body>
+</html>

@@ -74,6 +74,8 @@ img, svg { display: block; max-width: 100%; }
 .chip[aria-pressed="true"] small { color: rgba(255,255,255,.6); }
 
 /* ---------- Каркас ---------- */
+.demo-bar { padding: 8px 20px; background: #fff4c2; color: #4d3d00; font-size: 13px; line-height: 1.45; text-align: center; }
+.demo-bar a { color: inherit; text-decoration: underline; }
 .top { position: sticky; top: 0; z-index: 40; height: var(--top); display: flex; align-items: center; gap: 24px; padding: 0 20px; background: var(--dark); color: #fff; }
 .top__logo { display: flex; align-items: center; gap: 12px; text-decoration: none; flex: none; }
 .top__logo img { height: 40px; width: auto; border-radius: 4px; }
