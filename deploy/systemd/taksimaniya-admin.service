@@ -1,0 +1,28 @@
+# Сервер панели «Таксимании»: админка, прием заявок, публикация сайта.
+# Установка:
+#   sudo cp deploy/systemd/taksimaniya-admin.service /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now taksimaniya-admin
+# Пользователь taksimaniya должен владеть /opt/taksimaniya/admin/data и /var/www (там лежит папка сайта и временные сборки).
+[Unit]
+Description=Taksimaniya admin panel
+After=network.target
+
+[Service]
+Type=simple
+User=taksimaniya
+WorkingDirectory=/opt/taksimaniya
+ExecStart=/usr/bin/node admin/server.mjs
+Environment=NODE_ENV=production
+Environment=TM_SITE_URL=https://таксимания.рф
+Environment=TM_SITE_ROOT=/var/www/taksimaniya
+Environment=TM_ADMIN_PORT=8790
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+ReadWritePaths=/opt/taksimaniya/admin/data /var/www
+
+[Install]
+WantedBy=multi-user.target

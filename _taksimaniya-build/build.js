@@ -4,7 +4,7 @@ const { createHash } = require("node:crypto");
 const path = require("node:path");
 const vm = require("node:vm");
 
-const OUT = path.resolve(__dirname, "../taksimaniya-demo");
+const OUT = path.resolve(__dirname, "..", process.env.TAXIMANIA_OUT || "taksimaniya-demo");
 const read = file => fs.readFileSync(path.join(__dirname, file), "utf8");
 const ctx = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(OUT, "assets/js/cars.js"), "utf8"), ctx);
@@ -355,7 +355,8 @@ const rentalFilms = {
 };
 const coverImage = "assets/img/cars/tiggo8-1.webp";
 const homeTitle = "Аренда авто под такси в Москве от 1600 ₽ в сутки | Таксимания";
-const articles = require("./blog.json");
+// Статьи: blog.json из git, а при публикации из админки - его копия с правками и новыми статьями панели.
+const articles = process.env.TAXIMANIA_CMS_BLOG ? JSON.parse(fs.readFileSync(process.env.TAXIMANIA_CMS_BLOG, "utf8")) : require("./blog.json");
 const reviews = require("./reviews");
 function reviewCards(items) {
   return items.map(({ name, date, text }) => {

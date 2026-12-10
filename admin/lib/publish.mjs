@@ -1,0 +1,176 @@
+// Публикация: сборка сайта во временную папку, правки панели поверх HTML и мгновенная замена папки сайта.
+// Сайт остается статическим: nginx отдает готовые файлы, сервер панели в ответах сайта не участвует.
+import { spawn } from "node:child_process";
+import fs from "node:fs";
+import path from "node:path";
+import { config, ROOT } from "./config.mjs";
+import { exportBlog, exportSeo, promoteDrafts, snapshot } from "./content.mjs";
+import { db, now } from "./db.mjs";
+import { HttpError } from "./http.mjs";
+import { applyPage } from "./overrides.mjs";
+
+let running = null;
+export const publishState = () => running ? { running: true, id: running.id, log: running.log.slice(-4000), startedAt: running.startedAt } : { running: false };
+
+// Ассеты (фото, ролики, шрифты) не копируем, а связываем жесткими ссылками: сборка их только читает или удаляет.
+function linkTree(src, dest, hardlink) {
+  fs.mkdirSync(dest, { recursive: true });
+  for (const entry of fs.readdirSync(src, { withFileTypes: true })) {
+    if (entry.name === ".DS_Store") continue;
+    const from = path.join(src, entry.name), to = path.join(dest, entry.name);
+    if (entry.isDirectory()) linkTree(from, to, hardlink || entry.name === "assets");
+    else if (entry.isFile()) {
+      if (hardlink && !/\.(css|js)$/.test(entry.name)) {
+        try { fs.linkSync(from, to); continue; } catch {}
+      }
+      fs.copyFileSync(from, to);
+    }
+  }
+}
+
+function htmlFiles(dir, base = dir, out = []) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) { if (entry.name !== "assets") htmlFiles(full, base, out); }
+    else if (entry.name.endsWith(".html")) out.push(path.relative(base, full));
+  }
+  return out;
+}
+
+function run(command, args, env, log) {
+  return new Promise((resolve, reject) => {
+    const child = spawn(command, args, { cwd: ROOT, env: { ...process.env, ...env }, shell: !args.length });
+    const append = chunk => { log.push(chunk.toString()); };
+    child.stdout.on("data", append);
+    child.stderr.on("data", append);
+    child.on("error", reject);
+    child.on("exit", code => code === 0 ? resolve() : reject(Error(`Сборка завершилась с кодом ${code}`)));
+  });
+}
+
+const fileForRoute = route => route === "/" ? "index.html" : `${route.slice(1)}index.html`;
+
+async function buildInto(out, { useDrafts, log }) {
+  const blogFile = path.join(config.paths.exportDir, useDrafts ? "blog.draft.json" : "blog.json");
+  fs.writeFileSync(blogFile, JSON.stringify(exportBlog(useDrafts), null, 2));
+  fs.rmSync(out, { recursive: true, force: true });
+  const env = { TAXIMANIA_OUT: out, TAXIMANIA_CMS_BLOG: blogFile, TM_BUILD_OUT: out };
+  if (config.siteUrl) env.TAXIMANIA_SITE_URL = config.siteUrl;
+  log.push(`Копирую исходники сайта из ${path.relative(ROOT, config.siteSource) || "."}\n`);
+  if (config.buildCommand) {
+    await run(config.buildCommand, [], env, log);
+  } else {
+    linkTree(config.siteSource, out, false);
+    await run(process.execPath, [path.join(ROOT, "_taksimaniya-build/build.js")], env, log);
+  }
+  // Картинки, загруженные в панели.
+  const uploads = path.join(out, "assets/uploads");
+  fs.mkdirSync(uploads, { recursive: true });
+  for (const name of fs.readdirSync(config.paths.uploads)) fs.copyFileSync(path.join(config.paths.uploads, name), path.join(uploads, name));
+}
+
+function applyAll(out, { useDrafts, saveBase, mode = "publish" }) {
+  const { pages } = snapshot(useDrafts);
+  // Ключевые слова статей из панели - тоже правка страницы.
+  for (const [route, seo] of Object.entries(exportSeo(useDrafts))) {
+    pages[route] = { ...(pages[route] || {}), seo: { keywords: seo.keywords, ...(pages[route]?.seo || {}) } };
+  }
+  if (saveBase) {
+    const next = `${config.paths.base}.next`;
+    fs.rmSync(next, { recursive: true, force: true });
+    for (const rel of htmlFiles(out)) {
+      fs.mkdirSync(path.dirname(path.join(next, rel)), { recursive: true });
+      fs.copyFileSync(path.join(out, rel), path.join(next, rel));
+    }
+    fs.writeFileSync(path.join(next, ".stamp"), now());
+    fs.rmSync(config.paths.base, { recursive: true, force: true });
+    fs.renameSync(next, config.paths.base);
+  }
+  const closed = [];
+  let applied = 0;
+  for (const [route, page] of Object.entries(pages)) {
+    const file = path.join(out, fileForRoute(route));
+    if (!fs.existsSync(file)) continue;
+    const { html } = applyPage(fs.readFileSync(file, "utf8"), page, { mode, route, siteOrigin: config.siteUrl ? new URL(config.siteUrl).origin : "" });
+    fs.writeFileSync(file, html);
+    applied++;
+    if (page.seo?.noindex) closed.push(route);
+  }
+  // Страницы, закрытые от индексации, убираем из карты сайта.
+  const sitemap = path.join(out, "sitemap.xml");
+  if (closed.length && fs.existsSync(sitemap)) {
+    const isClosed = loc => {
+      try {
+        const pathname = new URL(loc).pathname;
+        return closed.some(route => route === "/" ? pathname === "/" : pathname.endsWith(route));
+      } catch {
+        return false;
+      }
+    };
+    const xml = fs.readFileSync(sitemap, "utf8").split("\n")
+      .filter(line => !isClosed(line.match(/<loc>([^<]+)<\/loc>/)?.[1] || "")).join("\n");
+    fs.writeFileSync(sitemap, xml);
+  }
+  return applied;
+}
+
+// Папку сайта меняем переименованием: посетитель видит либо старую, либо новую версию целиком.
+function swap(out) {
+  const live = config.siteRoot;
+  const old = `${live}.old-${Date.now()}`;
+  if (fs.existsSync(live)) fs.renameSync(live, old);
+  fs.renameSync(out, live);
+  fs.rmSync(old, { recursive: true, force: true });
+}
+
+export async function publish(user, { promote = true } = {}) {
+  if (running) throw new HttpError(409, "Публикация уже идет");
+  const id = Number(db.prepare("INSERT INTO publishes (login) VALUES (?)").run(user?.login || "cli").lastInsertRowid);
+  const log = [];
+  running = { id, log, startedAt: now() };
+  const started = Date.now();
+  // Временная папка рядом с папкой сайта: так переименование не пересекает файловые системы.
+  const out = `${config.siteRoot}.staging-${Date.now()}`;
+  try {
+    await buildInto(out, { useDrafts: promote, log });
+    const applied = applyAll(out, { useDrafts: promote, saveBase: true });
+    swap(out);
+    if (promote) promoteDrafts();
+    log.push(`\nГотово за ${((Date.now() - started) / 1000).toFixed(1)} с. Правок применено к страницам: ${applied}.\n`);
+    db.prepare("UPDATE publishes SET status = 'ok', finished_at = ?, log = ? WHERE id = ?").run(now(), log.join("").slice(-20000), id);
+    return { ok: true, id, seconds: (Date.now() - started) / 1000 };
+  } catch (error) {
+    log.push(`\nОшибка: ${error.message}\n`);
+    fs.rmSync(out, { recursive: true, force: true });
+    db.prepare("UPDATE publishes SET status = 'error', finished_at = ?, log = ? WHERE id = ?").run(now(), log.join("").slice(-20000), id);
+    throw new HttpError(500, "Сборка не удалась. Подробности - в журнале публикаций.", { log: log.join("").slice(-3000) });
+  } finally {
+    running = null;
+  }
+}
+
+// Предпросмотр всего сайта с черновиками: та же сборка, но в отдельную папку и без замены сайта.
+export async function previewBuild() {
+  if (running) throw new HttpError(409, "Идет публикация, попробуйте через минуту");
+  const out = path.join(config.paths.build, "preview");
+  const log = [];
+  running = { id: 0, log, startedAt: now() };
+  try {
+    await buildInto(out + ".tmp", { useDrafts: true, log });
+    applyAll(out + ".tmp", { useDrafts: true, saveBase: false });
+    fs.rmSync(out, { recursive: true, force: true });
+    fs.renameSync(out + ".tmp", out);
+    return { ok: true };
+  } catch (error) {
+    fs.rmSync(out + ".tmp", { recursive: true, force: true });
+    throw new HttpError(500, "Не удалось собрать предпросмотр", { log: log.join("").slice(-3000) });
+  } finally {
+    running = null;
+  }
+}
+
+export const previewRoot = () => path.join(config.paths.build, "preview");
+
+export function publishHistory() {
+  return db.prepare("SELECT id, started_at, finished_at, status, login, substr(log, -1500) AS log FROM publishes ORDER BY id DESC LIMIT 20").all();
+}

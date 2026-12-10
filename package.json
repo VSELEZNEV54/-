@@ -3,9 +3,18 @@
   "private": true,
   "scripts": {
     "dev": "vite",
-    "build": "node _taksimaniya-build/build.js"
+    "build": "node _taksimaniya-build/build.js",
+    "admin": "node admin/server.mjs",
+    "admin:local": "TM_ADMIN_NO_AUTH=1 node admin/server.mjs",
+    "admin:setup": "node admin/cli.mjs setup",
+    "admin:user": "node admin/cli.mjs user",
+    "admin:publish": "node admin/cli.mjs publish"
   },
   "devDependencies": {
     "vite": "8.3.8"
+  },
+  "dependencies": {
+    "linkedom": "0.18.15",
+    "qrcode": "1.5.4"
   }
 }

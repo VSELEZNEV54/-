@@ -33,4 +33,18 @@ npm run dev
 
 Общий ролик для главной и каталога собирается из пяти оригиналов в локальной папке `Медиа/Исходники Higgsfield/`. Для экспорта запустите `node _taksimaniya-build/fleet-video.mjs`, затем `npm run build`. Экспорт использует FFmpeg с libx264 и libwebp. Путь к исполняемому файлу можно указать в `TAXIMANIA_FFMPEG`.
 
-Формы заявок работают в демонстрационном режиме. Предыдущий прототип с двумя концепциями доступен в [метке concepts-before-taximania](https://github.com/VSELEZNEV54/-/tree/concepts-before-taximania).
+Формы заявок отправляют данные на `/api/leads` сервера панели. На стенде без сервера (GitHub Pages) они работают в демонстрационном режиме. Предыдущий прототип с двумя концепциями доступен в [метке concepts-before-taximania](https://github.com/VSELEZNEV54/-/tree/concepts-before-taximania).
+
+## Панель управления
+
+Скрытая панель для заявок, редактирования страниц и блога, интеграций с Telegram, Битрикс24 и amoCRM. Вход по паролю и коду Google Authenticator, панель закрыта от индексации.
+
+```bash
+npm run admin:setup
+```
+
+```bash
+npm run admin
+```
+
+Установка на сервер, переменные окружения и стыковка с Astro описаны в [admin/README.md](admin/README.md).

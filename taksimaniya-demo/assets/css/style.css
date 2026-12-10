@@ -564,6 +564,9 @@ textarea.input { height: 110px; padding-top: 16px; resize: vertical; }
 .input[aria-invalid="true"] { border-color: #e5484d; background-color: #fff5f5; }
 .field__error { display: none; font-size: 13px; color: #d93036; margin-top: 6px; }
 .input[aria-invalid="true"] + .field__error { display: block; }
+.form__fail { margin: 0; font-size: 14px; line-height: 1.45; color: #d93036; }
+.lead__panel .form__fail { color: #fff; font-weight: 600; }
+button[aria-busy="true"] { opacity: .7; cursor: progress; }
 .radio-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; background: var(--bg); border-radius: 18px; }
 .radio-seg label { position: relative; }
 .radio-seg input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }

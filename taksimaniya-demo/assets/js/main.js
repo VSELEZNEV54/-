@@ -1,4 +1,4 @@
-/* Таксимания: демо-макет. Все формы локальные: данные никуда не отправляются. */
+/* Таксимания: скрипты сайта. Заявки с форм уходят на /api/leads сервера панели. */
 (() => {
   "use strict";
   window.__taxiReady = true;
@@ -356,13 +356,101 @@
     if (firstBad) firstBad.focus();
     return !firstBad;
   }
-  document.addEventListener("submit", e => {
+  /* ---------- Отправка заявок ----------
+     Заявка уходит на /api/leads сервера панели: там она сохраняется в CRM и пересылается в Telegram и CRM.
+     На стенде без сервера (GitHub Pages) адрес отвечает 404, и форма ведет себя как демо. */
+  const LEAD_URL = siteUrl("/api/leads");
+  const UTM_KEY = "tm-utm";
+  try {
+    const params = new URLSearchParams(location.search);
+    const utm = {};
+    for (const key of ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "yclid", "gclid"]) if (params.get(key)) utm[key] = params.get(key);
+    const external = document.referrer && new URL(document.referrer).host !== location.host;
+    if (Object.keys(utm).length || (external && !sessionStorage.getItem(UTM_KEY))) {
+      sessionStorage.setItem(UTM_KEY, JSON.stringify({ utm, referrer: external ? document.referrer : "", landing: location.pathname }));
+    }
+  } catch (e) {}
+
+  // Поле-ловушка для ботов: человек его не видит и не заполняет.
+  $$("form[data-demo-form], form[data-contact-details]").forEach(form => {
+    const trap = document.createElement("input");
+    Object.assign(trap, { type: "text", name: "website", tabIndex: -1, autocomplete: "off" });
+    trap.setAttribute("aria-hidden", "true");
+    trap.style.cssText = "position:absolute;left:-9999px;width:1px;height:1px;opacity:0";
+    form.append(trap);
+  });
+
+  function formTitle(form) {
+    const dialog = form.closest("dialog");
+    // Заголовок блока с формой, а не сообщения об успехе внутри него.
+    const heading = dialog ? $("[data-title]", dialog) : form.closest("section, aside, .contact-chat")?.querySelector("h2, .contact-chat__title");
+    return (form.elements.source?.value || heading?.textContent || document.title).trim().slice(0, 120);
+  }
+
+  // Возвращает "sent", "demo" (на стенде нет сервера) или "error".
+  async function sendLead(form, extra = {}) {
+    const el = name => form.elements[name]?.value?.trim() || "";
+    let first = {};
+    try { first = JSON.parse(sessionStorage.getItem(UTM_KEY)) || {}; } catch (e) {}
+    const body = {
+      name: el("name"), phone: el("phone"), form: formTitle(form), page: location.pathname, title: document.title,
+      car: el("model"), format: el("format"), tariff: el("tariff"), plan: el("plan"), schedule: el("schedule"),
+      utm: first.utm || {}, referrer: first.referrer || "", website: el("website"), consent: Boolean(form.elements.agree?.checked), ...extra
+    };
+    try {
+      const response = await fetch(LEAD_URL, {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+        credentials: "omit", keepalive: true, signal: AbortSignal.timeout ? AbortSignal.timeout(12000) : undefined
+      });
+      if (response.ok) return "sent";
+      if ([404, 405, 501].includes(response.status)) return "demo";
+      return "error";
+    } catch (e) {
+      return "error";
+    }
+  }
+
+  function showLeadError(form, show) {
+    let note = $(".form__fail", form);
+    if (!show) {
+      if (note) note.hidden = true;
+      return;
+    }
+    if (!note) {
+      note = document.createElement("p");
+      note.className = "form__fail";
+      note.setAttribute("role", "alert");
+      $('button[type="submit"]', form).before(note);
+    }
+    note.hidden = false;
+    note.textContent = "Не удалось отправить заявку. Проверьте интернет и попробуйте еще раз или позвоните: +7 (495) 085-16-16.";
+  }
+
+  function markSent(box) {
+    const title = $("[data-success-title]", box);
+    const text = $("[data-success] p", box);
+    if (title) title.textContent = "Заявка отправлена";
+    if (text) text.textContent = "Менеджер перезвонит вам в ближайшее время, обычно в течение 10 минут.";
+  }
+
+  document.addEventListener("submit", async e => {
     const form = e.target.closest("form[data-demo-form]");
     if (!form) return;
     e.preventDefault();
-    if (!validate(form)) return;
+    if (!validate(form) || form.dataset.sending) return;
     const box = form.closest("[data-form-box]");
     const ok = box && $("[data-success]", box);
+    const button = $('button[type="submit"]', form);
+    form.dataset.sending = "1";
+    button.disabled = true;
+    button.setAttribute("aria-busy", "true");
+    const result = await sendLead(form);
+    delete form.dataset.sending;
+    button.disabled = false;
+    button.removeAttribute("aria-busy");
+    showLeadError(form, result === "error");
+    if (result === "error") return;
+    if (result === "sent" && box) markSent(box);
     form.reset();
     if (ok) {
       form.hidden = true; ok.hidden = false;
@@ -826,10 +914,16 @@
       scrollThread();
     });
 
-    details.addEventListener("submit", event => {
+    details.addEventListener("submit", async event => {
       event.preventDefault();
-      if (detailsSubmitted || !validate(details)) return;
+      if (detailsSubmitted || !validate(details) || details.dataset.sending) return;
 
+      details.dataset.sending = "1";
+      const result = await sendLead(details, { form: "Чат на сайте", message: history.join("\n").slice(0, 2000) });
+      delete details.dataset.sending;
+      showLeadError(details, result === "error");
+      if (result === "error") return;
+      if (result === "sent") confirmation.textContent = "Спасибо! Менеджер свяжется с вами в ближайшее время.";
       detailsSubmitted = true;
       details.reset();
       details.hidden = true;
