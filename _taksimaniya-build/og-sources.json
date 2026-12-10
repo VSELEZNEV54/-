@@ -1,0 +1,408 @@
+[
+  {
+    "file": "assets/img/og/404.jpg",
+    "image": "assets/img/cars/tiggo8-1.webp",
+    "eyebrow": "Аренда и выкуп авто под такси",
+    "title": "Страница не найдена",
+    "chip": ""
+  },
+  {
+    "file": "assets/img/og/arenda-avto-biznes.jpg",
+    "image": "assets/img/cars/hongqi-1.webp",
+    "eyebrow": "1 модель",
+    "title": "Аренда авто под такси — тариф «Бизнес»",
+    "chip": "от 3 900 ₽/сутки"
+  },
+  {
+    "file": "assets/img/og/arenda-avto-chery-tiggo-7-pro.jpg",
+    "image": "assets/img/cars/tiggo7-front-quarter.webp",
+    "eyebrow": "Аренда авто · Комфорт+",
+    "title": "Аренда авто Chery Tiggo 7 Pro под такси",
+    "chip": "3 000 ₽/сутки"
+  },
+  {
+    "file": "assets/img/og/arenda-avto-chery-tiggo-8-pro-max.jpg",
+    "image": "assets/img/cars/tiggo8-1.webp",
+    "eyebrow": "Аренда авто · Комфорт+",
+    "title": "Аренда авто Chery Tiggo 8 Pro Max под такси",
+    "chip": "4 500 ₽/сутки"
+  },
+  {
+    "file": "assets/img/og/arenda-avto-dongfeng-shine-max.jpg",
+    "image": "assets/img/cars/dongfeng-1.webp",
+    "eyebrow": "Аренда авто · Комфорт+",
+    "title": "Аренда авто Dongfeng Shine Max под такси",
+    "chip": "3 500 ₽/сутки"
+  },
+  {
+    "file": "assets/img/og/arenda-avto-ekonom.jpg",
+    "image": "assets/img/cars/rio-1.webp",
+    "eyebrow": "1 модель",
+    "title": "Аренда авто под такси — тариф «Эконом»",
+    "chip": "от 1 600 ₽/сутки"
+  },
+  {
+    "file": "assets/img/og/arenda-avto-evolute-i-pro.jpg",
+    "image": "assets/img/cars/evolute-1.webp",
+    "eyebrow": "Аренда авто · Комфорт",
+    "title": "Аренда авто Evolute i-Pro под такси",
+    "chip": "3 000 ₽/сутки"
+  },
+  {
+    "file": "assets/img/og/arenda-avto-faw-bestune-b70.jpg",
+    "image": "assets/img/cars/faw-1.webp",
+    "eyebrow": "Аренда авто · Комфорт+",
+    "title": "Аренда авто FAW Bestune B70 под такси",
+    "chip": "2 500 ₽/сутки"
+  },
+  {
+    "file": "assets/img/og/arenda-avto-geely-coolray.jpg",
+    "image": "assets/img/cars/geely-1.webp",
+    "eyebrow": "Аренда авто · Комфорт",
+    "title": "Аренда авто Geely Coolray под такси",
+    "chip": "2 300 ₽/сутки"
+  },
+  {
+    "file": "assets/img/og/arenda-avto-hongqi-h5.jpg",
+    "image": "assets/img/cars/hongqi-1.webp",
+    "eyebrow": "Аренда авто · Бизнес",
+    "title": "Аренда авто Hongqi H5 под такси",
+    "chip": "от 3 900 ₽/сутки"
+  },
+  {
+    "file": "assets/img/og/arenda-avto-kia-k5.jpg",
+    "image": "assets/img/cars/k5-front-quarter.webp",
+    "eyebrow": "Аренда авто · Комфорт+",
+    "title": "Аренда авто Kia K5 под такси",
+    "chip": "2 700 ₽/сутки"
+  },
+  {
+    "file": "assets/img/og/arenda-avto-kia-optima.jpg",
+    "image": "assets/img/cars/optima-1.webp",
+    "eyebrow": "Аренда авто · Комфорт",
+    "title": "Аренда авто Kia Optima под такси",
+    "chip": "2 000 ₽/сутки"
+  },
+  {
+    "file": "assets/img/og/arenda-avto-kia-rio.jpg",
+    "image": "assets/img/cars/rio-1.webp",
+    "eyebrow": "Аренда авто · Эконом",
+    "title": "Аренда авто Kia Rio под такси",
+    "chip": "1 600 ₽/сутки"
+  },
+  {
+    "file": "assets/img/og/arenda-avto-komfort-plus.jpg",
+    "image": "assets/img/cars/faw-1.webp",
+    "eyebrow": "5 моделей",
+    "title": "Аренда авто под такси — тариф «Комфорт+»",
+    "chip": "от 2 500 ₽/сутки"
+  },
+  {
+    "file": "assets/img/og/arenda-avto-komfort.jpg",
+    "image": "assets/img/cars/optima-1.webp",
+    "eyebrow": "3 модели",
+    "title": "Аренда авто под такси — тариф «Комфорт»",
+    "chip": "от 2 000 ₽/сутки"
+  },
+  {
+    "file": "assets/img/og/arenda-avto.jpg",
+    "image": "assets/img/cars/rio-1.webp",
+    "eyebrow": "10 моделей в автопарке",
+    "title": "Аренда авто под такси в Москве",
+    "chip": "от 1 600 ₽/сутки"
+  },
+  {
+    "file": "assets/img/og/blog-akt-priema-avtomobilya.jpg",
+    "image": "assets/img/blog/akt-priema-avtomobilya-cover.webp",
+    "eyebrow": "Блог · Приемка",
+    "title": "Как принять арендованную машину для такси перед первой сменой",
+    "chip": ""
+  },
+  {
+    "file": "assets/img/og/blog-arenda-ili-pokupka-avto-dlya-taksi.jpg",
+    "image": "assets/img/blog/arenda-ili-pokupka-avto-dlya-taksi-cover.webp",
+    "eyebrow": "Блог · Расходы",
+    "title": "Экономия времени и денег: почему аренда выгоднее покупки авто для такси",
+    "chip": ""
+  },
+  {
+    "file": "assets/img/og/blog-arenda-ili-vykup.jpg",
+    "image": "assets/img/blog/arenda-ili-vykup-cover.webp",
+    "eyebrow": "Блог · Сравнение форматов",
+    "title": "Аренда или выкуп автомобиля для такси: как выбрать свой вариант",
+    "chip": ""
+  },
+  {
+    "file": "assets/img/og/blog-dogovor-arendy-s-vykupom.jpg",
+    "image": "assets/img/blog/dogovor-arendy-s-vykupom-cover.webp",
+    "eyebrow": "Блог · Договор",
+    "title": "Что проверить в договоре аренды автомобиля с выкупом",
+    "chip": ""
+  },
+  {
+    "file": "assets/img/og/blog-elektromobili-v-taksi.jpg",
+    "image": "assets/img/blog/elektromobili-v-taksi-cover.webp",
+    "eyebrow": "Блог · Электромобили",
+    "title": "Электромобили в такси. Выгодно ли работать на них?",
+    "chip": ""
+  },
+  {
+    "file": "assets/img/og/blog-gps-dlya-taksi.jpg",
+    "image": "assets/img/blog/gps-dlya-taksi-cover.webp",
+    "eyebrow": "Блог · Навигация",
+    "title": "Топовые GPS-системы для таксистов: как выбрать и установить",
+    "chip": ""
+  },
+  {
+    "file": "assets/img/og/blog-kak-rabotaet-arenda-s-vykupom.jpg",
+    "image": "assets/img/blog/kak-rabotaet-arenda-s-vykupom-cover.webp",
+    "eyebrow": "Блог · Устройство выкупа",
+    "title": "Как работает аренда автомобиля с выкупом для такси",
+    "chip": ""
+  },
+  {
+    "file": "assets/img/og/blog-kak-uvelichit-dohod-v-taksi.jpg",
+    "image": "assets/img/blog/kak-uvelichit-dohod-v-taksi-cover.webp",
+    "eyebrow": "Блог · Доход водителя",
+    "title": "Как увеличить свой доход в такси: советы от опытных водителей",
+    "chip": ""
+  },
+  {
+    "file": "assets/img/og/blog-kak-vybrat-avtomobil-dlya-taksi.jpg",
+    "image": "assets/img/blog/kak-vybrat-avtomobil-dlya-taksi-cover.webp",
+    "eyebrow": "Блог · Выбор автомобиля",
+    "title": "Как выбрать подходящий автомобиль для работы в такси?",
+    "chip": ""
+  },
+  {
+    "file": "assets/img/og/blog-komu-podhodit-vykup.jpg",
+    "image": "assets/img/blog/komu-podhodit-vykup-cover.webp",
+    "eyebrow": "Блог · Выбор программы",
+    "title": "Подойдет ли вам автомобиль с выкупом для долгой работы в такси",
+    "chip": ""
+  },
+  {
+    "file": "assets/img/og/blog-obsluzhivanie-arendovannogo-avto.jpg",
+    "image": "assets/img/blog/obsluzhivanie-arendovannogo-avto-cover.webp",
+    "eyebrow": "Блог · Обслуживание",
+    "title": "Безопасность важнее всего: основные аспекты обслуживания арендного авто",
+    "chip": ""
+  },
+  {
+    "file": "assets/img/og/blog-obsluzhivanie-i-prostoy.jpg",
+    "image": "assets/img/blog/obsluzhivanie-i-prostoy-cover.webp",
+    "eyebrow": "Блог · Обслуживание",
+    "title": "Обслуживание и простой такси при аренде автомобиля с выкупом",
+    "chip": ""
+  },
+  {
+    "file": "assets/img/og/blog-optimizaciya-marshrutov-taksi.jpg",
+    "image": "assets/img/blog/optimizaciya-marshrutov-taksi-cover.webp",
+    "eyebrow": "Блог · Маршруты",
+    "title": "Секреты успешной работы в такси: оптимизация маршрутов и увеличение прибыли",
+    "chip": ""
+  },
+  {
+    "file": "assets/img/og/blog-osmotr-avtomobilya-pod-vykup.jpg",
+    "image": "assets/img/blog/osmotr-avtomobilya-pod-vykup-cover.webp",
+    "eyebrow": "Блог · Выбор автомобиля",
+    "title": "Как осмотреть автомобиль для такси перед долгосрочным выкупом",
+    "chip": ""
+  },
+  {
+    "file": "assets/img/og/blog-podgotovka-k-arende-taksi.jpg",
+    "image": "assets/img/blog/podgotovka-k-arende-taksi-cover.webp",
+    "eyebrow": "Блог · Начало работы",
+    "title": "Как подготовиться к аренде авто и начать зарабатывать с первого дня",
+    "chip": ""
+  },
+  {
+    "file": "assets/img/og/blog-polnaya-stoimost-vykupa.jpg",
+    "image": "assets/img/blog/polnaya-stoimost-vykupa-cover.webp",
+    "eyebrow": "Блог · Стоимость",
+    "title": "Как рассчитать полную стоимость аренды автомобиля с выкупом",
+    "chip": ""
+  },
+  {
+    "file": "assets/img/og/blog-populyarnye-modeli-avtomobiley-dlya-taksi.jpg",
+    "image": "assets/img/blog/populyarnye-modeli-avtomobiley-dlya-taksi-cover.webp",
+    "eyebrow": "Блог · Модели автомобилей",
+    "title": "Топ-5 самых популярных моделей автомобилей для таксистов",
+    "chip": ""
+  },
+  {
+    "file": "assets/img/og/blog-posle-poslednego-platezha.jpg",
+    "image": "assets/img/blog/posle-poslednego-platezha-cover.webp",
+    "eyebrow": "Блог · Завершение выкупа",
+    "title": "Последний платеж за автомобиль: как завершить выкуп",
+    "chip": ""
+  },
+  {
+    "file": "assets/img/og/blog-preimushchestva-arendy-avtomobilya-dlya-taksi.jpg",
+    "image": "assets/img/blog/preimushchestva-arendy-avtomobilya-dlya-taksi-cover.webp",
+    "eyebrow": "Блог · Условия аренды",
+    "title": "Преимущества аренды авто для водителей такси",
+    "chip": ""
+  },
+  {
+    "file": "assets/img/og/blog-vznos-zalog-i-pervyy-platezh.jpg",
+    "image": "assets/img/blog/vznos-zalog-i-pervyy-platezh-cover.webp",
+    "eyebrow": "Блог · Первые платежи",
+    "title": "Взнос, залог и первый платеж: сколько приготовить к выдаче машины",
+    "chip": ""
+  },
+  {
+    "file": "assets/img/og/blog.jpg",
+    "image": "assets/img/cars/tiggo8-1.webp",
+    "eyebrow": "Аренда и выкуп авто под такси",
+    "title": "Блог Таксимании",
+    "chip": ""
+  },
+  {
+    "file": "assets/img/og/downloads.jpg",
+    "image": "assets/img/fleet-drive-poster.webp",
+    "eyebrow": "Аренда и выкуп авто под такси",
+    "title": "Видео автопарка",
+    "chip": ""
+  },
+  {
+    "file": "assets/img/og/filescookie.jpg",
+    "image": "assets/img/cars/tiggo8-1.webp",
+    "eyebrow": "Аренда и выкуп авто под такси",
+    "title": "Политика использования файлов cookie",
+    "chip": ""
+  },
+  {
+    "file": "assets/img/og/glavnaya.jpg",
+    "image": "assets/img/cars/tiggo8-1.webp",
+    "eyebrow": "Официальный партнер Яндекс Go",
+    "title": "Аренда и выкуп авто под такси в Москве",
+    "chip": "аренда от 1 600 ₽/сутки"
+  },
+  {
+    "file": "assets/img/og/kontakty.jpg",
+    "image": "assets/img/cars/tiggo8-1.webp",
+    "eyebrow": "Аренда и выкуп авто под такси",
+    "title": "Контакты и выдача автомобилей",
+    "chip": ""
+  },
+  {
+    "file": "assets/img/og/o-kompanii.jpg",
+    "image": "assets/img/cars/tiggo8-1.webp",
+    "eyebrow": "Аренда и выкуп авто под такси",
+    "title": "О компании",
+    "chip": ""
+  },
+  {
+    "file": "assets/img/og/offer-agreement.jpg",
+    "image": "assets/img/cars/tiggo8-1.webp",
+    "eyebrow": "Аренда и выкуп авто под такси",
+    "title": "Публичная оферта",
+    "chip": ""
+  },
+  {
+    "file": "assets/img/og/otzyvy.jpg",
+    "image": "assets/img/cars/tiggo8-1.webp",
+    "eyebrow": "Аренда и выкуп авто под такси",
+    "title": "Отзывы водителей",
+    "chip": ""
+  },
+  {
+    "file": "assets/img/og/personaldata.jpg",
+    "image": "assets/img/cars/tiggo8-1.webp",
+    "eyebrow": "Аренда и выкуп авто под такси",
+    "title": "Политика обработки персональных данных",
+    "chip": ""
+  },
+  {
+    "file": "assets/img/og/pravila-arendy.jpg",
+    "image": "assets/img/cars/tiggo8-1.webp",
+    "eyebrow": "Аренда и выкуп авто под такси",
+    "title": "Правила аренды",
+    "chip": ""
+  },
+  {
+    "file": "assets/img/og/privacy.jpg",
+    "image": "assets/img/cars/tiggo8-1.webp",
+    "eyebrow": "Аренда и выкуп авто под такси",
+    "title": "Политика конфиденциальности",
+    "chip": ""
+  },
+  {
+    "file": "assets/img/og/refundpolicy.jpg",
+    "image": "assets/img/cars/tiggo8-1.webp",
+    "eyebrow": "Аренда и выкуп авто под такси",
+    "title": "Политика возврата денежных средств",
+    "chip": ""
+  },
+  {
+    "file": "assets/img/og/vykup-avto-chery-tiggo-8-pro-max.jpg",
+    "image": "assets/img/cars/tiggo8-1.webp",
+    "eyebrow": "Выкуп авто · Комфорт+",
+    "title": "Выкуп авто Chery Tiggo 8 Pro Max под такси",
+    "chip": "от 3 000 ₽/сутки"
+  },
+  {
+    "file": "assets/img/og/vykup-avto-dongfeng-shine-max.jpg",
+    "image": "assets/img/cars/dongfeng-1.webp",
+    "eyebrow": "Выкуп авто · Комфорт+",
+    "title": "Выкуп авто Dongfeng Shine Max под такси",
+    "chip": "от 3 000 ₽/сутки"
+  },
+  {
+    "file": "assets/img/og/vykup-avto-evolute-i-pro.jpg",
+    "image": "assets/img/cars/evolute-1.webp",
+    "eyebrow": "Выкуп авто · Комфорт",
+    "title": "Выкуп авто Evolute i-Pro под такси",
+    "chip": "3 000 ₽/сутки"
+  },
+  {
+    "file": "assets/img/og/vykup-avto-faw-bestune-b70.jpg",
+    "image": "assets/img/cars/faw-1.webp",
+    "eyebrow": "Выкуп авто · Комфорт+",
+    "title": "Выкуп авто FAW Bestune B70 под такси",
+    "chip": "3 200 ₽/сутки"
+  },
+  {
+    "file": "assets/img/og/vykup-avto-geely-coolray.jpg",
+    "image": "assets/img/cars/geely-1.webp",
+    "eyebrow": "Выкуп авто · Комфорт",
+    "title": "Выкуп авто Geely Coolray под такси",
+    "chip": "от 3 000 ₽/сутки"
+  },
+  {
+    "file": "assets/img/og/vykup-avto-kia-optima.jpg",
+    "image": "assets/img/cars/optima-1.webp",
+    "eyebrow": "Выкуп авто · Комфорт",
+    "title": "Выкуп авто Kia Optima под такси",
+    "chip": "2 600 ₽/сутки"
+  },
+  {
+    "file": "assets/img/og/vykup-avto-kia-rio.jpg",
+    "image": "assets/img/cars/rio-1.webp",
+    "eyebrow": "Выкуп авто · Эконом",
+    "title": "Выкуп авто Kia Rio под такси",
+    "chip": "от 2 000 ₽/сутки"
+  },
+  {
+    "file": "assets/img/og/vykup-avto-tenet-t7.jpg",
+    "image": "assets/img/cars/t7-1.webp",
+    "eyebrow": "Выкуп авто · Комфорт+",
+    "title": "Выкуп авто TENET T7 под такси",
+    "chip": "4 000 ₽/сутки"
+  },
+  {
+    "file": "assets/img/og/vykup-avto.jpg",
+    "image": "assets/img/cars/tiggo8-1.webp",
+    "eyebrow": "Аренда с правом выкупа",
+    "title": "Выкуп авто под такси в Москве",
+    "chip": "от 2 000 ₽/сутки"
+  },
+  {
+    "file": "assets/img/og/zarabotok-v-taksi.jpg",
+    "image": "assets/img/cars/tiggo8-1.webp",
+    "eyebrow": "Аренда и выкуп авто под такси",
+    "title": "Сколько можно заработать в такси",
+    "chip": ""
+  }
+]

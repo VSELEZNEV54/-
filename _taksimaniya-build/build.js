@@ -17,14 +17,10 @@ const blogUrl = "/blog/";
 const byFormat = format => cars.filter(car => format === "buyout" ? car.buyout.length : car.rent);
 const byClass = key => byFormat("rent").filter(car => car.cls === key);
 const forOffer = (car, format) => plansFor(car).filter(plan => !format || plan.format === format);
-const publishUrl = process.env.TAXIMANIA_SITE_URL;
-const site = new URL(publishUrl || "https://vseleznev54.github.io/-/");
-if (!/^https?:$/.test(site.protocol) || site.search || site.hash || site.username || site.password) {
-  throw Error("TAXIMANIA_SITE_URL должен быть адресом сайта без параметров и фрагмента.");
-}
-if (!site.pathname.endsWith("/")) site.pathname += "/";
+const seoConfig = require("./seo");
+const { site, production: publishUrl } = seoConfig.siteConfig(process.env.TAXIMANIA_SITE_URL);
 const absolute = route => new URL(route.replace(/^\//, ""), site).href;
-const robots = publishUrl ? "index, follow" : "noindex, nofollow";
+const robots = publishUrl ? "index, follow, max-image-preview:large" : "noindex, nofollow";
 const money = number => Math.round(number).toLocaleString("ru-RU").replace(/\u00a0/g, " ");
 const plural = new Intl.PluralRules("ru");
 const models = n => `${n} ${({ one: "модель", few: "модели", many: "моделей" })[plural.select(n)]}`;
@@ -63,7 +59,7 @@ function card(car, onHome, format) {
   const dailyPrice = format === "buyout" ? buyPrice : onHome ? regularDailyPrice(car) : car.rent || buyPrice;
   const cardClass = onHome && car.id === featuredHomeId ? "car-card car-card--featured" : "car-card";
   const images = car.img.slice(0, 3);
-  const photos = images.map((src, i) => `<img${i ? "" : ' class="is-active"'} src="${esc(src)}" alt="${name} - фото ${i + 1}" loading="lazy" decoding="async" width="1100" height="733">`);
+  const photos = images.map((src, i) => `<img${i ? "" : ' class="is-active"'} src="${esc(src)}" alt="${name} под такси — ${format === "buyout" ? "выкуп" : "аренда"} в Москве, фото ${i + 1}" loading="lazy" decoding="async" width="1100" height="733">`);
   const tags = [`<span class="tag">${cls}</span>`];
   if (car.badge && car.badge !== classes[car.cls].name && car.badge !== "Бизнес-класс") tags.push(`<span class="tag tag--orange">${esc(car.badge)}</span>`);
   // В карточке характеристики идут в два столбца, поэтому запас хода пишем коротко.
@@ -126,19 +122,44 @@ function calcVars(car, format) {
   };
 }
 
-function seo(title, description, image, crumbs = [], ogType = "website") {
+// Обложка для соцсетей: фирменный JPEG 1200 × 630 на каждую страницу (assets/img/og/<адрес>.jpg).
+// Тексты и фото для них build.js пишет в og-sources.json, картинки рисует og-images.py (npm run og).
+const OG_SIZE = [1200, 630];
+const ogSources = new Map();
+function ogCover(route, image, spec) {
+  const slug = route === "/" ? "glavnaya" : route.replace(/^\/|\/$/g, "").replaceAll("/", "-").replace(/\.html$/, "");
+  const cover = `assets/img/og/${slug}.jpg`;
+  ogSources.set(cover, { file: cover, image: image.split("?")[0], ...spec });
+  if (!fs.existsSync(path.join(OUT, cover))) {
+    if (!process.env.TAXIMANIA_OG_SOURCES) console.warn(`Нет обложки ${cover}: запустите npm run og`);
+    return { image: esc(absolute(image)), image_meta: "" };
+  }
+  const digest = createHash("sha256").update(fs.readFileSync(path.join(OUT, cover))).digest("hex").slice(0, 12);
+  return {
+    image: esc(absolute(`${cover}?v=${digest}`)),
+    image_meta: `\n<meta property="og:image:type" content="image/jpeg">\n<meta property="og:image:width" content="${OG_SIZE[0]}">\n<meta property="og:image:height" content="${OG_SIZE[1]}">\n<meta property="og:image:alt" content="${esc(spec.title)}">`
+  };
+}
+
+// og: текст обложки — { title, eyebrow, chip }; по умолчанию заголовок страницы без «| Таксимания» и раздел из крошек.
+function seo(title, description, image, crumbs = [], ogType = "website", og = {}) {
   const items = [["Главная", "/"], ...crumbs];
   const current = items.at(-1)[1];
+  const spec = {
+    eyebrow: og.eyebrow || (crumbs.length > 1 ? crumbs[0][0] : "Аренда и выкуп авто под такси"),
+    title: og.title || title.replace(/\s*[|—]\s*Таксимания$/, ""),
+    chip: og.chip || ""
+  };
   return {
-    robots, title: esc(title), description: esc(description), image: esc(absolute(image)),
+    robots, title: esc(title), description: esc(description), ...ogCover(current, image, spec),
     og_type: ogType, canonical: esc(absolute(current)),
     breadcrumbs: `<nav aria-label="Хлебные крошки"><ol class="crumbs">${items.map(([name, url], i) =>
       i === items.length - 1 ? `<li aria-current="page">${esc(name)}</li>` : `<li><a href="${esc(url)}">${esc(name)}</a></li>`
     ).join("")}</ol></nav>`,
-    breadcrumbs_json: JSON.stringify({
+    breadcrumbs_json: items.length > 1 ? `<script type="application/ld+json">${JSON.stringify({
       "@context": "https://schema.org", "@type": "BreadcrumbList",
       itemListElement: items.map(([name, url], i) => ({ "@type": "ListItem", position: i + 1, name, item: absolute(url) }))
-    }).replace(/</g, "\\u003c")
+    }).replace(/</g, "\\u003c")}</script>` : ""
   };
 }
 
@@ -208,8 +229,11 @@ function modelVars(car, format) {
   const heroRates = plans.filter(p => !buyout || plans.length === 1).map(p => heroRate(p.label, money(p.daily)));
   if (buyout && plans.length > 1) heroRates.push(heroRate("С выкупом", "от " + money(Math.min(...car.buyout.map(b => b.price)))));
   return {
-    ...seo(`${headline} | Таксимания`, description, film?.poster || car.img[0], crumbs),
-    ...calcVars(car, format), ...faqVars(faqSets.model(car, format)), model_verb: verb, offer_format: format, model_id: car.id, model_name: name, cur: format,
+    ...seo(`${headline} | Таксимания`, description, car.img[0], crumbs, "website", {
+      title: `${verb} ${car.name.replaceAll(" ", "\u00a0")} под такси`, eyebrow: `${parent[0]} · ${tariff.name}`,
+      chip: `${plans.length > 1 ? "от " : ""}${money(Math.min(...plans.map(p => p.daily)))} ₽/сутки`
+    }), meta: metaFor.model(car, format),
+    ...calcVars(car, format), ...faqVars(faqSets.model(car, format)), model_verb: verb, offer_format: format, model_id: car.id, model_name: name, cur: format, gallery_alt: `${name} под такси — ${format === "buyout" ? "выкуп" : "аренда"} в Москве`,
     ...modelMedia(car, film), gallery_image: esc(car.img[0]), photo_count: car.img.length,
     hero_rates: heroRates.join(""),
     hero_actions: actions(car, true, format),
@@ -254,6 +278,11 @@ function render(template, vars) {
 const footerModelLinks = format => byFormat(format)
   .map(car => `<li><a href="${carUrl(car, format)}">${esc(car.name)}</a></li>`).join("\n");
 const buyoutStart = Math.min(...byFormat("buyout").flatMap(car => forOffer(car, "buyout").map(plan => plan.daily)));
+const metaFor = require("./meta")({ cars, classes, byClass, byFormat, forOffer, money, models, priceDay, buyoutStart });
+const pageSeo = require("./seo-pages.json");
+const legal = require("./legal.json");
+// Версия в адресе: nginx кэширует /assets/ на неделю, без нее браузер покажет старые стили.
+const legalStyles = `\n<link rel="stylesheet" href="${versionedFilmAsset("assets/css/legal.css")}">`;
 const faqSets = require("./faq")({
   money, esc, classes, byClass, byFormat, forOffer, carUrl, priceDay, earnings, buyoutStart,
   urls: { rental: rentalUrl, buyout: buyoutUrl, earnings: earningsUrl, rules: "/pravila-arendy/", contacts: "/kontakty/", reviews: "/otzyvy/" }
@@ -309,14 +338,29 @@ const defaults = {
   </figure>`,
   lead_title: "Решение по выдаче авто за 10 минут",
   lead_text: "Оставьте имя и телефон. Менеджер подберет машину под ваш тариф и договорится о встрече в офисе.",
-  eyebrow: "Таксимания", head_extra: "", film_variants: "",
+  eyebrow: "Таксимания", head_extra: "", verification: "", keywords_meta: "", film_variants: "",
   calc_title: 'Сколько можно <span class="tone">заработать за неделю</span>',
   float_cta: `<button class="btn btn--sm" type="button" data-enquiry data-heading="Аренда автомобиля">Арендовать авто ${arrow}</button>`
 };
 const pages = new Map();
+// Дата существенного изменения для sitemap: только там, где она хранится в данных (статьи блога).
+const lastmod = new Map();
+// Метаданные: ручное значение из seo-pages.json → шаблон страницы из meta.js → значение, переданное в seo().
+const seenMeta = new Map();
 const add = (route, template, vars) => {
   const file = route.slice(1) + "index.html";
-  pages.set(file, relativeLinks(render(template, { ...defaults, ...vars }), file));
+  const own = { ...(vars.meta || {}), ...(pageSeo[route] || {}) };
+  const meta = { keywords_meta: own.keywords?.length ? `\n<meta name="keywords" content="${esc(own.keywords.join(", "))}">` : "" };
+  if (own.title) meta.title = esc(own.title);
+  if (own.description) meta.description = esc(own.description);
+  const page = { ...defaults, ...vars, ...meta };
+  for (const field of ["title", "description"]) {
+    const key = `${field}:${page[field]}`;
+    if (seenMeta.has(key)) throw Error(`Повторяется ${field} у ${route} и ${seenMeta.get(key)}`);
+    seenMeta.set(key, route);
+  }
+  if (publishUrl && !meta.keywords_meta) console.warn(`Нет keywords: ${route}`);
+  pages.set(file, relativeLinks(render(template, page), file));
 };
 const homeCars = [
   ...cars.filter(car => car.id === featuredHomeId),
@@ -324,8 +368,11 @@ const homeCars = [
 ];
 const fleetFiles = filmFiles("fleet-drive", "assets/img");
 function versionedFilmAsset(file) {
-  const digest = createHash("sha256").update(fs.readFileSync(path.join(OUT, file))).digest("hex");
-  return `${file}?v=${digest.slice(0, 12)}`;
+  const hash = createHash("sha256").update(fs.readFileSync(path.join(OUT, file)));
+  // У ролика одна метка на пару .mp4 + .webm: main.js меняет расширение, не трогая ?v=.
+  const webm = path.join(OUT, file.replace(/\.mp4$/, ".webm"));
+  if (file.endsWith(".mp4") && fs.existsSync(webm)) hash.update(fs.readFileSync(webm));
+  return `${file}?v=${hash.digest("hex").slice(0, 12)}`;
 }
 const fleetFilm = Object.fromEntries(Object.entries(fleetFiles).map(([key, file]) => [key, versionedFilmAsset(file)]));
 const homeFilm = {
@@ -343,6 +390,8 @@ const buyoutFilm = {
   mobilePoster: buyoutReel.poster, portraitPoster: buyoutReel.poster
 };
 
+// Предзагрузка роликов: список для экрана загрузки (assets/js/preloader.js) и Service Worker (sw.js).
+// wide - ролики для широкого экрана, portrait - для вертикального, как их выбирает main.js.
 // Ролик в шапке каталога аренды меняется вместе с фильтром: кроссоверы и седаны - склейки проездов, электромобили - проезд электромобиля.
 const montageFilm = (slug, posterCar) => versionFilm({
   src: `assets/video/${slug}.mp4`, portraitSrc: `assets/video/${slug}-portrait.mp4`,
@@ -353,7 +402,71 @@ const rentalFilms = {
   sedan: montageFilm("arenda-sedany", "kia-optima"),
   electro: modelFilm(cars.find(car => car.fuel === "electro" && car.rent && car.video))
 };
+const preloadFilms = [homeFilm, buyoutFilm, ...cars.map(car => modelFilm(car)).filter(Boolean), ...Object.values(rentalFilms).filter(Boolean)];
+// Строка списка: [путь к .mp4, размер .mp4, размер .webm]; без .webm - размер .mp4.
+const fileSize = file => fs.existsSync(path.join(OUT, file)) ? fs.statSync(path.join(OUT, file)).size : 0;
+const preloadList = pick => [...new Set(preloadFilms.map(pick).filter(Boolean))].map(url => {
+  const file = url.split("?")[0];
+  return [url, fileSize(file), fileSize(file.replace(/\.mp4$/, ".webm")) || fileSize(file)];
+});
+const preloadManifest = {
+  wide: preloadList(film => film.src),
+  portrait: preloadList(film => film === homeFilm ? film.mobileSrc : film.portraitSrc || film.mobileSrc || film.src)
+};
+const preloadVersion = createHash("sha256").update(JSON.stringify(preloadManifest)).digest("hex").slice(0, 12);
+fs.writeFileSync(path.join(OUT, "preload.json"), JSON.stringify({ version: preloadVersion, ...preloadManifest }) + "\n");
+// Ролики перед публикацией: у каждого .mp4 должен быть сжатый .webm от npm run video, иначе релиз не собирается.
+const usedVideos = new Set(preloadFilms.flatMap(film => Object.values(film))
+  .filter(url => /\.mp4(\?|$)/.test(url)).map(url => url.split("?")[0]));
+const videoStateFile = path.join(__dirname, "video-encoded.json");
+const videoState = fs.existsSync(videoStateFile) ? JSON.parse(fs.readFileSync(videoStateFile, "utf8")).files : {};
+const shortSha = file => createHash("sha256").update(fs.readFileSync(path.join(OUT, file))).digest("hex").slice(0, 16);
+const rawVideos = [...usedVideos].filter(file => {
+  const entry = videoState[file.replace(/^assets\/video\//, "")];
+  const webm = file.replace(/\.mp4$/, ".webm");
+  return !entry || !fs.existsSync(path.join(OUT, webm)) || entry.mp4 !== shortSha(file) || entry.webm !== shortSha(webm);
+});
+if (rawVideos.length) {
+  const message = `Не сжаты ролики (${rawVideos.length}): ${rawVideos.join(", ")}. Запустите npm run video.`;
+  if (publishUrl) throw Error(message);
+  console.warn(message);
+}
+// В релизную копию не берем ролики, которые сайт не использует.
+if (OUT !== path.resolve(__dirname, "..", "taksimaniya-demo")) {
+  const keep = new Set([...usedVideos].flatMap(file => [file, file.replace(/\.mp4$/, ".webm")]));
+  const prune = dir => fs.readdirSync(path.join(OUT, dir), { withFileTypes: true }).forEach(entry => {
+    const file = `${dir}/${entry.name}`;
+    if (entry.isDirectory()) prune(file);
+    else if (!keep.has(file)) fs.rmSync(path.join(OUT, file));
+  });
+  prune("assets/video");
+}
+Object.assign(defaults, {
+  preload_version: preloadVersion,
+  preloader_css: versionedFilmAsset("assets/css/preloader.css"),
+  preloader_js: versionedFilmAsset("assets/js/preloader.js")
+});
 const coverImage = "assets/img/cars/tiggo8-1.webp";
+// Организация описана один раз; статьи ссылаются на нее по @id.
+const orgId = absolute("/") + "#organization";
+const { company } = seoConfig;
+const organizationLd = {
+  "@context": "https://schema.org", "@type": "AutoRental", "@id": orgId,
+  name: company.name, legalName: company.legalName, taxID: company.taxID,
+  url: absolute("/"), logo: absolute("assets/img/logo.webp"), image: absolute(coverImage),
+  telephone: company.telephone, email: company.email,
+  address: { "@type": "PostalAddress", ...company.address },
+  geo: { "@type": "GeoCoordinates", ...company.geo },
+  areaServed: { "@type": "City", name: "Москва" },
+  contactPoint: {
+    "@type": "ContactPoint", contactType: "customer support", telephone: company.telephone, availableLanguage: "ru",
+    hoursAvailable: { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], opens: "00:00", closes: "23:59" }
+  },
+  sameAs: company.sameAs
+};
+const organizationScript = `<script type="application/ld+json">${JSON.stringify(organizationLd).replace(/</g, "\\u003c")}</script>`;
+const verificationMeta = [["yandex-verification", process.env.TAXIMANIA_YANDEX_VERIFICATION], ["google-site-verification", process.env.TAXIMANIA_GOOGLE_VERIFICATION]]
+  .filter(([, value]) => publishUrl && value).map(([name, value]) => `\n<meta name="${name}" content="${esc(value)}">`).join("");
 const homeTitle = "Аренда авто под такси в Москве от 1600 ₽ в сутки | Таксимания";
 // Статьи: blog.json из git, а при публикации из админки - его копия с правками и новыми статьями панели.
 const articles = process.env.TAXIMANIA_CMS_BLOG ? JSON.parse(fs.readFileSync(process.env.TAXIMANIA_CMS_BLOG, "utf8")) : require("./blog.json");
@@ -427,8 +540,12 @@ function seoBlock(route) {
 
 add("/", "index", {
   seo_block: seoBlock("/"),
-  ...seo(homeTitle, "Аренда от 1600 ₽ в сутки. Подберите автомобиль под свой тариф Яндекс Такси, посмотрите ставки и оставьте заявку в московский таксопарк «Таксимания».", coverImage),
-  ...calcVars(), ...filmVars(homeFilm), cur: "home", fleet_count: models(cars.length),
+  ...seo(homeTitle, "Аренда от 1600 ₽ в сутки. Подберите автомобиль под свой тариф Яндекс Такси, посмотрите ставки и оставьте заявку в московский таксопарк «Таксимания».", coverImage, [], "website", {
+    title: "Аренда и выкуп авто под такси в Москве", eyebrow: "Официальный партнер Яндекс Go",
+    chip: `аренда от ${money(Math.min(...byFormat("rent").map(car => car.rent)))} ₽/сутки`
+  }),
+  ...calcVars(), ...filmVars(homeFilm), cur: "home", fleet_count: models(cars.length), meta: metaFor.home(),
+  head_extra: organizationScript, verification: verificationMeta,
   float_label: "Аренда от <b>1 600 ₽/сутки</b>",
   fleet_cards: cardsHtml(homeCars, true), article_cards: articleCards(freshArticles.slice(0, 6)),
   review_cards: reviewCards(reviews.slice(0, 9)),
@@ -438,8 +555,10 @@ add("/", "index", {
 });
 const rentalCover = byFormat("rent").find(car => car.id === "kia-rio") || byFormat("rent")[0];
 add(rentalUrl, "avtopark", {
-  ...seo("Аренда авто под такси в Москве | Таксимания", "Каталог машин в обычную аренду. Ставки по моделям и классы Эконом, Комфорт, Комфорт+ и Бизнес.", rentalCover.img[0], [["Аренда авто", rentalUrl]]),
-  ...catalogVars("rent"), ...modelMedia(rentalCover), film_variants: filmVariants({ all: modelFilm(rentalCover), ...rentalFilms }), cur: "rent", seo_block: seoBlock(rentalUrl), ...faqVars(faqSets.rent)
+  ...seo("Аренда авто под такси в Москве | Таксимания", `Аренда авто под такси в Москве без залога: ${models(byFormat("rent").length)} от ${money(Math.min(...byFormat("rent").map(car => car.rent)))} ₽ в сутки. Ставки по моделям для классов Эконом, Комфорт, Комфорт+ и Бизнес.`, rentalCover.img[0], [["Аренда авто", rentalUrl]], "website", {
+    eyebrow: `${models(byFormat("rent").length)} в автопарке`, chip: `от ${money(Math.min(...byFormat("rent").map(car => car.rent)))} ₽/сутки`
+  }),
+  ...catalogVars("rent"), ...modelMedia(rentalCover), film_variants: filmVariants({ all: modelFilm(rentalCover), ...rentalFilms }), cur: "rent", seo_block: seoBlock(rentalUrl), ...faqVars(faqSets.rent), meta: metaFor.rentCatalog()
 });
 function buyoutTerms() {
   const years = byFormat("buyout").flatMap(car => car.buyout.map(offer => parseFloat(offer.term.replace(",", "."))));
@@ -447,8 +566,10 @@ function buyoutTerms() {
   return `${format(Math.min(...years))}-${format(Math.max(...years))} года`;
 }
 add(buyoutUrl, "buyout", {
-  ...seo("Выкуп авто под такси в Москве | Таксимания", "Автомобили для такси с правом выкупа. Сравните модели, платеж за сутки и срок выкупа.", coverImage, [["Выкуп авто", buyoutUrl]]),
-  ...catalogVars("buyout"), ...filmVars(buyoutFilm), cur: "buyout", seo_block: seoBlock(buyoutUrl), ...faqVars(faqSets.buyout),
+  ...seo("Выкуп авто под такси в Москве | Таксимания", `Аренда авто под такси с правом выкупа в Москве: ${models(byFormat("buyout").length)}, платеж от ${money(buyoutStart)} ₽ в сутки. Сравните сроки выкупа и ставки по моделям.`, coverImage, [["Выкуп авто", buyoutUrl]], "website", {
+    eyebrow: "Аренда с правом выкупа", chip: `от ${money(buyoutStart)} ₽/сутки`
+  }),
+  ...catalogVars("buyout"), ...filmVars(buyoutFilm), cur: "buyout", seo_block: seoBlock(buyoutUrl), ...faqVars(faqSets.buyout), meta: metaFor.buyoutCatalog(),
   float_label: `Выкуп авто от <b>${money(buyoutStart)} ₽/сутки</b>`,
   float_cta: `<button class="btn btn--sm" type="button" data-enquiry data-format="buyout">Заявка на выкуп ${arrow}</button>`,
   start_buyout: money(buyoutStart),
@@ -463,8 +584,10 @@ for (const [key, tariff] of Object.entries(classes)) {
   const cover = list.find(car => car.rent === price) || list.find(car => car.video) || list[0];
   add(tariff.url, "tariff", {
     ...catalogVars("rent", key), ...seo(`Аренда авто под такси «${tariff.name}» в Москве | Таксимания`,
-      `Аренда автомобилей для работы в тарифе «${tariff.name}» в Москве. В каталоге ${models(list.length)}, от ${money(price)} ₽ в сутки.`, cover.img[0], [["Аренда авто", rentalUrl], [tariff.name, tariff.url]]),
-    ...modelMedia(cover), cur: "rent", seo_block: seoBlock(tariff.url), ...faqVars(faqSets.tariff(key)), tariff_name: esc(tariff.name), tariff_intro: esc(tariff.intro), price_day: money(price), count_models: models(list.length),
+      `Аренда автомобилей для работы в тарифе «${tariff.name}» в Москве. В каталоге ${models(list.length)}, от ${money(price)} ₽ в сутки.`, cover.img[0], [["Аренда авто", rentalUrl], [tariff.name, tariff.url]], "website", {
+        title: `Аренда авто под такси — тариф «${tariff.name}»`, eyebrow: models(list.length), chip: `от ${money(price)} ₽/сутки`
+      }),
+    ...modelMedia(cover), cur: "rent", seo_block: seoBlock(tariff.url), ...faqVars(faqSets.tariff(key)), meta: metaFor.tariff(key), tariff_name: esc(tariff.name), tariff_intro: esc(tariff.intro), price_day: money(price), count_models: models(list.length),
     float_label: `${esc(tariff.name)} · <b>от ${money(price)} ₽/сутки</b>`,
     float_cta: `<button class="btn btn--sm" type="button" data-enquiry data-format="rent" data-tariff="${key}">Заявка на тариф ${arrow}</button>`
   });
@@ -475,7 +598,7 @@ for (const format of ["rent", "buyout"]) {
 
 function addInfo(route, { nav, name, title, description, crumb, intro, content, after = "", cta = "", crumbs, image = coverImage, ogType, faq = faqSets.general, vars = {} }) {
   add(route, "information", {
-    ...seo(title || `${name} | Таксимания`, description || intro, image, [...(crumbs || []), [crumb || name, route]], ogType),
+    ...seo(title || `${name} | Таксимания`, description || intro, image, [...(crumbs || []), [crumb || name, route]], ogType, { title: name }),
     cur: nav, heading: esc(name), intro: esc(intro), content: content + (faq ? "{{> faq}}" : "") + after + seoBlock(route), cta,
     ...calcVars(), ...(faq ? faqVars(faq) : {}), ...vars
   });
@@ -515,6 +638,7 @@ const costRows = Object.entries(classes).flatMap(([key, tariff]) => byClass(key)
 
 addInfo("/pravila-arendy/", {
   nav: "rules", name: "Правила аренды", faq: faqSets.rules,
+  title: "Правила аренды авто под такси в Москве: документы, оплата и возврат | Таксимания",
   intro: "Что понадобится для получения автомобиля, как зафиксировать ставку и куда обратиться по вопросам оплаты, обслуживания и возврата.",
   cta: `<a class="btn btn--outline" href="#requirements">Список документов ${arrow}</a>`,
   content: `{{> requirements}}<section class="section section--tight" aria-labelledby="payment-heading"><div class="container">
@@ -555,6 +679,7 @@ const brandsLabel = n => `${n} ${({ one: "марки", few: "марок", many: 
 
 addInfo("/o-kompanii/", {
   nav: "company", name: "О компании",
+  title: "О таксопарке «Таксимания» в Москве - официальный партнер Яндекс Go",
   intro: `13 лет выдаем машины водителям такси в Москве. В парке больше 1 000 автомобилей - ${models(cars.length)} ${brandsLabel(fleetBrands.length)}, рейтинг 5,0 на Яндекс Картах. Решение по выдаче - за 10 минут, без залога.`,
   description: "Таксопарк «Таксимания» в Москве: 13 лет на рынке, больше 1 000 машин, рейтинг 5,0 на Яндекс Картах. Официальный партнер Яндекс Go Такси.",
   faq: faqSets.company,
@@ -591,6 +716,7 @@ addInfo("/o-kompanii/", {
 
 addInfo("/otzyvy/", {
   nav: "reviews", name: "Отзывы водителей", faq: faqSets.reviews,
+  title: "Отзывы водителей о таксопарке «Таксимания» в Москве",
   intro: "Настоящие отзывы водителей о «Таксимании» с Яндекс Карт: рейтинг 5,0 и больше 500 отзывов.",
   cta: `<a class="btn" href="/arenda-avto/">Выбрать авто ${arrow}</a>`,
   content: "{{> reviews}}{{> lead}}",
@@ -615,15 +741,45 @@ addInfo(blogUrl, {
 
 addInfo("/kontakty/", {
   nav: "contacts", name: "Контакты и выдача автомобилей", faq: faqSets.contacts,
+  title: "Контакты таксопарка «Таксимания» в Москве - адрес офиса выдачи и телефон",
+  description: "Офис выдачи автомобилей «Таксимании»: Москва, Загородное шоссе, 1, корп. 2, стр. 10, 5 минут от метро и МЦК. Телефон +7 (495) 085-16-16, круглосуточно.",
   intro: "Офис «Таксимании» в Москве, адрес выдачи и способы связаться с парком перед визитом.",
-  content: "{{> contact-cards}}"
+  vars: { head_extra: organizationScript + legalStyles },
+  content: `{{> contact-cards}}
+  <section class="section section--tight" id="rekvizity" aria-labelledby="rekvizity-title"><div class="container">
+    <div class="legal article__body">
+      <h2 id="rekvizity-title">Реквизиты</h2>
+      <dl class="requisites">${legal.requisites.map(([label, value]) => `<dt>${esc(label)}</dt><dd>${esc(value)}</dd>`).join("")}</dl>
+    </div>
+  </div></section>`
 });
+
+// Юридические документы перенесены со старого сайта без изменения текста (редакция legal.json → published).
+const legalDate = new Intl.DateTimeFormat("ru-RU", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })
+  .format(new Date(legal.published)).replace(/\sг\.$/, " года");
+const legalBlock = block => {
+  if (block.type === "h2") return `<h2>${esc(block.text)}</h2>`;
+  if (block.type === "p") return `<p>${esc(block.text)}</p>`;
+  if (block.type === "ul" || block.type === "ol") return `<${block.type}>${block.items.map(item => `<li>${esc(item)}</li>`).join("")}</${block.type}>`;
+  throw Error(`legal.json: неизвестный блок ${block.type}`);
+};
+for (const doc of legal.documents) {
+  addInfo(doc.route, {
+    nav: "", name: doc.name, title: `${doc.name} | Таксимания`, description: doc.description,
+    intro: `${doc.lead}. Редакция от ${legalDate}, г. Москва.`,
+    faq: null,
+    content: `<section class="section section--tight" aria-label="Текст документа"><div class="container">
+      <div class="legal article__body"><p class="legal__meta">${esc(doc.subtitle[0].toUpperCase() + doc.subtitle.slice(1))}</p>${doc.blocks.map(legalBlock).join("\n        ")}</div>
+    </div></section>`,
+    vars: { eyebrow: "Документы", head_extra: legalStyles }
+  });
+}
 
 function articleBlock(block) {
   if (block.type === "h2") return `<h2 id="${esc(block.id)}">${esc(block.text)}</h2>`;
   if (block.type === "p") return `<p>${block.html}</p>`;
   if (block.type === "box") return `<div class="article__box"><h3>${esc(block.title)}</h3><ul>${block.items.map(item => `<li>${item}</li>`).join("")}</ul></div>`;
-  if (block.type === "figure") return `<figure class="article__figure"><img src="${esc(block.src)}" alt="${esc(block.alt)}" width="${block.width}" height="${block.height}" loading="lazy" decoding="async">${block.caption ? `<figcaption>${esc(block.caption)}</figcaption>` : ""}</figure>`;
+  if (block.type === "figure") return `<figure class="article__figure"><img src="${esc(block.src)}" alt="${esc(block.alt)}" width="${block.width}" height="${block.height}" loading="lazy" decoding="async">${block.caption && block.caption !== block.alt ? `<figcaption>${esc(block.caption)}</figcaption>` : ""}</figure>`;
   throw Error(`Неизвестный блок статьи: ${block.type}`);
 }
 
@@ -646,18 +802,22 @@ articles.forEach(article => {
             ${faq.map(item => `<div class="article__qa"><h3>${esc(plainText(item.q))}</h3><p>${item.a}</p></div>`).join("\n            ")}
           </section>` : "";
   const ld = [{
-    "@context": "https://schema.org", "@type": "Article", headline: article.title, description: article.intro,
+    "@context": "https://schema.org", "@type": "Article", headline: article.title, description: pageSeo[route]?.description || article.intro,
+    ...(pageSeo[route]?.keywords ? { keywords: pageSeo[route].keywords.join(", ") } : {}),
     image: absolute(article.cover.src), datePublished: article.published, dateModified: article.modified,
-    author: { "@type": "Organization", name: "Таксимания" },
-    publisher: { "@type": "Organization", name: "Таксимания", logo: { "@type": "ImageObject", url: absolute("assets/img/logo.webp") } },
+    author: { "@type": "Organization", "@id": orgId, name: company.name, url: absolute("/") },
+    publisher: { "@type": "Organization", "@id": orgId, name: company.name, logo: { "@type": "ImageObject", url: absolute("assets/img/logo.webp") } },
     mainEntityOfPage: absolute(route)
   }];
   if (faq.length) ld.push({
     "@context": "https://schema.org", "@type": "FAQPage",
     mainEntity: faq.map(item => ({ "@type": "Question", name: plainText(item.q), acceptedAnswer: { "@type": "Answer", text: plainText(item.a) } }))
   });
+  lastmod.set(route, article.modified);
   add(route, "article", {
-    ...seo(`${article.title} | Таксимания`, article.intro, article.cover.src, [["Блог", blogUrl], [article.card_title, route]], "article"),
+    ...seo(`${article.title} | Таксимания`, article.intro, article.cover.src, [["Блог", blogUrl], [article.card_title, route]], "article", {
+      title: article.title, eyebrow: `Блог · ${article.category}`
+    }),
     cur: "articles", eyebrow: esc(article.category),
     article_title: accentTitle(article), article_card_title: esc(article.card_title),
     article_meta: esc(article.meta), article_modified: article.modified,
@@ -679,7 +839,9 @@ const legacyModels = Object.fromEntries(cars.map(car => [car.id, {
   buyout: car.buyout.length ? carUrl(car, "buyout") : null
 }]));
 const oldClasses = Object.fromEntries(Object.entries(classes).map(([key, tariff]) => [key, tariff.url]));
+const aliasFiles = new Map();
 function addAlias(file, route, legacyCatalog = false) {
+  aliasFiles.set(file, route);
   const canonical = esc(absolute(route));
   const initial = JSON.stringify(route);
   const up = "../".repeat(file.split("/").length - 1) || "./";
@@ -725,10 +887,88 @@ for (const [oldId, newId] of [["kak-ustroen-vykup", "kak-rabotaet-arenda-s-vykup
   addAlias(`stati/${oldId}/index.html`, `${blogUrl}${newId}/`);
 }
 
-const sitemap = Array.from(pages.keys(), filename => `  <url><loc>${esc(absolute(filename.replace(/index\.html$/, "")))}</loc></url>`);
+// Страница 404: ссылки от корня сайта, потому что сервер отдает ее по любому отсутствующему адресу.
+const rootLinks = html => html.replace(/(\s(?:href|src|srcset|poster|data-(?:src|mobile-src|portrait-src))=")(assets\/[^"]+|\/(?!\/)[^"]*)/g,
+  (_, attr, url) => attr + site.pathname + url.replace(/^\//, ""));
+const notFound = rootLinks(render("information", {
+  ...defaults, ...seo("Страница не найдена | Таксимания", "Такой страницы нет на сайте «Таксимании». Перейдите в каталог аренды, выкупа или на главную.", coverImage, [["Страница не найдена", "/404.html"]]),
+  robots: "noindex, follow", cur: "", heading: "Страница не найдена", eyebrow: "Ошибка 404",
+  intro: "Возможно, адрес изменился или страница удалена. Выберите раздел ниже или вернитесь на главную.",
+  cta: `<a class="btn" href="/">На главную ${arrow}</a><a class="btn btn--outline" href="${rentalUrl}">Аренда авто ${arrow}</a><a class="btn btn--outline" href="${buyoutUrl}">Выкуп авто ${arrow}</a>`,
+  content: "{{> tariffs}}"
+})).replace(/\n<link rel="canonical"[^>]*>|\n<meta property="og:url"[^>]*>|<script type="application\/ld\+json">[^<]*<\/script>/g, "");
+fs.writeFileSync(path.join(OUT, "404.html"), notFound);
+
+// Удаляем HTML страниц, которых больше нет в сборке: снятые статьи, сменившие адрес модели, демо-страницы в релизе.
+// Трогаем только index.html во вложенных папках, файлы в корне (например, подтверждения поисковиков) не удаляем.
+const keep = new Set([...pages.keys(), ...aliasFiles.keys()]);
+(function clean(dir) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    const rel = path.relative(OUT, full).split(path.sep).join("/");
+    if (entry.isDirectory()) {
+      if (rel === "assets") continue;
+      clean(full);
+      if (!fs.readdirSync(full).length) fs.rmdirSync(full);
+    } else if (entry.name === "index.html" && rel.includes("/") && !keep.has(rel)) {
+      fs.unlinkSync(full);
+      console.log(`Удалена устаревшая страница: /${rel.replace(/index\.html$/, "")}`);
+    }
+  }
+})(OUT);
+
+const sitemap = Array.from(pages.keys(), filename => {
+  const route = "/" + filename.replace(/index\.html$/, "");
+  const date = lastmod.get(route);
+  return `  <url><loc>${esc(absolute(route))}</loc>${date ? `<lastmod>${date}</lastmod>` : ""}</url>`;
+});
 fs.writeFileSync(path.join(OUT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${sitemap.join("\n")}
 </urlset>
 `);
-console.log(`Собрано уникальных страниц: ${pages.size}, карточек аренды: ${byFormat("rent").length}, карточек выкупа: ${byFormat("buyout").length}`);
+
+// Стенд закрыт meta robots, поэтому обход не запрещаем: иначе роботы не прочитают noindex.
+fs.writeFileSync(path.join(OUT, "robots.txt"), publishUrl ? `User-agent: *
+Allow: /
+Clean-param: utm_source&utm_medium&utm_campaign&utm_content&utm_term&yclid&gclid&fbclid&_openstat
+Clean-param: body&fuel /arenda-avto/
+
+Sitemap: ${absolute("sitemap.xml")}
+` : `User-agent: *
+Allow: /
+`);
+
+// Правила 301/410 для nginx на основном домене. Файл подключается в deploy/nginx/taksimaniya.conf.
+const productionUrl = route => new URL(route, seoConfig.PRODUCTION_ORIGIN).href;
+const nginxLines = [
+  ...seoConfig.legacyRedirects,
+  ...Array.from(aliasFiles, ([file, route]) => ["/" + file.replace(/index\.html$/, ""), route])
+].map(([from, to]) => `location = ${from} { return 301 ${productionUrl(to)}$is_args$args; }`);
+nginxLines.push(...seoConfig.legacyGone.map(from => `location = ${from} { return 410; }`));
+// Сборка из панели управления (TAXIMANIA_CMS_BLOG) не трогает файлы репозитория: правила nginx меняются только с кодом.
+if (!process.env.TAXIMANIA_CMS_BLOG) {
+  fs.mkdirSync(path.resolve(__dirname, "../deploy/nginx"), { recursive: true });
+  fs.writeFileSync(path.resolve(__dirname, "../deploy/nginx/redirects.conf"), `# Создается командой npm run build из старых адресов Тильды (_taksimaniya-build/seo.js) и демо. Не редактируйте вручную.
+${nginxLines.join("\n")}
+`);
+}
+
+// Манифест публичных страниц для IndexNow: адрес и хеш HTML. Скрипт indexnow.mjs сравнивает его с опубликованной версией.
+if (publishUrl) {
+  const manifest = Object.fromEntries(Array.from(pages, ([filename, html]) =>
+    [absolute("/" + filename.replace(/index\.html$/, "")), createHash("sha256").update(html).digest("hex").slice(0, 16)]));
+  fs.writeFileSync(path.join(OUT, "seo-manifest.json"), JSON.stringify(manifest, null, 2) + "\n");
+  const key = process.env.INDEXNOW_KEY;
+  if (key) {
+    if (!/^[A-Za-z0-9-]{8,128}$/.test(key)) throw Error("INDEXNOW_KEY: от 8 до 128 латинских букв, цифр и дефисов.");
+    fs.writeFileSync(path.join(OUT, `${key}.txt`), key);
+  }
+}
+// Сборка из админки не меняет файлы в git: список обложек обновляют только сборки из исходников.
+// Список обложек: для taksimaniya-demo — в og-sources.json, для сборки админки — в файл из TAXIMANIA_OG_SOURCES.
+// Релиз (dist) список не пишет: обложки для него уже нарисованы в taksimaniya-demo.
+const ogList = process.env.TAXIMANIA_OG_SOURCES
+  || (!process.env.TAXIMANIA_CMS_BLOG && OUT === path.resolve(__dirname, "..", "taksimaniya-demo") ? path.join(__dirname, "og-sources.json") : "");
+if (ogList) fs.writeFileSync(ogList, JSON.stringify([...ogSources.values()].sort((a, b) => a.file.localeCompare(b.file)), null, 2) + "\n");
+console.log(`Собрано уникальных страниц: ${pages.size}, карточек аренды: ${byFormat("rent").length}, карточек выкупа: ${byFormat("buyout").length}${publishUrl ? `, индексация для ${site.href}` : ", режим стенда (noindex)"}`);

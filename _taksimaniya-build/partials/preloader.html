@@ -1,0 +1,34 @@
+<div class="preloader" data-preloader role="status" aria-live="polite">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="tm-sign" viewBox="0 0 270 424">
+      <mask id="tm-sign-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="270" height="424">
+        <rect width="270" height="424" fill="#fff"/>
+        <g fill="#000" font-family="Inter Tight, Arial, sans-serif" font-weight="700" font-size="50" text-anchor="middle">
+          <text x="135" y="66" textLength="204" lengthAdjust="spacingAndGlyphs">ТАКСИ</text>
+          <text x="135" y="392" textLength="204" lengthAdjust="spacingAndGlyphs">МАНИЯ</text>
+        </g>
+      </mask>
+      <g fill="currentColor" mask="url(#tm-sign-cut)">
+        <rect x="18" y="18" width="234" height="64" rx="4"/>
+        <rect x="18" y="342" width="234" height="64" rx="4"/>
+      </g>
+      <g fill="none" stroke="currentColor" stroke-width="23" stroke-linecap="round">
+        <path d="M37 172C45 222 71 253 111 253H192"/>
+        <path d="M76 172H150C196 172 229 206 231 253"/>
+      </g>
+    </symbol>
+  </svg>
+  <div class="preloader__inner">
+    <div class="preloader__sign" aria-hidden="true">
+      <svg class="preloader__ghost"><use href="#tm-sign"/></svg>
+      <div class="preloader__fill">
+        <div class="preloader__liquid"><svg class="preloader__solid"><use href="#tm-sign"/></svg></div>
+      </div>
+    </div>
+    <div class="preloader__copy">
+      <p class="preloader__title">Загрузка сайта</p>
+      <p class="preloader__text">Немного подождите, подгружаем видео автомобилей</p>
+      <p class="preloader__value"><span data-preloader-value>0</span>%</p>
+    </div>
+  </div>
+</div>

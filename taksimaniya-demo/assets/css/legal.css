@@ -1,0 +1,20 @@
+/* Юридические документы и реквизиты: текст в карточке .article__body без боковой формы. */
+.legal { max-width: 920px; }
+.legal__meta { font-size: 15px; color: var(--muted); }
+.legal.article__body h2 { margin: clamp(28px, 3vw, 40px) 0 12px; font-size: clamp(22px, 1.8vw, 28px); }
+.legal.article__body h2:first-child { margin-top: 0; }
+.legal ul, .legal ol { display: grid; gap: 8px; margin: 12px 0; padding-inline-start: 1.15em; list-style: disc; }
+.legal ol { list-style: decimal; }
+.legal li::marker { color: var(--orange); }
+.legal p { overflow-wrap: anywhere; }
+.legal .requisites { display: grid; grid-template-columns: minmax(160px, 260px) minmax(0, 1fr); gap: 12px 24px; margin-top: 16px; font-size: 16px; line-height: 1.45; }
+.legal .requisites dt { color: var(--muted); }
+.legal .requisites dd { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 760px) {
+  .legal .requisites { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .legal .requisites dd + dt { margin-top: 12px; }
+}
+/* Длинные слова в заголовке документа переносятся, а не обрезаются на телефоне. */
+.page-hero__grid > div { min-width: 0; }
+.page-hero .h1 { overflow-wrap: anywhere; hyphens: auto; }
+.legal.article__body .legal__meta + h2 { margin-top: 16px; }

@@ -4,6 +4,10 @@
   "scripts": {
     "dev": "vite",
     "build": "node _taksimaniya-build/build.js",
+    "build:release": "node _taksimaniya-build/release.mjs",
+    "og": "python3 _taksimaniya-build/og-images.py",
+    "indexnow": "node _taksimaniya-build/indexnow.mjs",
+    "video": "node _taksimaniya-build/compress-video.mjs",
     "admin": "node admin/server.mjs",
     "admin:local": "TM_ADMIN_NO_AUTH=1 node admin/server.mjs",
     "admin:setup": "node admin/cli.mjs setup",

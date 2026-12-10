@@ -129,7 +129,10 @@
   }
 
   /* ---------- Inline films ---------- */
+  // Основной формат - AV1 в WebM (в разы легче), запасной - H.264 в MP4 для браузеров без AV1.
+  const av1 = document.createElement("video").canPlayType('video/webm; codecs="av01.0.08M.08"') === "probably";
   function setupLoop(video) {
+    let webm = av1;
     const canAnimate = matchMedia("(prefers-reduced-motion: no-preference)");
     const isHomeFilm = Boolean(video.closest(".home-hero"));
     const mobileFilm = matchMedia(isHomeFilm ? "(max-width: 760px) and (orientation: portrait)" : "(max-width: 760px)");
@@ -137,6 +140,8 @@
     let inView = !("IntersectionObserver" in window);
 
     function syncLoop() {
+      // Пока виден экран загрузки, ролик качает preloader.js: плеер подключится после него и возьмет файл из кэша.
+      if (root.classList.contains("tm-preloading")) return;
       const autoplay = canAnimate.matches && !navigator.connection?.saveData;
       if (!autoplay) video.classList.remove("is-ready");
       if (document.hidden || !inView || !autoplay) {
@@ -146,6 +151,7 @@
       let source = video.dataset.src;
       if (mobileFilm.matches && video.dataset.mobileSrc) source = video.dataset.mobileSrc;
       if (portraitFilm?.matches && !(isHomeFilm && mobileFilm.matches)) source = video.dataset.portraitSrc;
+      if (webm) source = source.replace(/\.mp4(?=\?|$)/, ".webm");
       if (video.getAttribute("src") !== source) {
         video.classList.remove("is-ready");
         video.src = source;
@@ -154,7 +160,14 @@
     }
 
     video.addEventListener("playing", () => video.classList.add("is-ready"));
-    video.addEventListener("error", () => video.classList.remove("is-ready"));
+    video.addEventListener("error", () => {
+      video.classList.remove("is-ready");
+      // WebM не открылся (нет файла или декодера) - переключаемся на MP4.
+      if (webm) {
+        webm = false;
+        syncLoop();
+      }
+    });
     if ("IntersectionObserver" in window) {
       new IntersectionObserver(([entry]) => {
         inView = entry.isIntersecting;
@@ -166,6 +179,7 @@
     portraitFilm?.addEventListener("change", syncLoop);
     navigator.connection?.addEventListener("change", syncLoop);
     document.addEventListener("visibilitychange", syncLoop);
+    document.addEventListener("tm:preloaded", syncLoop);
     video.addEventListener("tm:film", syncLoop);
     syncLoop();
   }
@@ -265,7 +279,7 @@
     const show = next => {
       index = (next + thumbs.length) % thumbs.length;
       photo.src = siteUrl(car.img[index]);
-      photo.alt = `${car.name} - фото ${index + 1} из ${car.img.length}`;
+      photo.alt = `${photo.alt.split(", фото ")[0]}, фото ${index + 1} из ${car.img.length}`;
       thumbs.forEach((thumb, i) => thumb.setAttribute("aria-current", String(i === index)));
     };
     gallery.addEventListener("click", e => {

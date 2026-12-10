@@ -1,0 +1,77 @@
+/* Экран загрузки при первом визите. Показывается только с классом html.tm-preloading (его ставит скрипт в head).
+   Знак «Такси Мания» заливается белым снизу вверх по мере загрузки роликов; --p — доля от 0 до 1. */
+.preloader { display: none; }
+html.tm-preloading { overflow: hidden; }
+html.tm-preloading .preloader { display: grid; }
+
+.preloader {
+  --p: 0;
+  position: fixed; inset: 0; z-index: 10000;
+  place-items: center; padding: 24px;
+  background: #ff4300;
+  color: #fff;
+  clip-path: inset(0 0 0 0);
+  transition: clip-path .8s cubic-bezier(.76, 0, .24, 1);
+}
+.preloader.is-leaving { clip-path: inset(0 0 100% 0); }
+
+.preloader__inner {
+  display: flex; align-items: center; gap: clamp(28px, 5vw, 64px);
+  animation: tm-in .6s cubic-bezier(.2, .8, .2, 1) both;
+}
+@keyframes tm-in { from { opacity: 0; transform: translateY(14px); } }
+
+/* Знак: контур, бледная подложка, белая «жидкость» с волной и оранжевый знак внутри неё. */
+.preloader__sign {
+  position: relative; flex: none;
+  width: clamp(132px, 19vh, 188px); aspect-ratio: 270 / 424;
+  overflow: hidden; border-radius: 18px;
+  transform: translateZ(0);
+}
+.preloader__sign::after {
+  content: ""; position: absolute; inset: 0;
+  border: 3px solid #fff; border-radius: inherit; pointer-events: none;
+}
+.preloader__sign svg { position: absolute; display: block; }
+.preloader__ghost { inset: 0; width: 100%; height: 100%; color: rgba(255, 255, 255, .4); }
+/* Заливка: блок едет снизу вверх, внутри «жидкость» с волной по верхнему краю (маска).
+   Оранжевый знак лежит внутри жидкости и сдвигается обратно, поэтому стоит на месте и обрезается ровно по волне. */
+.preloader__fill {
+  --crest: 12px;
+  position: absolute; inset: 0;
+  transform: translateY(calc((1 - var(--p)) * (100% + var(--crest))));
+}
+.preloader__liquid {
+  position: absolute; inset: calc(-1 * var(--crest)) 0 0; background: #fff;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 12' preserveAspectRatio='none'%3E%3Cpath d='M0 6Q22.5 0 45 6T90 6V12H0Z'/%3E%3C/svg%3E") 0 0 / 90px var(--crest) repeat-x,
+    linear-gradient(#000, #000) 0 calc(var(--crest) - 1px) / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 12' preserveAspectRatio='none'%3E%3Cpath d='M0 6Q22.5 0 45 6T90 6V12H0Z'/%3E%3C/svg%3E") 0 0 / 90px var(--crest) repeat-x,
+    linear-gradient(#000, #000) 0 calc(var(--crest) - 1px) / 100% 100% no-repeat;
+  animation: tm-wave 1.3s linear infinite;
+}
+.preloader__solid {
+  top: var(--crest); left: 0; width: 100%; height: calc(100% - var(--crest));
+  color: #ff4300;
+  transform: translateY(calc((1 - var(--p)) * -1 * (100% + var(--crest))));
+}
+@keyframes tm-wave { to { -webkit-mask-position: 90px 0, 0 calc(var(--crest) - 1px); mask-position: 90px 0, 0 calc(var(--crest) - 1px); } }
+
+.preloader__copy { max-width: 340px; }
+.preloader__title { font-size: clamp(30px, 4.2vw, 46px); font-weight: 600; letter-spacing: -.03em; line-height: 1; }
+.preloader__text { margin-top: 12px; font-size: clamp(15px, 1.4vw, 17px); line-height: 1.4; color: rgba(255, 255, 255, .82); }
+.preloader__value {
+  margin-top: clamp(20px, 3vh, 32px);
+  font-size: clamp(56px, 8vw, 96px); font-weight: 600; letter-spacing: -.05em; line-height: .9;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 640px) {
+  .preloader__inner { flex-direction: column; text-align: center; gap: 28px; }
+  .preloader__copy { max-width: 300px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preloader { clip-path: none; transition: opacity .25s linear; }
+  .preloader.is-leaving { clip-path: none; opacity: 0; }
+  .preloader__inner, .preloader__liquid { animation: none; }
+}

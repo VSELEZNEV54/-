@@ -1,17 +1,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{{title}}</title>
-<meta name="description" content="{{description}}">
+<meta name="description" content="{{description}}">{{keywords_meta}}
 <meta name="robots" content="{{robots}}">
-<link rel="canonical" href="{{canonical}}">
+<link rel="canonical" href="{{canonical}}">{{verification}}
 <meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="{{og_type}}">
 <meta property="og:url" content="{{canonical}}">
 <meta property="og:title" content="{{title}}">
 <meta property="og:description" content="{{description}}">
-<meta property="og:image" content="{{image}}">
-<link rel="icon" href="assets/img/favicon.png" type="image/png">
+<meta property="og:image" content="{{image}}">{{image_meta}}
+<meta property="og:site_name" content="Таксимания">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="assets/img/favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/inter-tight-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="{{preloader_css}}">
+<script>(function(d,v){d.dataset.preload=v;try{if(!/bot|crawl|spider|slurp|mediapartners/i.test(navigator.userAgent)&&localStorage.getItem("tm-preload")!==v){d.classList.add("tm-preloading");setTimeout(function(){d.classList.remove("tm-preloading")},14000)}}catch(e){}})(document.documentElement,"{{preload_version}}");</script>
+<script src="{{preloader_js}}" defer></script>
 <script>document.documentElement.classList.add("js");setTimeout(function(){if(!window.__taxiReady)document.documentElement.classList.remove("js")},2500);</script>
-<script type="application/ld+json">{{breadcrumbs_json}}</script>{{head_extra}}
+{{breadcrumbs_json}}{{head_extra}}

@@ -1,0 +1,184 @@
+{
+  "files": {
+    "fleet-drive-portrait.mp4": {
+      "master": "1eaf52472c710a3a",
+      "mp4": "b55c7d14f123a2ee",
+      "webm": "1b368342b53bce76",
+      "settings": "903494b2b176"
+    },
+    "fleet-drive.mp4": {
+      "master": "cc282470cc6a28ce",
+      "mp4": "37a46be0a3e50972",
+      "webm": "91a914fa55e1770d",
+      "settings": "903494b2b176"
+    },
+    "fleet-reel-portrait.mp4": {
+      "master": "890a05bb5a21f021",
+      "mp4": "84383fb5fae01dd9",
+      "webm": "4d8bd332a6a716e0",
+      "settings": "903494b2b176"
+    },
+    "proezdy/chery-tiggo-7-pro-portrait.mp4": {
+      "master": "ecebeded5bb79f2b",
+      "mp4": "bfe937a8a3764525",
+      "webm": "c1626144d3be8869",
+      "settings": "903494b2b176"
+    },
+    "proezdy/chery-tiggo-7-pro.mp4": {
+      "master": "c9bf29ffb44cec5b",
+      "mp4": "ae05f514d6b73416",
+      "webm": "1f29ca85daadd19b",
+      "settings": "903494b2b176"
+    },
+    "proezdy/chery-tiggo-8-pro-max-portrait.mp4": {
+      "master": "8260827f4ea43988",
+      "mp4": "0e9d858c5e3ec460",
+      "webm": "9522e94efa35df0d",
+      "settings": "903494b2b176"
+    },
+    "proezdy/chery-tiggo-8-pro-max.mp4": {
+      "master": "cccefa33c8fb007e",
+      "mp4": "85a9c7a1b7da582c",
+      "webm": "4d65169555e036fe",
+      "settings": "903494b2b176"
+    },
+    "proezdy/dongfeng-shine-max-portrait.mp4": {
+      "master": "e29573f3880f303c",
+      "mp4": "b3b952885776ba43",
+      "webm": "1801e1992957664a",
+      "settings": "903494b2b176"
+    },
+    "proezdy/dongfeng-shine-max.mp4": {
+      "master": "fa0d829cfc9f3652",
+      "mp4": "d423a8aefe0936de",
+      "webm": "663690588e816718",
+      "settings": "903494b2b176"
+    },
+    "proezdy/evolute-i-pro-portrait.mp4": {
+      "master": "41645c02261d3a89",
+      "mp4": "ab6029d807f75eca",
+      "webm": "ce0842259b54a9f9",
+      "settings": "903494b2b176"
+    },
+    "proezdy/evolute-i-pro.mp4": {
+      "master": "c9079d3801dbba01",
+      "mp4": "e100384594af53fd",
+      "webm": "f64c471b734bd6c7",
+      "settings": "903494b2b176"
+    },
+    "proezdy/faw-bestune-b70-portrait.mp4": {
+      "master": "b9fda30918ceeb7d",
+      "mp4": "faf9f20a9991007a",
+      "webm": "0d7f9a3794d58c97",
+      "settings": "903494b2b176"
+    },
+    "proezdy/faw-bestune-b70.mp4": {
+      "master": "acdd169467d26142",
+      "mp4": "a74d960fdff1d921",
+      "webm": "435e8b1803939d4c",
+      "settings": "903494b2b176"
+    },
+    "proezdy/geely-coolray-portrait.mp4": {
+      "master": "5d2ce3fc523ffd9f",
+      "mp4": "3e13912b5cd9e34c",
+      "webm": "343a049b706cbec1",
+      "settings": "903494b2b176"
+    },
+    "proezdy/geely-coolray.mp4": {
+      "master": "af24e5720b199071",
+      "mp4": "7719cf8ee59d4879",
+      "webm": "25a8480e3ff5407b",
+      "settings": "903494b2b176"
+    },
+    "proezdy/hongqi-h5-portrait.mp4": {
+      "master": "677ecd488edcf7c2",
+      "mp4": "3672d5a954d89ff4",
+      "webm": "e7d4adcc44e1b274",
+      "settings": "903494b2b176"
+    },
+    "proezdy/hongqi-h5.mp4": {
+      "master": "f7fcc82713d2c547",
+      "mp4": "99ab9d142911c8b9",
+      "webm": "b4ec66504d969372",
+      "settings": "903494b2b176"
+    },
+    "proezdy/kia-k5-portrait.mp4": {
+      "master": "3b4fa84490e42643",
+      "mp4": "0daa4b2909c355d5",
+      "webm": "89bc249be47c922c",
+      "settings": "903494b2b176"
+    },
+    "proezdy/kia-k5.mp4": {
+      "master": "762a20f4216ef2ac",
+      "mp4": "b87c8a6fee974be4",
+      "webm": "563ee81006ac603e",
+      "settings": "903494b2b176"
+    },
+    "proezdy/kia-optima-portrait.mp4": {
+      "master": "e4095b5775abae00",
+      "mp4": "925e3c52adb3d144",
+      "webm": "aed1911a1ec7d882",
+      "settings": "903494b2b176"
+    },
+    "proezdy/kia-optima.mp4": {
+      "master": "70de74dd1039dc78",
+      "mp4": "f033f10b9ea55765",
+      "webm": "a4a0eef373ba0ace",
+      "settings": "903494b2b176"
+    },
+    "proezdy/kia-rio-portrait.mp4": {
+      "master": "d047987e3b077aa8",
+      "mp4": "d59c8be69889116d",
+      "webm": "a95dc10c44e89d13",
+      "settings": "903494b2b176"
+    },
+    "proezdy/kia-rio.mp4": {
+      "master": "c6d8d70e6b65396b",
+      "mp4": "83ea4c5e13480ecd",
+      "webm": "341cdedaf6b52f7d",
+      "settings": "903494b2b176"
+    },
+    "proezdy/tenet-t7-portrait.mp4": {
+      "master": "ddeb205a58efdb0a",
+      "mp4": "fef1870ed35bcd7d",
+      "webm": "34f85876ba12ca66",
+      "settings": "903494b2b176"
+    },
+    "proezdy/tenet-t7.mp4": {
+      "master": "df69aa38e51bcc6d",
+      "mp4": "7ef666693baf1a57",
+      "webm": "f13031bdd882c485",
+      "settings": "903494b2b176"
+    },
+    "taksimaniya-home-mobile.mp4": {
+      "master": "3ddac55eeef2365f",
+      "mp4": "a8d128348247a700",
+      "webm": "333628797c560683",
+      "settings": "903494b2b176"
+    },
+    "arenda-krossovery-portrait.mp4": {
+      "master": "b838c71c9a371454",
+      "mp4": "6923838921d8f109",
+      "webm": "31a65fb7e2803a0b",
+      "settings": "903494b2b176"
+    },
+    "arenda-krossovery.mp4": {
+      "master": "20a7bcb49fbe5765",
+      "mp4": "3641f8490944e791",
+      "webm": "d3783fe1155c8162",
+      "settings": "903494b2b176"
+    },
+    "arenda-sedany-portrait.mp4": {
+      "master": "b6e86992a479f766",
+      "mp4": "2d1c214e5e4d5799",
+      "webm": "346f5798c79ce0fa",
+      "settings": "903494b2b176"
+    },
+    "arenda-sedany.mp4": {
+      "master": "eb7cb3b276c5a36d",
+      "mp4": "3838a00b73a60b10",
+      "webm": "ef0e09c10aec4534",
+      "settings": "903494b2b176"
+    }
+  }
+}
