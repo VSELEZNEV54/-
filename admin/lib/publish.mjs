@@ -57,16 +57,45 @@ async function buildInto(out, { useDrafts, log }) {
   const env = { TAXIMANIA_OUT: out, TAXIMANIA_CMS_BLOG: blogFile, TM_BUILD_OUT: out };
   if (config.siteUrl) env.TAXIMANIA_SITE_URL = config.siteUrl;
   log.push(`Копирую исходники сайта из ${path.relative(ROOT, config.siteSource) || "."}\n`);
+  const copyUploads = () => {
+    // Картинки, загруженные в панели.
+    const uploads = path.join(out, "assets/uploads");
+    fs.mkdirSync(uploads, { recursive: true });
+    for (const name of fs.readdirSync(config.paths.uploads)) fs.copyFileSync(path.join(config.paths.uploads, name), path.join(uploads, name));
+  };
   if (config.buildCommand) {
     await run(config.buildCommand, [], env, log);
-  } else {
-    linkTree(config.siteSource, out, false);
-    await run(process.execPath, [path.join(ROOT, "_taksimaniya-build/build.js")], env, log);
+    copyUploads();
+    return;
   }
-  // Картинки, загруженные в панели.
-  const uploads = path.join(out, "assets/uploads");
-  fs.mkdirSync(uploads, { recursive: true });
-  for (const name of fs.readdirSync(config.paths.uploads)) fs.copyFileSync(path.join(config.paths.uploads, name), path.join(uploads, name));
+  linkTree(config.siteSource, out, false);
+  env.TAXIMANIA_OG_SOURCES = path.join(config.paths.build, "og-sources.json");
+  const build = () => run(process.execPath, [path.join(ROOT, "_taksimaniya-build/build.js")], env, log);
+  await build();
+  copyUploads();
+  if (await socialCovers(out, env.TAXIMANIA_OG_SOURCES, log)) {
+    log.push("Пересобираю страницы с новыми обложками\n");
+    await build();
+  }
+}
+
+// Обложки для соцсетей (1200 × 630) у новых и изменённых статей. Рисует _taksimaniya-build/og-images.py:
+// нужен python3 с Pillow, fontTools и brotli (путь к python можно задать в TM_PYTHON).
+// Если Python недоступен, публикация не падает: у статьи в соцсетях будет её обычная обложка.
+async function socialCovers(out, sources, log) {
+  const state = path.join(config.paths.build, "og-state.json");
+  const repoState = path.join(ROOT, "_taksimaniya-build/og-state.json");
+  if (fs.existsSync(repoState)) fs.copyFileSync(repoState, state);
+  else fs.rmSync(state, { force: true });
+  const from = log.length;
+  try {
+    await run(process.env.TM_PYTHON || "python3",
+      [path.join(ROOT, "_taksimaniya-build/og-images.py"), "--site", out, "--sources", sources, "--state", state, "--no-icons"], {}, log);
+  } catch (error) {
+    log.push(`Обложки для соцсетей не обновлены: ${error.message}. Проверьте python3 с Pillow, fontTools и brotli.\n`);
+    return false;
+  }
+  return Number(log.slice(from).join("").match(/Обложек обновлено: (\d+)/)?.[1] || 0) > 0;
 }
 
 function applyAll(out, { useDrafts, saveBase, mode = "publish" }) {
