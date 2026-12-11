@@ -13,13 +13,15 @@
   <section class="model-hero fleet-hero" aria-labelledby="page-title">
     {{> model-media}}
     <div class="container model-hero__content">
-      <div>
-        {{breadcrumbs}}
-        <h1 class="model-title" id="page-title">Аренда авто <span class="accent">под такси</span> <span>в Москве</span></h1>
+      <div class="model-hero__intro">
+        <div>
+          {{breadcrumbs}}
+          <h1 class="model-title" id="page-title">Аренда авто <span class="accent">под такси</span> <span>в Москве</span></h1>
+        </div>
+        <div class="model-hero__actions"><button class="btn" type="button" data-enquiry data-format="rent">Арендовать авто {{arrow}}</button></div>
       </div>
       <div class="model-hero__offer hero__offer">
         <p class="hero__lead">{{rental_count}} для обычной аренды от Эконома до Бизнеса. Сравните ставки и выберите автомобиль для своих смен.</p>
-        <a class="btn" href="#catalog">Смотреть каталог {{arrow}}</a>
       </div>
     </div>
   </section>
@@ -43,12 +45,12 @@
           <p class="eyebrow" data-reveal>Сервис парка</p>
           <h2 class="h2" id="service-title" data-split>Работать с&nbsp;нами <span class="tone">удобно</span></h2>
         </div>
-        <p class="sec-head__side" data-reveal style="--d:150">Каждый автомобиль из каталога выдается на одинаковых понятных условиях - без скрытых платежей и сюрпризов в договоре.</p>
+        <p class="sec-head__side" data-reveal style="--d:150">Условия по каждой машине указаны в ее карточке и фиксируются в договоре, без скрытых платежей.</p>
       </div>
       <div class="included" data-stagger data-step="70">
         <article class="inc"><span class="inc__icon">{{i:wrench}}</span><h3>Обслуживание в&nbsp;своем сервисе</h3><p>Все машины не старше 3 лет и своевременно проходят обслуживание в сервисе парка.</p></article>
         <article class="inc"><span class="inc__icon">{{i:headset}}</span><h3>Поддержка 24/7</h3><p>Помогаем решить любой вопрос - от мелкой неисправности до ДТП.</p></article>
-        <article class="inc"><span class="inc__icon">{{i:shield}}</span><h3>Цена фиксируется в&nbsp;договоре</h3><p>Стоимость аренды не повышается в течение срока договора.</p></article>
+        <article class="inc"><span class="inc__icon">{{i:shield}}</span><h3>Цена фиксируется в&nbsp;договоре</h3><p>Ставку фиксируем в договоре. Если первая неделя стоит иначе, обе суммы указаны в карточке машины.</p></article>
         <article class="inc"><span class="inc__icon">{{i:swap}}</span><h3>Замена авто или класса</h3><p>Можно сменить автомобиль или класс в любое рабочее время.</p></article>
         <article class="inc"><span class="inc__icon">{{i:wallet}}</span><h3>Моментальный вывод</h3><p>Круглосуточный вывод заработка до 15 000 ₽.</p></article>
         <article class="inc"><span class="inc__icon">{{i:fuel}}</span><h3>Яндекс Заправки</h3><p>Заправляйтесь через приложение без лишних поездок и наличных.</p></article>
@@ -97,7 +99,7 @@
       <div class="classes" data-stagger data-step="80">
         <article class="cls"><p class="cls__num">01</p><h3>Эконом</h3><p>Самый доступный способ начать работу в такси: невысокая цена аренды и экономичный расход.</p><p class="cls__models"><b>Модели:</b> Kia Rio</p><a class="link-arrow" href="{{url:econom}}">Машины тарифа {{i:arrow}}</a></article>
         <article class="cls"><p class="cls__num">02</p><h3>Комфорт</h3><p>Более просторные автомобили для тех, кто хочет зарабатывать больше, не переходя в премиум.</p><p class="cls__models"><b>Модели:</b> Geely Coolray, Kia Optima, Evolute i-Pro</p><a class="link-arrow" href="{{url:comfort}}">Машины тарифа {{i:arrow}}</a></article>
-        <article class="cls"><p class="cls__num">03</p><h3>Комфорт+</h3><p>Самый широкий выбор в парке: седаны и кроссоверы, в том числе новинки 2025 года.</p><p class="cls__models"><b>Модели:</b> Dongfeng Shine Max, FAW Bestune B70, Chery Tiggo 7 Pro и 8 Pro Max, Kia K5</p><a class="link-arrow" href="{{url:comfort-plus}}">Машины тарифа {{i:arrow}}</a></article>
+        <article class="cls"><p class="cls__num">03</p><h3>Комфорт+</h3><p>Самый широкий выбор в парке: седаны и кроссоверы.</p><p class="cls__models"><b>Модели:</b> Dongfeng Shine Max, FAW Bestune B70, Chery Tiggo 7 Pro и 8 Pro Max, Kia K5</p><a class="link-arrow" href="{{url:comfort-plus}}">Машины тарифа {{i:arrow}}</a></article>
         <article class="cls"><p class="cls__num">04</p><h3>Бизнес</h3><p>Премиальный седан для поездок бизнес-класса. Первая неделя аренды - по сниженной цене.</p><p class="cls__models"><b>Модели:</b> Hongqi H5</p><a class="link-arrow" href="{{url:business}}">Машины тарифа {{i:arrow}}</a></article>
       </div>
     </div>

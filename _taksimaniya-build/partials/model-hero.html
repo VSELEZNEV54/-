@@ -1,13 +1,15 @@
 <section class="model-hero" aria-labelledby="model-title">
   {{> model-media}}
   <div class="container model-hero__content">
-    <div class="model-hero__heading">{{> car-heading}}</div>
+    <div class="model-hero__intro">
+      <div class="model-hero__heading">{{> car-heading}}</div>
+      <div class="model-hero__actions">{{hero_actions}}</div>
+    </div>
     <div class="model-hero__offer">
       <dl class="model-hero__terms" aria-label="Условия для водителя">
         {{model_tariff}}
         {{hero_rates}}
       </dl>
-      <div class="model-hero__actions">{{hero_actions}}</div>
     </div>
   </div>
 </section>

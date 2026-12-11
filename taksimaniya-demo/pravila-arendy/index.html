@@ -129,7 +129,7 @@
             <div class="mega__col">
               <p class="mega__title">Подборки</p>
               <a class="mega__link" href="../vykup-avto/">Выкуп авто <small>8 моделей</small></a>
-              <a class="mega__link" href="../arenda-avto/?body=crossover">Кроссоверы <small>4 модели</small></a>
+              <a class="mega__link" href="../arenda-avto/?body=crossover">Кроссоверы <small>3 модели</small></a>
               <a class="mega__link" href="../arenda-avto/?body=sedan">Седаны <small>7 моделей</small></a>
               <a class="mega__link" href="../arenda-avto/?fuel=electro">Электромобили <small>1 модель</small></a>
             </div>
@@ -148,7 +148,7 @@
       </nav>
       <div class="header__right">
         <div class="header__phone"><a href="tel:+74950851616">+7 (495) 085-16-16</a><span>Работаем&nbsp;круглосуточно</span></div>
-        <button class="btn btn--sm header__cta" type="button" data-enquiry data-enquiry-short data-heading="Аренда автомобиля"><span class="header__cta-long">Арендовать авто</span><span class="header__cta-short">Арендовать</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"></use></svg></button>
+        <button class="btn btn--sm header__cta" type="button" data-enquiry data-enquiry-short data-format="rent" data-heading="Аренда автомобиля"><span class="header__cta-long">Арендовать авто</span><span class="header__cta-short">Арендовать</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"></use></svg></button>
         <button class="icon-btn burger" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Открыть меню"><svg class="icon" aria-hidden="true"><use href="#i-menu"></use></svg></button>
       </div>
     </div>
@@ -178,7 +178,7 @@
   <div class="mobile-menu__foot">
     <a class="phone-big" href="tel:+74950851616">+7 (495) 085-16-16</a>
     <span class="text-muted">Работаем круглосуточно · Загородное шоссе, 1к2с10</span>
-    <button class="btn btn--block" type="button" data-enquiry data-enquiry-short data-heading="Аренда автомобиля">Арендовать авто <span class="btn__icon"><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></span></button>
+    <button class="btn btn--block" type="button" data-enquiry data-enquiry-short data-format="rent" data-heading="Аренда автомобиля">Арендовать авто <span class="btn__icon"><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></span></button>
   </div>
 </div>
 
@@ -240,7 +240,7 @@
           <p class="eyebrow" data-reveal>Вопросы и ответы</p>
           <h2 class="h2" id="faq-title" data-split>Об условиях <span class="tone">аренды</span></h2>
           <p class="lead" style="margin-top:24px" data-reveal>Не нашли ответ? Позвоните - поддержка работает круглосуточно.</p>
-          <button class="btn" type="button" data-enquiry data-heading="Задать вопрос" data-reveal>Задать вопрос <span class="btn__icon"><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></span></button>
+          <button class="btn" type="button" data-enquiry data-enquiry-question data-heading="Задать вопрос" data-reveal>Задать вопрос <span class="btn__icon"><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></span></button>
         </div>
         <div class="faq" data-stagger="fade" data-step="60">
           <details>
@@ -253,11 +253,19 @@
           </details>
           <details>
             <summary>Нужно ли вносить залог?<span class="faq__plus" aria-hidden="true"></span></summary>
-            <div class="faq__body"><p>Нет. Автомобиль выдаем без залога. Порядок оплаты аренды указываем в договоре.</p></div>
+            <div class="faq__body"><p>В обычной аренде залог не берем, порядок оплаты указываем в договоре. В выкупе первый платеж и график платежей тоже прописываются в договоре: менеджер рассчитает их для выбранной модели и срока.</p></div>
           </details>
           <details>
             <summary>Будет ли меняться стоимость аренды?<span class="faq__plus" aria-hidden="true"></span></summary>
             <div class="faq__body"><p>Стоимость аренды фиксируем в договоре. Если ставка первой недели отличается от обычной, обе указываются в условиях по модели.</p></div>
+          </details>
+          <details>
+            <summary>Машина застрахована?<span class="faq__plus" aria-hidden="true"></span></summary>
+            <div class="faq__body"><p>Да. Полис ОСАГО оформляет парк. КАСКО - по договоренности, его условия указываем в договоре.</p></div>
+          </details>
+          <details>
+            <summary>Кто платит штрафы и ущерб?<span class="faq__plus" aria-hidden="true"></span></summary>
+            <div class="faq__body"><p>Штрафы за нарушения ПДД оплачивает водитель. Ущерб машине по его вине и вред третьим лицам в части, которую не покрыла страховка, тоже возмещает водитель. Так записано в <a class="link-arrow" href="../offer-agreement/">публичной оферте</a>.</p></div>
           </details>
           <details>
             <summary>Что делать при поломке или ДТП?<span class="faq__plus" aria-hidden="true"></span></summary>
@@ -272,13 +280,17 @@
             <div class="faq__body"><p>Предупредите нас за неделю по электронной почте <a href="mailto:maniatax@yandex.ru" style="text-decoration:underline">maniatax@yandex.ru</a>: укажите ФИО и дату сдачи.</p></div>
           </details>
           <details>
+            <summary>Как вернуть деньги за неиспользованный период?<span class="faq__plus" aria-hidden="true"></span></summary>
+            <div class="faq__body"><p>Направьте заявление на <a href="mailto:roket.logistik@yandex.ru" style="text-decoration:underline">roket.logistik@yandex.ru</a>. Заявление рассматриваем до 10 календарных дней, после решения деньги перечисляем в течение 10 календарных дней. За дни, когда машина была у вас, деньги не возвращаются. Подробнее - в <a class="link-arrow" href="../refundpolicy/">политике возврата</a>.</p></div>
+          </details>
+          <details>
             <summary>Можно ли заправляться через Яндекс Заправки?<span class="faq__plus" aria-hidden="true"></span></summary>
             <div class="faq__body"><p>Да, Яндекс Заправки доступны водителям парка.</p></div>
           </details>
         </div>
       </div>
     </div>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Что нужно для оформления?","acceptedAnswer":{"@type":"Answer","text":"Водительское удостоверение, паспорт, сертификат КИС «АРТ», СНИЛС и справка об отсутствии судимости. Иностранным гражданам также нужны регистрация и справки об отсутствии судимости в РФ и в стране гражданства."}},{"@type":"Question","name":"Какие требования к водителю?","acceptedAnswer":{"@type":"Answer","text":"Возраст от 21 года, стаж вождения от 3 лет, права России, Беларуси или Кыргызстана и сертификат КИС «АРТ». Полный список - в разделе требований и документов."}},{"@type":"Question","name":"Нужно ли вносить залог?","acceptedAnswer":{"@type":"Answer","text":"Нет. Автомобиль выдаем без залога. Порядок оплаты аренды указываем в договоре."}},{"@type":"Question","name":"Будет ли меняться стоимость аренды?","acceptedAnswer":{"@type":"Answer","text":"Стоимость аренды фиксируем в договоре. Если ставка первой недели отличается от обычной, обе указываются в условиях по модели."}},{"@type":"Question","name":"Что делать при поломке или ДТП?","acceptedAnswer":{"@type":"Answer","text":"Сразу позвоните в поддержку парка по номеру +7 (495) 085-16-16. Она работает круглосуточно и подскажет порядок действий - от мелкой неисправности до оформления ДТП."}},{"@type":"Question","name":"Можно ли передать машину другому водителю?","acceptedAnswer":{"@type":"Answer","text":"Нет. Передавать автомобиль третьим лицам без разрешения компании запрещено."}},{"@type":"Question","name":"Как сдать автомобиль?","acceptedAnswer":{"@type":"Answer","text":"Предупредите нас за неделю по электронной почте maniatax@yandex.ru: укажите ФИО и дату сдачи."}},{"@type":"Question","name":"Можно ли заправляться через Яндекс Заправки?","acceptedAnswer":{"@type":"Answer","text":"Да, Яндекс Заправки доступны водителям парка."}}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Что нужно для оформления?","acceptedAnswer":{"@type":"Answer","text":"Водительское удостоверение, паспорт, сертификат КИС «АРТ», СНИЛС и справка об отсутствии судимости. Иностранным гражданам также нужны регистрация и справки об отсутствии судимости в РФ и в стране гражданства."}},{"@type":"Question","name":"Какие требования к водителю?","acceptedAnswer":{"@type":"Answer","text":"Возраст от 21 года, стаж вождения от 3 лет, права России, Беларуси или Кыргызстана и сертификат КИС «АРТ». Полный список - в разделе требований и документов."}},{"@type":"Question","name":"Нужно ли вносить залог?","acceptedAnswer":{"@type":"Answer","text":"В обычной аренде залог не берем, порядок оплаты указываем в договоре. В выкупе первый платеж и график платежей тоже прописываются в договоре: менеджер рассчитает их для выбранной модели и срока."}},{"@type":"Question","name":"Будет ли меняться стоимость аренды?","acceptedAnswer":{"@type":"Answer","text":"Стоимость аренды фиксируем в договоре. Если ставка первой недели отличается от обычной, обе указываются в условиях по модели."}},{"@type":"Question","name":"Машина застрахована?","acceptedAnswer":{"@type":"Answer","text":"Да. Полис ОСАГО оформляет парк. КАСКО - по договоренности, его условия указываем в договоре."}},{"@type":"Question","name":"Кто платит штрафы и ущерб?","acceptedAnswer":{"@type":"Answer","text":"Штрафы за нарушения ПДД оплачивает водитель. Ущерб машине по его вине и вред третьим лицам в части, которую не покрыла страховка, тоже возмещает водитель. Так записано в публичной оферте."}},{"@type":"Question","name":"Что делать при поломке или ДТП?","acceptedAnswer":{"@type":"Answer","text":"Сразу позвоните в поддержку парка по номеру +7 (495) 085-16-16. Она работает круглосуточно и подскажет порядок действий - от мелкой неисправности до оформления ДТП."}},{"@type":"Question","name":"Можно ли передать машину другому водителю?","acceptedAnswer":{"@type":"Answer","text":"Нет. Передавать автомобиль третьим лицам без разрешения компании запрещено."}},{"@type":"Question","name":"Как сдать автомобиль?","acceptedAnswer":{"@type":"Answer","text":"Предупредите нас за неделю по электронной почте maniatax@yandex.ru: укажите ФИО и дату сдачи."}},{"@type":"Question","name":"Как вернуть деньги за неиспользованный период?","acceptedAnswer":{"@type":"Answer","text":"Направьте заявление на roket.logistik@yandex.ru. Заявление рассматриваем до 10 календарных дней, после решения деньги перечисляем в течение 10 календарных дней. За дни, когда машина была у вас, деньги не возвращаются. Подробнее - в политике возврата."}},{"@type":"Question","name":"Можно ли заправляться через Яндекс Заправки?","acceptedAnswer":{"@type":"Answer","text":"Да, Яндекс Заправки доступны водителям парка."}}]}</script>
   </section>
 <section class="section section--tight" id="lead" aria-labelledby="lead-title" data-hide-float>
   <div class="container">
@@ -413,7 +425,7 @@
 
 <div class="float-cta" inert>
   <span class="float-cta__price">Аренда от <b>1 600 ₽/сутки</b> · без залога</span>
-  <button class="btn btn--sm" type="button" data-enquiry data-heading="Аренда автомобиля">Арендовать авто <span class="btn__icon"><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></span></button>
+  <button class="btn btn--sm" type="button" data-enquiry data-format="rent" data-heading="Аренда автомобиля">Арендовать авто <span class="btn__icon"><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></span></button>
   <a class="icon-btn" href="tel:+74950851616" aria-label="Позвонить: +7 (495) 085-16-16"><svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg></a>
 </div>
 
@@ -473,7 +485,7 @@
       <p class="contact-chat__bubble contact-chat__confirmation" data-contact-confirmation role="status" tabindex="-1" hidden>Спасибо! Форма заполнена.</p>
     </div>
     <div class="contact-chat__compose">
-      <p class="contact-chat__note" id="contact-chat-note">Демочат · сообщения и контакты обрабатываются только в этой вкладке.</p>
+      <p class="contact-chat__note" id="contact-chat-note">Менеджер перезвонит на номер, который вы оставите. Срочно - звоните +7 (495) 085-16-16, круглосуточно.</p>
       <form class="contact-chat__form" method="dialog" data-contact-form>
         <label class="sr-only" for="contact-message">Сообщение</label>
         <input id="contact-message" class="input" name="message" type="text" placeholder="Напишите сообщение" maxlength="1500"
@@ -498,6 +510,7 @@
         <label class="field"><span class="field__label">Имя</span><input class="input" name="name" required placeholder="Как к вам обращаться" autocomplete="name"><span class="field__error">Укажите имя</span></label>
 <label class="field"><span class="field__label">Телефон</span><input class="input" type="tel" name="phone" required placeholder="+7 (___) ___-__-__" inputmode="tel" autocomplete="tel"><span class="field__error">Введите номер полностью</span></label>
 
+        <label class="field" data-enquiry-question hidden><span class="field__label">Ваш вопрос</span><textarea class="input" name="message" rows="3" maxlength="1500" placeholder="Например: какие документы нужны для выдачи машины"></textarea></label>
         <div class="form__options" data-enquiry-options>
           <label class="field"><span class="field__label">Автомобиль</span><select class="select" name="model"><option value="">Пока не выбрал - нужна консультация</option></select></label>
         </div>

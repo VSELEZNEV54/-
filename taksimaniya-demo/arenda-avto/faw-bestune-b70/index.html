@@ -129,7 +129,7 @@
             <div class="mega__col">
               <p class="mega__title">Подборки</p>
               <a class="mega__link" href="../../vykup-avto/">Выкуп авто <small>8 моделей</small></a>
-              <a class="mega__link" href="../../arenda-avto/?body=crossover">Кроссоверы <small>4 модели</small></a>
+              <a class="mega__link" href="../../arenda-avto/?body=crossover">Кроссоверы <small>3 модели</small></a>
               <a class="mega__link" href="../../arenda-avto/?body=sedan">Седаны <small>7 моделей</small></a>
               <a class="mega__link" href="../../arenda-avto/?fuel=electro">Электромобили <small>1 модель</small></a>
             </div>
@@ -148,7 +148,7 @@
       </nav>
       <div class="header__right">
         <div class="header__phone"><a href="tel:+74950851616">+7 (495) 085-16-16</a><span>Работаем&nbsp;круглосуточно</span></div>
-        <button class="btn btn--sm header__cta" type="button" data-enquiry data-enquiry-short data-heading="Аренда автомобиля"><span class="header__cta-long">Арендовать авто</span><span class="header__cta-short">Арендовать</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"></use></svg></button>
+        <button class="btn btn--sm header__cta" type="button" data-enquiry data-enquiry-short data-format="rent" data-heading="Аренда автомобиля"><span class="header__cta-long">Арендовать авто</span><span class="header__cta-short">Арендовать</span> <svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"></use></svg></button>
         <button class="icon-btn burger" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Открыть меню"><svg class="icon" aria-hidden="true"><use href="#i-menu"></use></svg></button>
       </div>
     </div>
@@ -178,7 +178,7 @@
   <div class="mobile-menu__foot">
     <a class="phone-big" href="tel:+74950851616">+7 (495) 085-16-16</a>
     <span class="text-muted">Работаем круглосуточно · Загородное шоссе, 1к2с10</span>
-    <button class="btn btn--block" type="button" data-enquiry data-enquiry-short data-heading="Аренда автомобиля">Арендовать авто <span class="btn__icon"><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></span></button>
+    <button class="btn btn--block" type="button" data-enquiry data-enquiry-short data-format="rent" data-heading="Аренда автомобиля">Арендовать авто <span class="btn__icon"><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></span></button>
   </div>
 </div>
 
@@ -193,15 +193,17 @@
 </div>
 
   <div class="container model-hero__content">
-    <div class="model-hero__heading"><nav aria-label="Хлебные крошки"><ol class="crumbs"><li><a href="../../">Главная</a></li><li><a href="../../arenda-avto/">Аренда авто</a></li><li><a href="../../arenda-avto/komfort-plus/">Комфорт+</a></li><li aria-current="page">FAW Bestune B70</li></ol></nav>
+    <div class="model-hero__intro">
+      <div class="model-hero__heading"><nav aria-label="Хлебные крошки"><ol class="crumbs"><li><a href="../../">Главная</a></li><li><a href="../../arenda-avto/">Аренда авто</a></li><li><a href="../../arenda-avto/komfort-plus/">Комфорт+</a></li><li aria-current="page">FAW Bestune B70</li></ol></nav>
 <h1 class="model-title" id="model-title">Аренда авто <span class="accent">FAW Bestune B70</span> <span>под такси</span> <span>в Москве</span></h1>
 </div>
+      <div class="model-hero__actions"><button type="button" class="btn" data-enquiry data-car="faw-bestune-b70" data-format="rent">Арендовать<span class="btn__icon"><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></span></button></div>
+    </div>
     <div class="model-hero__offer">
       <dl class="model-hero__terms" aria-label="Условия для водителя">
         <div><dt>Тариф</dt><dd><a href="../../arenda-avto/komfort-plus/">Комфорт+ <svg class="icon" aria-hidden="true"><use href="#i-arrow-ur"></use></svg></a></dd></div>
         <div><dt>Аренда</dt><dd>2 500 <small>₽/сутки</small></dd></div>
       </dl>
-      <div class="model-hero__actions"><button type="button" class="btn" data-enquiry data-car="faw-bestune-b70" data-format="rent">Арендовать<span class="btn__icon"><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></span></button></div>
     </div>
   </div>
 </section>
@@ -230,17 +232,18 @@
       </div>
       <div class="calc__result" data-reveal style="--d:120">
         <div aria-live="polite">
-          <p class="calc__result-label">Примерная выручка на тарифе «<span data-out="tariff">Комфорт+</span>»</p>
+          <p class="calc__result-label">Примерная выручка до расходов на тарифе «<span data-out="tariff">Комфорт+</span>»</p>
           <p class="calc__period">За неделю</p>
           <p class="calc__sum"><span data-out="week">83 640</span> ₽</p>
           <dl class="calc__rows">
             <div class="calc__month"><dt>За месяц</dt><dd><span data-out="month">358 500</span> ₽</dd></div>
             <div><dt>За одну смену</dt><dd data-out="shift">13 940 ₽</dd></div>
+            <div class="calc__rate"><dt>Плата за машину</dt><dd data-out="rate">2 500 ₽/сутки</dd></div>
           </dl>
         </div>
         <div class="calc__foot">
           <button class="btn" type="button" data-enquiry data-enquiry-short data-calc-cta data-tariff="comfort-plus" data-car="faw-bestune-b70" data-format="rent" data-plan="rent"><span data-calc-label>Заявка на аренду</span> <span class="btn__icon"><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></span></button>
-          <p class="calc__note">Примерная выручка зависит от заказов и времени на линии. Плата за машину и другие расходы считаются отдельно.</p>
+          <p class="calc__note">Выручка зависит от заказов и времени на линии. Плату за машину, топливо или зарядку и комиссию вычтите сами: калькулятор их не учитывает.</p>
         </div>
       </div>
     </div>
@@ -254,7 +257,7 @@
       <div class="detail__gallery" data-model-gallery="faw-bestune-b70">
   <div class="detail__stage">
     <div class="detail__main">
-      <img data-gallery-photo src="../../assets/img/cars/faw-1.webp" alt="FAW Bestune B70 под такси — аренда в Москве, фото 1 из 3" width="1100" height="733" loading="lazy">
+      <img data-gallery-photo src="../../assets/img/cars/faw-1.webp" alt="FAW Bestune B70 под такси - аренда в Москве, фото 1 из 3" width="1100" height="733" loading="lazy">
     </div>
     <div class="detail__arrows">
       <button type="button" data-gal="prev" aria-label="Предыдущий ракурс"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg></button>
@@ -287,9 +290,9 @@
       <div class="sec-head"><h2 class="h2" id="related-title">Другие машины в аренду</h2><a class="link-arrow" href="../../arenda-avto/">Смотреть каталог <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></a></div>
       <div class="catalog-grid"><article class="car-card" id="car-dongfeng-shine-max" data-car="dongfeng-shine-max" data-cls="comfort-plus" data-body="sedan" data-fuel="petrol" data-price="3500" data-order="2">
     <a class="car-card__media" href="../../arenda-avto/dongfeng-shine-max/" aria-label="Подробнее о Dongfeng Shine Max" tabindex="-1">
-      <img class="is-active" src="../../assets/img/cars/dongfeng-1.webp" alt="Dongfeng Shine Max под такси — аренда в Москве, фото 1" loading="lazy" decoding="async" width="1100" height="733">
-      <img src="../../assets/img/cars/dongfeng-2.webp" alt="Dongfeng Shine Max под такси — аренда в Москве, фото 2" loading="lazy" decoding="async" width="1100" height="733">
-      <img src="../../assets/img/cars/dongfeng-3.webp" alt="Dongfeng Shine Max под такси — аренда в Москве, фото 3" loading="lazy" decoding="async" width="1100" height="733">
+      <img class="is-active" src="../../assets/img/cars/dongfeng-1.webp" alt="Dongfeng Shine Max под такси - аренда в Москве, фото 1" loading="lazy" decoding="async" width="1100" height="733">
+      <img src="../../assets/img/cars/dongfeng-2.webp" alt="Dongfeng Shine Max под такси - аренда в Москве, фото 2" loading="lazy" decoding="async" width="1100" height="733">
+      <img src="../../assets/img/cars/dongfeng-3.webp" alt="Dongfeng Shine Max под такси - аренда в Москве, фото 3" loading="lazy" decoding="async" width="1100" height="733">
       <div class="car-card__dots" aria-hidden="true"><i class="is-active"></i><i></i><i></i></div>
       <div class="car-card__tags"><span class="tag">Комфорт+</span></div>
     </a>
@@ -302,9 +305,9 @@
   </article>
 <article class="car-card" id="car-kia-k5" data-car="kia-k5" data-cls="comfort-plus" data-body="sedan" data-fuel="petrol" data-price="2700" data-order="10">
     <a class="car-card__media" href="../../arenda-avto/kia-k5/" aria-label="Подробнее о Kia K5" tabindex="-1">
-      <img class="is-active" src="../../assets/img/cars/k5-front-quarter.webp" alt="Kia K5 под такси — аренда в Москве, фото 1" loading="lazy" decoding="async" width="1100" height="733">
-      <img src="../../assets/img/cars/k5-2.webp" alt="Kia K5 под такси — аренда в Москве, фото 2" loading="lazy" decoding="async" width="1100" height="733">
-      <img src="../../assets/img/cars/k5-1.webp" alt="Kia K5 под такси — аренда в Москве, фото 3" loading="lazy" decoding="async" width="1100" height="733">
+      <img class="is-active" src="../../assets/img/cars/k5-front-quarter.webp" alt="Kia K5 под такси - аренда в Москве, фото 1" loading="lazy" decoding="async" width="1100" height="733">
+      <img src="../../assets/img/cars/k5-2.webp" alt="Kia K5 под такси - аренда в Москве, фото 2" loading="lazy" decoding="async" width="1100" height="733">
+      <img src="../../assets/img/cars/k5-1.webp" alt="Kia K5 под такси - аренда в Москве, фото 3" loading="lazy" decoding="async" width="1100" height="733">
       <div class="car-card__dots" aria-hidden="true"><i class="is-active"></i><i></i><i></i></div>
       <div class="car-card__tags"><span class="tag">Комфорт+</span></div>
     </a>
@@ -317,9 +320,9 @@
   </article>
 <article class="car-card" id="car-chery-tiggo-8-pro-max" data-car="chery-tiggo-8-pro-max" data-cls="comfort-plus" data-body="crossover" data-fuel="petrol" data-price="4500" data-order="7">
     <a class="car-card__media" href="../../arenda-avto/chery-tiggo-8-pro-max/" aria-label="Подробнее о Chery Tiggo 8 Pro Max" tabindex="-1">
-      <img class="is-active" src="../../assets/img/cars/tiggo8-1.webp" alt="Chery Tiggo 8 Pro Max под такси — аренда в Москве, фото 1" loading="lazy" decoding="async" width="1100" height="733">
-      <img src="../../assets/img/cars/tiggo8-2.webp" alt="Chery Tiggo 8 Pro Max под такси — аренда в Москве, фото 2" loading="lazy" decoding="async" width="1100" height="733">
-      <img src="../../assets/img/cars/tiggo8-3.webp" alt="Chery Tiggo 8 Pro Max под такси — аренда в Москве, фото 3" loading="lazy" decoding="async" width="1100" height="733">
+      <img class="is-active" src="../../assets/img/cars/tiggo8-1.webp" alt="Chery Tiggo 8 Pro Max под такси - аренда в Москве, фото 1" loading="lazy" decoding="async" width="1100" height="733">
+      <img src="../../assets/img/cars/tiggo8-2.webp" alt="Chery Tiggo 8 Pro Max под такси - аренда в Москве, фото 2" loading="lazy" decoding="async" width="1100" height="733">
+      <img src="../../assets/img/cars/tiggo8-3.webp" alt="Chery Tiggo 8 Pro Max под такси - аренда в Москве, фото 3" loading="lazy" decoding="async" width="1100" height="733">
       <div class="car-card__dots" aria-hidden="true"><i class="is-active"></i><i></i><i></i></div>
       <div class="car-card__tags"><span class="tag">Комфорт+</span></div>
     </a>
@@ -339,7 +342,7 @@
           <p class="eyebrow" data-reveal>Вопросы и ответы</p>
           <h2 class="h2" id="faq-title" data-split>Вопросы <span class="tone">о FAW Bestune B70</span></h2>
           <p class="lead" style="margin-top:24px" data-reveal>Не нашли ответ? Позвоните - поддержка работает круглосуточно.</p>
-          <button class="btn" type="button" data-enquiry data-heading="Задать вопрос" data-reveal>Задать вопрос <span class="btn__icon"><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></span></button>
+          <button class="btn" type="button" data-enquiry data-enquiry-question data-heading="Задать вопрос" data-reveal>Задать вопрос <span class="btn__icon"><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg><svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></span></button>
         </div>
         <div class="faq" data-stagger="fade" data-step="60">
           <details>
@@ -360,7 +363,7 @@
           </details>
           <details>
             <summary>Нужно ли вносить залог?<span class="faq__plus" aria-hidden="true"></span></summary>
-            <div class="faq__body"><p>Нет. Автомобиль выдаем без залога. Порядок оплаты аренды указываем в договоре.</p></div>
+            <div class="faq__body"><p>В обычной аренде залог не берем, порядок оплаты указываем в договоре. В выкупе первый платеж и график платежей тоже прописываются в договоре: менеджер рассчитает их для выбранной модели и срока.</p></div>
           </details>
           <details>
             <summary>Что нужно для оформления?<span class="faq__plus" aria-hidden="true"></span></summary>
@@ -369,7 +372,7 @@
         </div>
       </div>
     </div>
-    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Сколько стоит FAW Bestune B70 в сутки?","acceptedAnswer":{"@type":"Answer","text":"Аренда - 2 500 ₽ в сутки."}},{"@type":"Question","name":"Можно ли выкупить FAW Bestune B70?","acceptedAnswer":{"@type":"Answer","text":"Да, для FAW Bestune B70 есть программа выкупа - условия выкупа."}},{"@type":"Question","name":"Какой расход у FAW Bestune B70?","acceptedAnswer":{"@type":"Answer","text":"9,5 л / 100 км. По расходу можно заранее оценить траты на топливо для своего пробега."}},{"@type":"Question","name":"Можно ли посмотреть машину до оформления?","acceptedAnswer":{"@type":"Answer","text":"Да. Оставьте заявку или позвоните - менеджер согласует время встречи в офисе на Загородном шоссе, покажет доступные машины и расскажет об условиях."}},{"@type":"Question","name":"Нужно ли вносить залог?","acceptedAnswer":{"@type":"Answer","text":"Нет. Автомобиль выдаем без залога. Порядок оплаты аренды указываем в договоре."}},{"@type":"Question","name":"Что нужно для оформления?","acceptedAnswer":{"@type":"Answer","text":"Водительское удостоверение, паспорт, сертификат КИС «АРТ», СНИЛС и справка об отсутствии судимости. Иностранным гражданам также нужны регистрация и справки об отсутствии судимости в РФ и в стране гражданства."}}]}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Сколько стоит FAW Bestune B70 в сутки?","acceptedAnswer":{"@type":"Answer","text":"Аренда - 2 500 ₽ в сутки."}},{"@type":"Question","name":"Можно ли выкупить FAW Bestune B70?","acceptedAnswer":{"@type":"Answer","text":"Да, для FAW Bestune B70 есть программа выкупа - условия выкупа."}},{"@type":"Question","name":"Какой расход у FAW Bestune B70?","acceptedAnswer":{"@type":"Answer","text":"9,5 л / 100 км. По расходу можно заранее оценить траты на топливо для своего пробега."}},{"@type":"Question","name":"Можно ли посмотреть машину до оформления?","acceptedAnswer":{"@type":"Answer","text":"Да. Оставьте заявку или позвоните - менеджер согласует время встречи в офисе на Загородном шоссе, покажет доступные машины и расскажет об условиях."}},{"@type":"Question","name":"Нужно ли вносить залог?","acceptedAnswer":{"@type":"Answer","text":"В обычной аренде залог не берем, порядок оплаты указываем в договоре. В выкупе первый платеж и график платежей тоже прописываются в договоре: менеджер рассчитает их для выбранной модели и срока."}},{"@type":"Question","name":"Что нужно для оформления?","acceptedAnswer":{"@type":"Answer","text":"Водительское удостоверение, паспорт, сертификат КИС «АРТ», СНИЛС и справка об отсутствии судимости. Иностранным гражданам также нужны регистрация и справки об отсутствии судимости в РФ и в стране гражданства."}}]}</script>
   </section>
 
   <section class="section section--tight contact-section" id="contacts" aria-labelledby="contacts-title" data-hide-float>
@@ -567,7 +570,7 @@
       <p class="contact-chat__bubble contact-chat__confirmation" data-contact-confirmation role="status" tabindex="-1" hidden>Спасибо! Форма заполнена.</p>
     </div>
     <div class="contact-chat__compose">
-      <p class="contact-chat__note" id="contact-chat-note">Демочат · сообщения и контакты обрабатываются только в этой вкладке.</p>
+      <p class="contact-chat__note" id="contact-chat-note">Менеджер перезвонит на номер, который вы оставите. Срочно - звоните +7 (495) 085-16-16, круглосуточно.</p>
       <form class="contact-chat__form" method="dialog" data-contact-form>
         <label class="sr-only" for="contact-message">Сообщение</label>
         <input id="contact-message" class="input" name="message" type="text" placeholder="Напишите сообщение" maxlength="1500"
@@ -592,6 +595,7 @@
         <label class="field"><span class="field__label">Имя</span><input class="input" name="name" required placeholder="Как к вам обращаться" autocomplete="name"><span class="field__error">Укажите имя</span></label>
 <label class="field"><span class="field__label">Телефон</span><input class="input" type="tel" name="phone" required placeholder="+7 (___) ___-__-__" inputmode="tel" autocomplete="tel"><span class="field__error">Введите номер полностью</span></label>
 
+        <label class="field" data-enquiry-question hidden><span class="field__label">Ваш вопрос</span><textarea class="input" name="message" rows="3" maxlength="1500" placeholder="Например: какие документы нужны для выдачи машины"></textarea></label>
         <div class="form__options" data-enquiry-options>
           <label class="field"><span class="field__label">Автомобиль</span><select class="select" name="model"><option value="">Пока не выбрал - нужна консультация</option></select></label>
         </div>

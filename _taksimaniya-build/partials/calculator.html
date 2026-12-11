@@ -22,17 +22,18 @@
       </div>
       <div class="calc__result" data-reveal style="--d:120">
         <div aria-live="polite">
-          <p class="calc__result-label">Примерная выручка на тарифе «<span data-out="tariff">{{calc_tariff_name}}</span>»</p>
+          <p class="calc__result-label">Примерная выручка до расходов на тарифе «<span data-out="tariff">{{calc_tariff_name}}</span>»</p>
           <p class="calc__period">За неделю</p>
           <p class="calc__sum"><span data-out="week">{{calc_week}}</span> ₽</p>
           <dl class="calc__rows">
             <div class="calc__month"><dt>За месяц</dt><dd><span data-out="month">{{calc_month}}</span> ₽</dd></div>
             <div><dt>За одну смену</dt><dd data-out="shift">{{calc_shift}} ₽</dd></div>
+            {{calc_rate_row}}
           </dl>
         </div>
         <div class="calc__foot">
           <button class="btn" type="button" data-enquiry data-enquiry-short data-calc-cta {{calc_cta_attrs}}><span data-calc-label>{{calc_cta_label}}</span> {{arrow}}</button>
-          <p class="calc__note">Примерная выручка зависит от заказов и времени на линии. Плата за машину и другие расходы считаются отдельно.</p>
+          <p class="calc__note">Выручка зависит от заказов и времени на линии. Плату за машину, топливо или зарядку и комиссию вычтите сами: калькулятор их не учитывает.</p>
         </div>
       </div>
     </div>

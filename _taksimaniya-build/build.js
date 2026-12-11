@@ -59,7 +59,7 @@ function card(car, onHome, format) {
   const dailyPrice = format === "buyout" ? buyPrice : onHome ? regularDailyPrice(car) : car.rent || buyPrice;
   const cardClass = onHome && car.id === featuredHomeId ? "car-card car-card--featured" : "car-card";
   const images = car.img.slice(0, 3);
-  const photos = images.map((src, i) => `<img${i ? "" : ' class="is-active"'} src="${esc(src)}" alt="${name} под такси — ${format === "buyout" ? "выкуп" : "аренда"} в Москве, фото ${i + 1}" loading="lazy" decoding="async" width="1100" height="733">`);
+  const photos = images.map((src, i) => `<img${i ? "" : ' class="is-active"'} src="${esc(src)}" alt="${name} под такси - ${format === "buyout" ? "выкуп" : "аренда"} в Москве, фото ${i + 1}" loading="lazy" decoding="async" width="1100" height="733">`);
   const tags = [`<span class="tag">${cls}</span>`];
   if (car.badge && car.badge !== classes[car.cls].name && car.badge !== "Бизнес-класс") tags.push(`<span class="tag tag--orange">${esc(car.badge)}</span>`);
   // В карточке характеристики идут в два столбца, поэтому запас хода пишем коротко.
@@ -103,11 +103,16 @@ function catalogVars(format, key = "") {
   };
 }
 
+// Короткая подпись программы для нижней плашки: «первая неделя», «на 2 года».
+const planTerm = plan => plan.label.split(" · ").pop().replace(/^Выкуп на /, "на ");
+
 function calcVars(car, format) {
   const key = car ? car.cls : "comfort";
   const tariff = classes[key];
   const plans = car ? forOffer(car, format) : [];
-  const options = plans.map(plan => `<option value="${plan.key}">${esc(plan.label)} · ${money(plan.daily)} ₽/сутки</option>`).join("");
+  const later = plan => plan.laterDaily && plan.laterDaily !== plan.daily ? `, далее ${money(plan.laterDaily)} ₽` : "";
+  const options = plans.filter(plan => plan.key !== "rent-later")
+    .map(plan => `<option value="${plan.key}">${esc(plan.label)} · ${money(plan.daily)} ₽/сутки${later(plan)}</option>`).join("");
   const buttons = Object.entries(classes).map(([id, cl]) => `<button type="button" data-tariff="${id}" aria-pressed="${id === key}">${esc(cl.name)}</button>`).join("");
   return {
     calc_model: car?.id || "", calc_tariff_name: esc(tariff.name),
@@ -118,6 +123,7 @@ function calcVars(car, format) {
       ? `<label class="calc__label" for="calc-plan">Условия для ${esc(car.name)}</label><select class="select" id="calc-plan" data-calc-plan>${options}</select>`
       : `<p class="calc__label" id="calc-tariff">Тариф</p><div class="seg" role="group" aria-labelledby="calc-tariff">${buttons}</div>`,
     calc_cta_attrs: `data-tariff="${key}"${car ? ` data-car="${car.id}" data-format="${plans[0].format}" data-plan="${plans[0].key}"` : ""}`,
+    calc_rate_row: car ? `<div class="calc__rate"><dt>Плата за машину</dt><dd data-out="rate">${money(plans[0].daily)} ₽/сутки${later(plans[0])}</dd></div>` : "",
     calc_cta_label: car ? `Заявка на ${plans[0].format === "rent" ? "аренду" : "выкуп"}` : "Подобрать автомобиль"
   };
 }
@@ -233,7 +239,7 @@ function modelVars(car, format) {
       title: `${verb} ${car.name.replaceAll(" ", "\u00a0")} под такси`, eyebrow: `${parent[0]} · ${tariff.name}`,
       chip: `${plans.length > 1 ? "от " : ""}${money(Math.min(...plans.map(p => p.daily)))} ₽/сутки`
     }), meta: metaFor.model(car, format),
-    ...calcVars(car, format), ...faqVars(faqSets.model(car, format)), model_verb: verb, offer_format: format, model_id: car.id, model_name: name, cur: format, gallery_alt: `${name} под такси — ${format === "buyout" ? "выкуп" : "аренда"} в Москве`,
+    ...calcVars(car, format), ...faqVars(faqSets.model(car, format)), model_verb: verb, offer_format: format, model_id: car.id, model_name: name, cur: format, gallery_alt: `${name} под такси - ${format === "buyout" ? "выкуп" : "аренда"} в Москве`,
     ...modelMedia(car, film), gallery_image: esc(car.img[0]), photo_count: car.img.length,
     hero_rates: heroRates.join(""),
     hero_actions: actions(car, true, format),
@@ -247,7 +253,7 @@ function modelVars(car, format) {
       ${car.rent && car.buyout.length ? `<a class="link-arrow detail__switch" href="${carUrl(car, buyout ? "rent" : "buyout")}">${buyout ? "Посмотреть обычную аренду" : "Посмотреть условия выкупа"} ${icon("arrow")}</a>` : ""}`,
     benefits: [benefit("car", advantage.title, advantage.text), benefit(...practical), benefit("wrench", "Обслуживание в парке", `Плановое обслуживание ${car.name} проходит в сервисе Таксимании. С вопросами по машине можно обратиться в поддержку парка круглосуточно.`)].join(""),
     related: cardsHtml(related, false, format),
-    float_label: `${name} · <b>${money(plans[0].daily)} ₽/сутки</b>`,
+    float_label: `${name} · <b>${money(plans[0].daily)} ₽/сутки</b>${plans.length > 1 ? ` · ${esc(planTerm(plans[0]))}` : ""}`,
     float_cta: `<button class="btn btn--sm" type="button" data-enquiry data-car="${car.id}" data-format="${plans[0].format}">Заявка на ${buyout ? "выкуп" : "аренду"} ${arrow}</button>`
   };
 }
@@ -331,6 +337,10 @@ const defaults = {
   drivers_top_count: drivers.top.length, drivers_count: driverAmounts.length,
   drivers_average: money(Math.round(driverAmounts.reduce((sum, value) => sum + value, 0) / driverAmounts.length / 100) * 100),
   drivers_rest: drivers.others.length ? `Выручка остальных ${drivers.others.length} водителей в примере - от <b>${money(Math.min(...drivers.others))} ₽</b> до <b>${money(Math.max(...drivers.others))} ₽</b>.` : "",
+  // Подписи меню считаются по тем же машинам, которые покажет фильтр каталога аренды.
+  menu_crossover: models(byFormat("rent").filter(car => car.body === "crossover").length),
+  menu_sedan: models(byFormat("rent").filter(car => car.body === "sedan").length),
+  menu_electro: models(byFormat("rent").filter(car => car.fuel === "electro").length),
   arrow, cur: "", rental_count: models(byFormat("rent").length), buyout_count: models(byFormat("buyout").length), float_label: "Аренда от <b>1 600 ₽/сутки</b> · без залога",
   footer_rent_links: footerModelLinks("rent"), footer_buyout_links: footerModelLinks("buyout"),
   requirements_portrait: `<figure class="req__portrait">
@@ -340,7 +350,7 @@ const defaults = {
   lead_text: "Оставьте имя и телефон. Менеджер подберет машину под ваш тариф и договорится о встрече в офисе.",
   eyebrow: "Таксимания", head_extra: "", verification: "", keywords_meta: "", film_variants: "",
   calc_title: 'Сколько можно <span class="tone">заработать за неделю</span>',
-  float_cta: `<button class="btn btn--sm" type="button" data-enquiry data-heading="Аренда автомобиля">Арендовать авто ${arrow}</button>`
+  float_cta: `<button class="btn btn--sm" type="button" data-enquiry data-format="rent" data-heading="Аренда автомобиля">Арендовать авто ${arrow}</button>`
 };
 const pages = new Map();
 // Дата существенного изменения для sitemap: только там, где она хранится в данных (статьи блога).
@@ -551,7 +561,7 @@ add("/", "index", {
   review_cards: reviewCards(reviews.slice(0, 9)),
   reviews_cta: `<a class="btn" href="/otzyvy/">Все отзывы ${arrow}</a>`,
   quiz_classes: Object.entries(classes).map(([key, cl]) => `<label class="quiz-choice"><input type="radio" name="tariff" value="${key}"><span><b>${esc(cl.name)}</b></span></label>`).join(""),
-  float_cta: `<button class="btn btn--sm" type="button" data-enquiry data-enquiry-short data-heading="Заявка на автомобиль">Выбрать автомобиль ${arrow}</button>`
+  float_cta: `<a class="btn btn--sm" href="/arenda-avto/#catalog">Выбрать автомобиль ${arrow}</a>`
 });
 const rentalCover = byFormat("rent").find(car => car.id === "kia-rio") || byFormat("rent")[0];
 add(rentalUrl, "avtopark", {
@@ -585,7 +595,7 @@ for (const [key, tariff] of Object.entries(classes)) {
   add(tariff.url, "tariff", {
     ...catalogVars("rent", key), ...seo(`Аренда авто под такси «${tariff.name}» в Москве | Таксимания`,
       `Аренда автомобилей для работы в тарифе «${tariff.name}» в Москве. В каталоге ${models(list.length)}, от ${money(price)} ₽ в сутки.`, cover.img[0], [["Аренда авто", rentalUrl], [tariff.name, tariff.url]], "website", {
-        title: `Аренда авто под такси — тариф «${tariff.name}»`, eyebrow: models(list.length), chip: `от ${money(price)} ₽/сутки`
+        title: `Аренда авто под такси - тариф «${tariff.name}»`, eyebrow: models(list.length), chip: `от ${money(price)} ₽/сутки`
       }),
     ...modelMedia(cover), cur: "rent", seo_block: seoBlock(tariff.url), ...faqVars(faqSets.tariff(key)), meta: metaFor.tariff(key), tariff_name: esc(tariff.name), tariff_intro: esc(tariff.intro), price_day: money(price), count_models: models(list.length),
     float_label: `${esc(tariff.name)} · <b>от ${money(price)} ₽/сутки</b>`,
@@ -696,7 +706,7 @@ addInfo("/o-kompanii/", {
           <p><strong>Безупречная репутация.</strong> За 13 лет у парка сложилась большая база постоянных водителей, а новые приходят по их рекомендациям. Рейтинг 5,0 и больше 500 отзывов на Яндекс Картах.</p>
           <p><strong>Почему выбирают нас.</strong> Решаем по выдаче за 10 минут и не берем залог. Ставку фиксируем в договоре, дополнительных комиссий за аренду нет. Обслуживаем машины в своем сервисе с быстрой записью на ТО. Офис и сервис - на Загородном шоссе, в 5 минутах от метро и МЦК.</p>
           <ul class="about__points">
-            <li>${icon("clock")}Выдача за 10 минут</li>
+            <li>${icon("clock")}Решение по выдаче за 10 минут</li>
             <li>${icon("shield")}Без залога и комиссий</li>
             <li>${icon("car")}1 000+ машин, ${models(cars.length)}</li>
             <li>${icon("wrench")}Быстрая запись на ТО</li>
@@ -749,7 +759,7 @@ addInfo("/kontakty/", {
   <section class="section section--tight" id="rekvizity" aria-labelledby="rekvizity-title"><div class="container">
     <div class="legal article__body">
       <h2 id="rekvizity-title">Реквизиты</h2>
-      <dl class="requisites">${legal.requisites.map(([label, value]) => `<dt>${esc(label)}</dt><dd>${esc(value)}</dd>`).join("")}</dl>
+      <dl class="requisites">${legal.requisites.map(([label, value]) => `<dt>${esc(label === "E-mail" ? "E-mail для претензий и возврата денег" : label)}</dt><dd>${esc(value)}</dd>`).join("")}</dl>
     </div>
   </div></section>`
 });

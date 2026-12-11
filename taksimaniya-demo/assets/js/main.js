@@ -27,7 +27,8 @@
   addEventListener("scroll", onScroll, { passive: true });
   addEventListener("resize", onScroll);
 
-  const plansFor = window.TAXI_PLANS;
+  const plansFor = car => window.TAXI_PLANS(car).filter(plan => plan.key !== "rent-later");
+  const laterRate = plan => plan.laterDaily && plan.laterDaily !== plan.daily ? `, далее ${money(plan.laterDaily)} ₽` : "";
   const earnings = window.TAXI_EARNINGS;
 
   function bestOffer(tariff, format) {
@@ -230,6 +231,9 @@
     form.elements.schedule.value = enquiryTrigger.dataset.schedule || "";
     form.elements.plan.value = plan?.key || "";
     const cls = CLASSES[form.elements.tariff.value];
+    if (!dlg.dataset.question) $("[data-dialog-text]", dlg).textContent = car && format === "rent"
+      ? "Менеджер перезвонит, проверит, свободна ли эта машина, и согласует время осмотра в офисе."
+      : FUNNEL_TEXT[format];
     const heading = $("[data-title]", dlg);
     const funnelHeading = format === "buyout" ? "Заявка на выкуп" : "Заявка на аренду";
     if (car) heading.textContent = funnelHeading;
@@ -249,7 +253,7 @@
     const name = document.createElement("b");
     name.textContent = car ? car.name : `Тариф «${cls.name}»`;
     const details = document.createElement("span");
-    details.textContent = [car && cls?.name, plan && `${plan.label} · ${money(plan.daily)} ₽/сутки`, form.elements.schedule.value].filter(Boolean).join(" · ");
+    details.textContent = [car && cls?.name, plan && `${plan.label} · ${money(plan.daily)} ₽/сутки${laterRate(plan)}`, form.elements.schedule.value].filter(Boolean).join(" · ");
     box.append(name, details);
     context.append(box);
   }
@@ -262,9 +266,12 @@
     let format = trigger.dataset.format || document.body.dataset.offerFormat || "rent";
     if (car && !plansFor(car).some(plan => plan.format === format)) format = car.rent ? "rent" : "buyout";
     dlg.dataset.funnel = format;
-    $("[data-dialog-text]", dlg).textContent = FUNNEL_TEXT[format];
-    const short = trigger.hasAttribute("data-enquiry-short");
+    const question = trigger.hasAttribute("data-enquiry-question");
+    if (question) dlg.dataset.question = "1"; else delete dlg.dataset.question;
+    $("[data-dialog-text]", dlg).textContent = question ? "Напишите вопрос и оставьте телефон. Менеджер перезвонит и ответит." : FUNNEL_TEXT[format];
+    const short = question || trigger.hasAttribute("data-enquiry-short");
     $("[data-enquiry-options]", dlg).hidden = short;
+    $("[data-enquiry-question]", dlg).hidden = !question;
     $("select[name=model]", dlg).value = "";
     $("input[name=format]", dlg).value = format;
     syncEnquiry();
@@ -336,7 +343,28 @@
   }
 
   /* ---------- Forms (local only) ---------- */
+  // Права принимаем российские, белорусские и киргизские: номер с плюсом и кодом +375, +996 или другой страны не переделываем в +7.
+  const PHONE_GROUPS = { "375": [2, 3, 2, 2], "996": [3, 3, 3] };
+  const isForeignPhone = v => { const d = v.replace(/\D/g, ""); return v.trim().startsWith("+") && Boolean(d) && !/^[78]/.test(d); };
+  function maskForeign(d) {
+    const code = Object.keys(PHONE_GROUPS).find(c => d.startsWith(c));
+    if (!code) return "+" + d.slice(0, 15);
+    let rest = d.slice(code.length), r = "+" + code;
+    PHONE_GROUPS[code].forEach((len, i) => {
+      const part = rest.slice(0, len); rest = rest.slice(len);
+      if (part) r += i === 0 ? ` (${part}${part.length === len ? ")" : ""}` : (i === 1 ? " " : "-") + part;
+    });
+    return r;
+  }
+  function phoneValid(v) {
+    const d = v.replace(/\D/g, "");
+    if (!isForeignPhone(v)) return d.length === 11;
+    const code = Object.keys(PHONE_GROUPS).find(c => d.startsWith(c));
+    return code ? d.length === code.length + PHONE_GROUPS[code].reduce((a, b) => a + b, 0) : d.length >= 10 && d.length <= 15;
+  }
   function maskPhone(v) {
+    if (v.trim() === "+") return "+";
+    if (isForeignPhone(v)) return maskForeign(v.replace(/\D/g, ""));
     let d = v.replace(/\D/g, "");
     if (!d) return "";
     if (d[0] === "8") d = "7" + d.slice(1);
@@ -362,7 +390,7 @@
     $$("[required]:not(:disabled)", form).forEach(el => {
       let ok = true;
       if (el.type === "checkbox") ok = el.checked;
-      else if (el.type === "tel") ok = el.value.replace(/\D/g, "").length === 11;
+      else if (el.type === "tel") ok = phoneValid(el.value);
       else ok = el.value.trim().length >= 2;
       if (ok) el.removeAttribute("aria-invalid");
       else { el.setAttribute("aria-invalid", "true"); firstBad = firstBad || el; }
@@ -417,7 +445,7 @@
     try { first = JSON.parse(sessionStorage.getItem(UTM_KEY)) || {}; } catch (e) {}
     const body = {
       name: el("name"), phone: el("phone"), form: formTitle(form), page: location.pathname, title: document.title,
-      car: el("model"), format: el("format"), tariff: el("tariff"), plan: el("plan"), schedule: el("schedule"),
+      car: el("model"), format: el("format"), tariff: el("tariff"), plan: el("plan"), schedule: el("schedule"), message: el("message"),
       utm: first.utm || {}, referrer: first.referrer || "", website: el("website"), consent: Boolean(form.elements.agree?.checked), ...extra
     };
     try {
@@ -677,9 +705,23 @@
       cta.dataset.format = plan?.format || "rent";
       cta.dataset.schedule = `${days.value} ${plural(+days.value, ["смена", "смены", "смен"])} в неделю по ${hours.value} ч`;
       if (plan) {
+        $('[data-out="rate"]', calc).textContent = `${money(plan.daily)} ₽/сутки${laterRate(plan)}`;
         cta.dataset.plan = plan.key;
         $("[data-calc-label]", cta).textContent = plan.format === "rent" ? "Заявка на аренду" : "Заявка на выкуп";
+        syncPlan(plan);
       }
+    }
+    // Выбранная в калькуляторе программа доходит до всех кнопок заявки на странице и до нижней плашки.
+    function syncPlan(plan) {
+      $$(`[data-enquiry][data-car="${car.id}"]`).forEach(button => {
+        if (button.dataset.format === plan.format) button.dataset.plan = plan.key;
+      });
+      const price = $(".float-cta__price");
+      if (!price) return;
+      const plans = plansFor(car).filter(p => p.format === plan.format);
+      const rate = document.createElement("b");
+      rate.textContent = `${money(plan.daily)} ₽/сутки`;
+      price.replaceChildren(`${car.name} · `, rate, plans.length > 1 || laterRate(plan) ? ` · ${plan.label.split(" · ").pop().replace(/^Выкуп на /, "на ")}` : "");
     }
     buttons.forEach(button => button.addEventListener("click", () => { tariff = button.dataset.tariff; update(); }));
     [days, hours].forEach(input => input.addEventListener("input", update));
@@ -739,10 +781,13 @@
       const total = earnings(tariff, Number(days.value), 10);
       const schedule = `${days.value} ${plural(+days.value, ["смена", "смены", "смен"])} в неделю по 10 ч`;
       $("[data-quiz-name]", result).textContent = car.name;
+      $("[data-quiz-link]", result).href = siteUrl(window.TAXI_MODEL_URL(car, format));
       const summary = $("[data-quiz-summary]", result);
       summary.textContent = `${CLASSES[tariff].name} · ${plan.label}. ${schedule}.`;
       keepTextTail(summary);
-      $("[data-quiz-price]", result).textContent = `${money(plan.daily)} ₽`;
+      const later = document.createElement("small");
+      if (plan.laterDaily && plan.laterDaily !== plan.daily) later.textContent = `со 2-й недели ${money(plan.laterDaily)} ₽`;
+      $("[data-quiz-price]", result).replaceChildren(`${money(plan.daily)} ₽`, later);
       $("[data-quiz-income]", result).textContent = `≈ ${money(total)} ₽`;
       resetForms(result);
       for (const [name, value] of Object.entries({ model: car.id, tariff, format, plan: plan.key, schedule })) {

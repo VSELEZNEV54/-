@@ -9,6 +9,7 @@
       <form class="form" method="dialog" data-demo-form novalidate>
         <input type="hidden" name="format" value="rent"><input type="hidden" name="tariff"><input type="hidden" name="schedule"><input type="hidden" name="plan">
         {{> lead-fields}}
+        <label class="field" data-enquiry-question hidden><span class="field__label">Ваш вопрос</span><textarea class="input" name="message" rows="3" maxlength="1500" placeholder="Например: какие документы нужны для выдачи машины"></textarea></label>
         <div class="form__options" data-enquiry-options>
           <label class="field"><span class="field__label">Автомобиль</span><select class="select" name="model"><option value="">Пока не выбрал - нужна консультация</option></select></label>
         </div>

@@ -16,16 +16,37 @@ const statusIds = new Set(STATUSES.map(s => s.id));
 
 const str = (value, max) => String(value ?? "").replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "").trim().slice(0, max);
 
+// Права принимаем российские, белорусские и киргизские, поэтому номер бывает не только с +7.
+// Номер с плюсом и другим кодом страны сохраняется целиком; для Беларуси и Кыргызстана - с проверкой длины.
+const PHONE_GROUPS = { "375": [2, 3, 2, 2], "996": [3, 3, 3] };
+const phoneCode = digits => Object.keys(PHONE_GROUPS).find(code => digits.startsWith(code));
+
+export function normalizePhone(value) {
+  const raw = String(value ?? "").trim();
+  let digits = raw.replace(/\D/g, "");
+  if (raw.startsWith("+") && digits && !/^[78]/.test(digits)) {
+    const code = phoneCode(digits);
+    if (code) return digits.length === code.length + PHONE_GROUPS[code].reduce((a, b) => a + b, 0) ? digits : "";
+    return digits.length >= 10 && digits.length <= 15 ? digits : "";
+  }
+  if (digits.length === 10) digits = "7" + digits;
+  if (digits.length === 11 && digits[0] === "8") digits = "7" + digits.slice(1);
+  return digits.length === 11 && digits[0] === "7" ? digits : "";
+}
+
 export function formatPhone(digits) {
-  return `+7 (${digits.slice(1, 4)}) ${digits.slice(4, 7)}-${digits.slice(7, 9)}-${digits.slice(9, 11)}`;
+  if (digits.length === 11 && digits[0] === "7") return `+7 (${digits.slice(1, 4)}) ${digits.slice(4, 7)}-${digits.slice(7, 9)}-${digits.slice(9, 11)}`;
+  const code = phoneCode(digits);
+  if (!code) return `+${digits}`;
+  let rest = digits.slice(code.length);
+  const parts = PHONE_GROUPS[code].map(len => { const part = rest.slice(0, len); rest = rest.slice(len); return part; });
+  return `+${code} (${parts[0]}) ${parts[1]}-${parts.slice(2).join("-")}`;
 }
 
 // Прием заявки из публичной формы. Проверяем только то, без чего с заявкой нельзя работать: имя и телефон.
 export function acceptLead(input, { ip, userAgent }) {
-  let digits = String(input.phone || "").replace(/\D/g, "");
-  if (digits.length === 10) digits = "7" + digits;
-  if (digits.length === 11 && digits[0] === "8") digits = "7" + digits.slice(1);
-  if (digits.length !== 11 || digits[0] !== "7") throw new HttpError(400, "Введите номер телефона полностью", { field: "phone" });
+  const digits = normalizePhone(input.phone);
+  if (!digits) throw new HttpError(400, "Введите номер телефона полностью", { field: "phone" });
   const name = str(input.name, 100);
   if (name.length < 2) throw new HttpError(400, "Укажите имя", { field: "name" });
   const utm = {};

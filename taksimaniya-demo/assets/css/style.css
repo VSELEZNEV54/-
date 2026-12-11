@@ -278,7 +278,6 @@ main > .contact-section { padding-bottom: 0; }
 }
 .hero__title > span { display: block; }
 .hero__lead { max-width: 560px; color: #fff; font-size: clamp(16px, 1.4vw, 20px); line-height: 1.35; }
-.tariff-page__actions { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 22px; flex-shrink: 0; }
 .hero__link { display: inline-flex; align-items: center; gap: 7px; border-bottom: 1px solid #ffffff79; padding-block: 7px; font-size: 16px; font-weight: 500; color: #fff; }
 .hero__link:hover { border-color: var(--orange); }
 .hero__numbers { margin-top: clamp(24px, 3.2vw, 48px); }
@@ -1173,7 +1172,6 @@ html.lock, html.lock body { overflow: hidden; }
   display: flex; justify-content: space-between; align-items: end; gap: 18px 25px;
   border-top: 1px solid rgba(255,255,255,.43); padding-top: clamp(16px,2.5vh,30px);
 }
-.hero__offer > .btn { flex-shrink: 0; }
 .model-hero__terms { display: flex; gap: 14px clamp(24px,4.1vw,68px); flex-wrap: wrap; }
 .model-hero__terms dt { color: rgba(255,255,255,.84); font-size: 14px; line-height: 1.25; }
 .model-hero__terms dd { margin-top: 6px; font-size: clamp(25px,2.4vw,38px); letter-spacing: -.035em; font-weight: 550; line-height: 1.1; }
@@ -1181,11 +1179,11 @@ html.lock, html.lock body { overflow: hidden; }
 .model-hero__terms a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .model-hero__terms .icon { font-size: .54em; }
 .model-hero__terms small { font-size: .62em; letter-spacing: -.02em; font-weight: 450; }
-.model-hero__actions { display: flex; flex-wrap: wrap; gap: 8px; }
-.model-hero__actions:has(.btn + .btn) { flex: 0 0 auto; }
-.model-hero__actions:has(.btn + .btn) .btn { min-height: 50px; padding: 6px 6px 6px 18px; gap: 10px; font-size: 15px; }
-.model-hero__actions:has(.btn + .btn) .btn__icon { width: 35px; height: 35px; font-size: 17px; }
-.model-hero__offer:has(.btn + .btn) .model-hero__terms { column-gap: clamp(16px,2vw,34px); }
+/* Кнопка стоит под заголовком и совпадает по размеру с кнопкой первого экрана главной. */
+.model-hero__intro { display: grid; justify-items: start; gap: clamp(22px,3.5vh,38px); }
+.model-hero__actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.model-hero__actions .btn { min-height: 68px; padding: 8px 8px 8px 32px; gap: 20px; font-size: 19px; }
+.model-hero__actions .btn__icon { width: 50px; height: 50px; font-size: 22px; }
 .detail__terms-title { margin-top: 24px; }
 .model-hero__actions .btn--dark { box-shadow: inset 0 0 0 1px rgba(255,255,255,.5); }
 .model-summary { overflow: hidden; border-radius: var(--r-lg); background: #fff; border: 1px solid var(--line); grid-template-columns: minmax(0,1.18fr) minmax(0,1fr); align-items: start; }
@@ -1258,6 +1256,8 @@ html.lock, html.lock body { overflow: hidden; }
 .quiz__amounts div { padding-top: 10px; border-top: 1px solid var(--line); }
 .quiz__amounts dt { font-size: 14px; color: var(--body-secondary); }
 .quiz__amounts dd { font-size: clamp(23px,2vw,32px); font-weight: 550; }
+.quiz__amounts dd small { display: block; margin-top: 4px; font-size: 14px; font-weight: 450; color: var(--body-secondary); }
+.quiz__amounts dd small:empty { display: none; }
 .quiz__contact { margin-top: 20px; border-top: 1px solid var(--line); }
 .quiz__contact-form { margin-top: 18px; }
 .quiz__contact-form .btn { justify-self: start; }
@@ -1270,13 +1270,9 @@ html.lock, html.lock body { overflow: hidden; }
 @media (max-width: 900px) {
   .model-summary { grid-template-columns: 1fr; }
   .model-hero__terms { column-gap: 20px; }
-  .model-hero__actions .btn { min-height: 49px; padding: 6px 6px 6px 18px; gap: 12px; font-size: 15px; }
-  .model-hero__actions .btn__icon { width: 36px; height: 36px; font-size: 17px; }
   .quiz { grid-template-columns: minmax(0, 1fr); min-height: 0; }
   .quiz__panel { padding: 28px; }
   .quiz__photo { aspect-ratio: 15 / 8; }
-  .model-hero__offer:has(.btn + .btn) { display: grid; grid-template-columns: minmax(0,1fr); }
-  .tariff-page__actions { flex-shrink: 1; }
 }
 @media (max-width: 760px) {
   .model-page { padding-top: calc(var(--header-h) + 26px); }
@@ -1293,7 +1289,11 @@ html.lock, html.lock body { overflow: hidden; }
   .model-hero__terms { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px 16px; }
   .model-hero__terms dt { font-size: 12px; }
   .model-hero__terms dd { font-size: clamp(23px,5.25vw,29px); margin-top: 3px; }
-  .model-hero__actions .btn { flex: 1 1 auto; }
+  .model-hero__intro { display: contents; }
+  .model-hero__offer { margin-top: auto; }
+  .model-hero__actions { order: 1; gap: 8px; }
+  .model-hero__actions .btn { flex: 1 1 auto; min-height: 49px; padding: 6px 6px 6px 18px; gap: 12px; font-size: 15px; }
+  .model-hero__actions .btn__icon { width: 36px; height: 36px; font-size: 17px; }
   .header__right { gap: 7px; }
   .header__bar { gap: 8px; }
   .header__cta { padding: 0 15px; gap: 5px; min-height: 42px; }
@@ -1309,8 +1309,6 @@ html.lock, html.lock body { overflow: hidden; }
   .hero__lead { font-size: 15px; }
   .home-hero .btn { min-height: 48px; padding: 5px 5px 5px 16px; gap: 9px; font-size: 15px; }
   .home-hero .btn__icon { width: 36px; height: 36px; font-size: 17px; }
-  .hero__offer .btn { min-height: 48px; padding: 6px 6px 6px 17px; gap: 8px; font-size: 15px; }
-  .hero__offer .btn__icon { width: 35px; height: 35px; font-size: 16px; }
   .hero__link { font-size: 14px; }
   .hero__facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
   .hero__facts li { padding: 9px 12px; border-radius: var(--r-sm); }
@@ -1354,11 +1352,6 @@ html.lock, html.lock body { overflow: hidden; }
   .tariff-offer p { line-height: 1.25; }
   .tariff-page__terms b { font-size: 21px; }
   .tariff-page__terms small, .tariff-page__terms span { font-size: 13px; }
-  .tariff-page__actions { flex: 0 0 auto; flex-direction: column; align-items: start; gap: 3px; }
-  .tariff-page__actions .btn { min-height: 38px; padding: 4px 5px 4px 13px; font-size: 13px; }
-  .tariff-page__actions .btn__icon { width: 29px; height: 29px; }
-  .tariff-page__actions .hero__link { padding-block: 3px; font-size: 13px; }
-  .model-hero__offer:has(.btn + .btn) { display: flex; flex-wrap: wrap; }
   .model-hero__content { padding-block: 12px; gap: 14px; }
   .model-hero .crumbs { font-size: 12px; margin-bottom: 9px; }
   .model-hero .model-title { font-size: clamp(29px,8vh,40px); max-width: 28ch; }
@@ -1366,8 +1359,9 @@ html.lock, html.lock body { overflow: hidden; }
   .model-hero__terms { display: flex; gap: 8px 16px; }
   .model-hero__terms dt { font-size: 11px; }
   .model-hero__terms dd { font-size: 20px; margin-top: 2px; }
+  .model-hero__intro { gap: 10px; }
   .model-hero__actions .btn { min-height: 42px; padding: 5px 5px 5px 13px; gap: 8px; font-size: 14px; }
-  .model-hero__actions .btn__icon { width: 32px; height: 32px; }
+  .model-hero__actions .btn__icon { width: 32px; height: 32px; font-size: 16px; }
 }
 @media (max-width: 380px) {
   .header__bar, .header__right { gap: 6px; }

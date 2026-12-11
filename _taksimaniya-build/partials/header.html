@@ -21,9 +21,9 @@
             <div class="mega__col">
               <p class="mega__title">Подборки</p>
               <a class="mega__link" href="/vykup-avto/">Выкуп авто <small>{{buyout_count}}</small></a>
-              <a class="mega__link" href="/arenda-avto/?body=crossover">Кроссоверы <small>4 модели</small></a>
-              <a class="mega__link" href="/arenda-avto/?body=sedan">Седаны <small>7 моделей</small></a>
-              <a class="mega__link" href="/arenda-avto/?fuel=electro">Электромобили <small>1 модель</small></a>
+              <a class="mega__link" href="/arenda-avto/?body=crossover">Кроссоверы <small>{{menu_crossover}}</small></a>
+              <a class="mega__link" href="/arenda-avto/?body=sedan">Седаны <small>{{menu_sedan}}</small></a>
+              <a class="mega__link" href="/arenda-avto/?fuel=electro">Электромобили <small>{{menu_electro}}</small></a>
             </div>
             <a class="mega__promo" href="/arenda-avto/">
               <img src="assets/img/cars/tiggo8-1.webp" alt="" loading="lazy" width="1005" height="670">
@@ -40,7 +40,7 @@
       </nav>
       <div class="header__right">
         <div class="header__phone"><a href="tel:+74950851616">+7 (495) 085-16-16</a><span>Работаем&nbsp;круглосуточно</span></div>
-        <button class="btn btn--sm header__cta" type="button" data-enquiry data-enquiry-short data-heading="Аренда автомобиля"><span class="header__cta-long">Арендовать авто</span><span class="header__cta-short">Арендовать</span> {{i:arrow-ur}}</button>
+        <button class="btn btn--sm header__cta" type="button" data-enquiry data-enquiry-short data-format="rent" data-heading="Аренда автомобиля"><span class="header__cta-long">Арендовать авто</span><span class="header__cta-short">Арендовать</span> {{i:arrow-ur}}</button>
         <button class="icon-btn burger" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Открыть меню">{{i:menu}}</button>
       </div>
     </div>
@@ -70,6 +70,6 @@
   <div class="mobile-menu__foot">
     <a class="phone-big" href="tel:+74950851616">+7 (495) 085-16-16</a>
     <span class="text-muted">Работаем круглосуточно · Загородное шоссе, 1к2с10</span>
-    <button class="btn btn--block" type="button" data-enquiry data-enquiry-short data-heading="Аренда автомобиля">Арендовать авто {{arrow}}</button>
+    <button class="btn btn--block" type="button" data-enquiry data-enquiry-short data-format="rent" data-heading="Аренда автомобиля">Арендовать авто {{arrow}}</button>
   </div>
 </div>

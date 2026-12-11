@@ -4,7 +4,7 @@
       <div class="quiz__panel">
         <div class="quiz__intro" data-quiz-intro>
           <h2 class="h2" id="quiz-title">Подберем автомобиль под ваш график</h2>
-          <p>Ответьте на три вопроса. Покажем подходящую машину, ставку и примерную выручку за неделю.</p>
+          <p>Ответьте на три вопроса. Покажем самую доступную машину выбранного тарифа, ее ставку и примерную выручку за неделю по вашему графику.</p>
           <button class="btn btn--light" type="button" data-quiz-start hidden>Начать подбор {{arrow}}</button>
           <noscript><a class="btn btn--light" href="/arenda-avto/">Открыть автопарк {{arrow}}</a></noscript>
         </div>
@@ -32,9 +32,10 @@
           </div>
         </form>
         <div class="quiz__result" data-quiz-result hidden>
-          <p class="quiz__kicker">Вам подходит</p>
+          <p class="quiz__kicker">Самая доступная в тарифе</p>
           <h3 class="h3" data-quiz-name tabindex="-1"></h3>
           <p data-quiz-summary></p>
+          <a class="link-arrow quiz__model-link" href="/arenda-avto/" data-quiz-link>Посмотреть модель {{i:arrow}}</a>
           <dl class="quiz__amounts">
             <div><dt>Платеж в сутки</dt><dd data-quiz-price></dd></div>
             <div><dt>Выручка за неделю</dt><dd data-quiz-income></dd></div>

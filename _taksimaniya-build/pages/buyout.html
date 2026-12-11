@@ -10,13 +10,15 @@
   <section class="model-hero fleet-hero" aria-labelledby="page-title">
     {{> film-media}}
     <div class="container model-hero__content">
-      <div>
-        {{breadcrumbs}}
-        <h1 class="model-title" id="page-title">Выкуп авто <span class="accent">под такси</span> <span>в Москве</span></h1>
+      <div class="model-hero__intro">
+        <div>
+          {{breadcrumbs}}
+          <h1 class="model-title" id="page-title">Выкуп авто <span class="accent">под такси</span> <span>в Москве</span></h1>
+        </div>
+        <div class="model-hero__actions"><button class="btn" type="button" data-enquiry data-format="buyout">Выкупить авто {{arrow}}</button></div>
       </div>
       <div class="model-hero__offer hero__offer">
         <p class="hero__lead">{{buyout_count}} в аренду с правом выкупа. Платеж от {{start_buyout}} ₽ в сутки. На страницах моделей - доступные сроки и ставки.</p>
-        <a class="btn" href="#catalog">Смотреть машины {{arrow}}</a>
       </div>
     </div>
   </section>
