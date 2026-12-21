@@ -480,11 +480,13 @@
     note.textContent = "Не удалось отправить заявку. Проверьте интернет и попробуйте еще раз или позвоните: +7 (495) 085-16-16.";
   }
 
-  function markSent(box) {
+  // На стенде без сервера честно говорим, что заявка никуда не ушла.
+  const DEMO_NOTE = "Это демонстрационная копия сайта, отсюда заявки не уходят менеджеру. Позвоните: +7 (495) 085-16-16.";
+  function markDemo(box) {
     const title = $("[data-success-title]", box);
     const text = $("[data-success] p", box);
-    if (title) title.textContent = "Заявка отправлена";
-    if (text) text.textContent = "Менеджер перезвонит вам в ближайшее время, обычно в течение 10 минут.";
+    if (title) title.textContent = "Заявка не отправлена";
+    if (text) text.textContent = DEMO_NOTE;
   }
 
   document.addEventListener("submit", async e => {
@@ -504,7 +506,7 @@
     button.removeAttribute("aria-busy");
     showLeadError(form, result === "error");
     if (result === "error") return;
-    if (result === "sent" && box) markSent(box);
+    if (result === "demo" && box) markDemo(box);
     form.reset();
     if (ok) {
       form.hidden = true; ok.hidden = false;
@@ -994,7 +996,7 @@
       delete details.dataset.sending;
       showLeadError(details, result === "error");
       if (result === "error") return;
-      if (result === "sent") confirmation.textContent = "Спасибо! Менеджер свяжется с вами в ближайшее время.";
+      if (result === "demo") confirmation.textContent = DEMO_NOTE;
       detailsSubmitted = true;
       details.reset();
       details.hidden = true;

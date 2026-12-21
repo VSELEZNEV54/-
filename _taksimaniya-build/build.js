@@ -308,35 +308,8 @@ function faqVars(set) {
     })
   };
 }
-const drivers = require("./drivers.json");
-const driverAmounts = [...drivers.top.map(d => d.amount), ...drivers.others];
-function driverRows() {
-  const max = Math.max(...driverAmounts);
-  return drivers.top.map((driver, index) => {
-    const car = cars.find(item => item.id === driver.car);
-    if (!car) throw new Error(`drivers.json: неизвестная машина ${driver.car}`);
-    const url = carUrl(car, car.rent ? "rent" : "buyout");
-    const [photo, photoWidth, photoHeight] = driver.avatar
-      ? [driver.avatar, 192, 192]
-      : [car.img[0], 1100, 733];
-    const badge = driver.new
-      ? `<span class="lb__badge lb__badge--new">Новичок</span>`
-      : driver.growth ? `<span class="lb__badge"><span class="sr-only">рост к прошлому месяцу </span>+${money(driver.growth)} ₽</span>` : "";
-    return `<li class="lb__row" style="--r:${(driver.amount / max).toFixed(3)}">
-      <span class="lb__rank" aria-label="${index + 1} место">${String(index + 1).padStart(2, "0")}</span>
-      <img class="lb__photo" src="${esc(photo)}" alt="" width="${photoWidth}" height="${photoHeight}" loading="lazy" decoding="async">
-      <div class="lb__info"><p class="lb__name">${esc(driver.name)}</p><p class="lb__car"><a href="${url}">${esc(car.name)}</a> · ${esc(classes[car.cls].name)}</p></div>
-      <div class="lb__value"><p class="lb__sum">${money(driver.amount)} ₽</p>${badge}</div>
-      <span class="lb__track" aria-hidden="true"><span></span></span>
-    </li>`;
-  }).join("");
-}
 const defaults = {
   ...faqVars(faqSets.general),
-  drivers_period: esc(drivers.period), drivers_rows: driverRows(),
-  drivers_top_count: drivers.top.length, drivers_count: driverAmounts.length,
-  drivers_average: money(Math.round(driverAmounts.reduce((sum, value) => sum + value, 0) / driverAmounts.length / 100) * 100),
-  drivers_rest: drivers.others.length ? `Выручка остальных ${drivers.others.length} водителей в примере - от <b>${money(Math.min(...drivers.others))} ₽</b> до <b>${money(Math.max(...drivers.others))} ₽</b>.` : "",
   // Подписи меню считаются по тем же машинам, которые покажет фильтр каталога аренды.
   menu_crossover: models(byFormat("rent").filter(car => car.body === "crossover").length),
   menu_sedan: models(byFormat("rent").filter(car => car.body === "sedan").length),
@@ -669,7 +642,6 @@ addInfo(earningsUrl, {
   faq: faqSets.earnings,
   cta: `<a class="btn" href="#calc">Рассчитать доход ${arrow}</a><a class="btn btn--outline" href="${rentalUrl}">Каталог машин ${arrow}</a>`,
   content: `{{> calculator}}
-  {{> drivers}}
   <section class="section" id="rates" aria-labelledby="rates-title"><div class="container">
     <div class="sec-head"><h2 class="h2" id="rates-title">Ставки <span class="tone">аренды</span></h2><a class="link-arrow" href="${buyoutUrl}">Платежи по выкупу ${icon("arrow")}</a></div>
     <div class="compare compare--rates"><table aria-label="Таблица ставок аренды"><thead><tr><th scope="col">Модель</th><th scope="col">Класс</th><th scope="col">Аренда</th></tr></thead><tbody>${costRows}</tbody></table></div>
@@ -704,13 +676,13 @@ addInfo("/o-kompanii/", {
         <div class="about__text" data-reveal>
           <p><strong>«Таксимания» - таксопарк в Москве с опытом 13 лет и официальный партнер Яндекс Go Такси.</strong> В автопарке больше 1 000 машин: ${models(cars.length)} ${brandsLabel(fleetBrands.length)} - ${fleetBrands.join(", ")} - в четырех классах от Эконома до Бизнеса, есть электромобиль и новые машины 2025 года. ${models(byFormat("rent").length)} доступны в аренду, ${byFormat("buyout").length} - с правом выкупа.</p>
           <p><strong>Безупречная репутация.</strong> За 13 лет у парка сложилась большая база постоянных водителей, а новые приходят по их рекомендациям. Рейтинг 5,0 и больше 500 отзывов на Яндекс Картах.</p>
-          <p><strong>Почему выбирают нас.</strong> Решаем по выдаче за 10 минут и не берем залог. Ставку фиксируем в договоре, дополнительных комиссий за аренду нет. Обслуживаем машины в своем сервисе с быстрой записью на ТО. Офис и сервис - на Загородном шоссе, в 5 минутах от метро и МЦК.</p>
+          <p><strong>Почему выбирают нас.</strong> Решаем по выдаче за 10 минут и не берем залог. Ставку фиксируем в договоре, дополнительных комиссий за аренду нет. Обслуживаем машины в своем сервисе с быстрой записью на ТО. Офис и сервис - на Загородном шоссе, в 20 минутах пешком от метро «Тульская» и МЦК «Крымская».</p>
           <ul class="about__points">
             <li>${icon("clock")}Решение по выдаче за 10 минут</li>
             <li>${icon("shield")}Без залога и комиссий</li>
             <li>${icon("car")}1 000+ машин, ${models(cars.length)}</li>
             <li>${icon("wrench")}Быстрая запись на ТО</li>
-            <li>${icon("pin")}5 минут от метро и МЦК</li>
+            <li>${icon("pin")}20 минут пешком от м. «Тульская» и МЦК «Крымская»</li>
             <li>${icon("wallet")}Вывод денег 24/7</li>
           </ul>
         </div>
@@ -752,7 +724,7 @@ addInfo(blogUrl, {
 addInfo("/kontakty/", {
   nav: "contacts", name: "Контакты и выдача автомобилей", faq: faqSets.contacts,
   title: "Контакты таксопарка «Таксимания» в Москве - адрес офиса выдачи и телефон",
-  description: "Офис выдачи автомобилей «Таксимании»: Москва, Загородное шоссе, 1, корп. 2, стр. 10, 5 минут от метро и МЦК. Телефон +7 (495) 085-16-16, круглосуточно.",
+  description: "Офис выдачи автомобилей «Таксимании»: Москва, Загородное шоссе, 1, корп. 2, стр. 10, 20 минут пешком от метро «Тульская» и МЦК «Крымская». Телефон +7 (495) 085-16-16, круглосуточно.",
   intro: "Офис «Таксимании» в Москве, адрес выдачи и способы связаться с парком перед визитом.",
   vars: { head_extra: organizationScript + legalStyles },
   content: `{{> contact-cards}}
