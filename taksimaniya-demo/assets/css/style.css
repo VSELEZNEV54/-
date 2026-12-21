@@ -632,7 +632,7 @@ button[aria-busy="true"] { opacity: .7; cursor: progress; }
 .footer .logo__sub { color: var(--on-dark-muted); }
 .footer .logo img { width: 86px; height: 136px; }
 .footer__contact { font-size: 17px; font-weight: 530; line-height: 1.35; overflow-wrap: anywhere; }
-.footer__contact + .footer__contact { display: block; margin-top: 8px; }
+.footer__offices p + h3 { margin-top: 22px; }
 .footer__top p { font-size: 14px; color: var(--on-dark-muted); margin-top: 5px; }
 .footer__top p .icon { display: inline; vertical-align: middle; font-size: 13px; }
 .footer__map-link {
