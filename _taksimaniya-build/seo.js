@@ -29,6 +29,11 @@ const company = {
   email: "maniatax@yandex.ru",
   address: { streetAddress: "Загородное шоссе, 1, корп. 2, стр. 10", addressLocality: "Москва", addressCountry: "RU" },
   geo: { latitude: 55.697884, longitude: 37.614931 },
+  // Оба офиса парка. Второй адрес дал клиент, точка взята с Яндекс Карт.
+  offices: [
+    { name: "Офис выдачи на Загородном шоссе", streetAddress: "Загородное шоссе, 1, корп. 2, стр. 10", latitude: 55.697884, longitude: 37.614931 },
+    { name: "Офис на Салтыковской улице", streetAddress: "Салтыковская улица, 5, корп. 2", latitude: 55.732692, longitude: 37.859543 }
+  ],
   sameAs: ["https://yandex.ru/maps/org/taksimaniya/178258624214/", "https://t.me/taxinazagorodnom"]
 };
 

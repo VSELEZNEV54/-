@@ -1,6 +1,6 @@
 <section class="section section--tight contact-section" id="contacts" aria-labelledby="contact-cards-title" data-hide-float>
   <div class="container">
-    <h2 class="sr-only" id="contact-cards-title">Способы связи и адрес</h2>
+    <h2 class="sr-only" id="contact-cards-title">Способы связи и адреса</h2>
     <ul class="contact-cards" data-stagger="fade" data-step="60">
       <li class="contact-card contact-card--accent">
         <span class="contact-card__ico" aria-hidden="true">{{i:phone}}</span>
@@ -23,16 +23,23 @@
         <p class="contact-card__note">Документы и уведомления о сдаче автомобиля</p>
         <a class="btn btn--sm" href="mailto:maniatax@yandex.ru">Написать письмо {{arrow}}</a>
       </li>
-      <li class="contact-card">
+      <li class="contact-card contact-card--office">
         <span class="contact-card__ico" aria-hidden="true">{{i:pin}}</span>
         <p class="contact-card__label">Офис выдачи</p>
         <p class="contact-card__value">Москва, Загородное шоссе, 1, корп. 2, стр. 10</p>
         <p class="contact-card__note">20 минут пешком от метро «Тульская» и МЦК «Крымская»</p>
         <a class="btn btn--sm" href="https://yandex.ru/maps/?rtext=~55.697884%2C37.614931&amp;rtt=auto" target="_blank" rel="noopener">Построить маршрут <span class="btn__icon">{{i:arrow-ur}}{{i:arrow-ur}}</span></a>
       </li>
+      <li class="contact-card contact-card--office">
+        <span class="contact-card__ico" aria-hidden="true">{{i:pin}}</span>
+        <p class="contact-card__label">Второй офис</p>
+        <p class="contact-card__value">Москва, Салтыковская улица, 5, корп. 2</p>
+        <p class="contact-card__note">22 минуты пешком от метро «Новокосино»</p>
+        <a class="btn btn--sm" href="https://yandex.ru/maps/?rtext=~55.732692%2C37.859543&amp;rtt=auto" target="_blank" rel="noopener">Построить маршрут <span class="btn__icon">{{i:arrow-ur}}{{i:arrow-ur}}</span></a>
+      </li>
     </ul>
     <div class="contacts-map">
-      <iframe src="https://yandex.ru/map-widget/v1/?z=15&amp;ol=biz&amp;oid=178258624214" title="Офис Таксимании на Яндекс Картах" loading="lazy" allowfullscreen></iframe>
+      <iframe data-offices="37.614931,55.697884~37.859543,55.732692" title="Офисы Таксимании на Яндекс Картах" loading="lazy" allowfullscreen></iframe>
     </div>
   </div>
 </section>

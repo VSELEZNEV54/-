@@ -618,6 +618,7 @@ button[aria-busy="true"] { opacity: .7; cursor: progress; }
 .contacts__item { display: grid; gap: 2px; min-width: 0; font-size: clamp(16px, 1.3vw, 19px); font-weight: 550; line-height: 1.25; overflow-wrap: anywhere; }
 .contacts__item small { font-size: 13px; color: var(--body-secondary); font-weight: 400; }
 .contacts__item a:hover { color: var(--orange); }
+.contacts__route { justify-self: start; margin-top: 6px; font-size: 14px; gap: 6px; }
 .contacts__actions { padding-top: 16px; display: grid; gap: 8px; }
 .contacts__actions .btn { min-height: 47px; padding: 5px 5px 5px 16px; font-size: 14px; gap: 6px; }
 .contacts__actions .btn__icon { width: 35px; height: 35px; font-size: 16px; }
@@ -631,6 +632,7 @@ button[aria-busy="true"] { opacity: .7; cursor: progress; }
 .footer .logo__sub { color: var(--on-dark-muted); }
 .footer .logo img { width: 86px; height: 136px; }
 .footer__contact { font-size: 17px; font-weight: 530; line-height: 1.35; overflow-wrap: anywhere; }
+.footer__contact + .footer__contact { display: block; margin-top: 8px; }
 .footer__top p { font-size: 14px; color: var(--on-dark-muted); margin-top: 5px; }
 .footer__top p .icon { display: inline; vertical-align: middle; font-size: 13px; }
 .footer__map-link {
@@ -1489,7 +1491,10 @@ html.lock, html.lock body { overflow: hidden; }
 }
 
 /* ---------- Карточки связи на странице контактов ---------- */
-.contact-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(10px, 1vw, 16px); }
+/* Три способа связи в первом ряду, два офиса во втором. */
+.contact-cards { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(10px, 1vw, 16px); }
+.contact-cards > .contact-card { grid-column: span 2; }
+.contact-cards > .contact-card--office { grid-column: span 3; }
 .contact-card { display: flex; flex-direction: column; min-width: 0; min-height: 300px; padding: clamp(20px, 2vw, 30px); border-radius: var(--r-lg); background: #fff; }
 .contact-card__ico { width: 52px; height: 52px; display: grid; place-items: center; border-radius: 50%; background: var(--bg-2); color: var(--orange); font-size: 23px; }
 .contact-card__label { margin-top: auto; padding-top: 28px; font-size: 14px; color: var(--body-secondary); }
@@ -1596,6 +1601,8 @@ main > .article-section { padding-top: 16px; }
 
 @media (max-width: 1140px) {
   .contact-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .contact-cards > .contact-card, .contact-cards > .contact-card--office { grid-column: auto; }
+  .contact-cards > .contact-card--accent { grid-column: 1 / -1; }
   .about { grid-template-columns: 1fr; }
   .post-hero__card { grid-template-columns: minmax(0, 1fr); }
   .post-hero__text { padding: clamp(10px, 2vw, 20px) clamp(8px, 1.6vw, 16px) 0; }

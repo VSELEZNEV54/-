@@ -10,6 +10,35 @@
   const siteUrl = path => new URL(path.replace(/^\//, ""), siteRoot).href;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const CARS = window.TAXI_CARS || [];
+
+  // Карта офисов. Центр и масштаб считаются по размеру карты, чтобы обе метки попали в видимую часть
+  // и на широком экране не ушли под карточку контактов. Адрес карты задается, когда она подходит к экрану.
+  const officeMaps = $$("iframe[data-offices]");
+  if (officeMaps.length && "IntersectionObserver" in window) {
+    const mercator = lat => Math.log(Math.tan(Math.PI / 4 + lat * Math.PI / 360)) / (2 * Math.PI);
+    const showMap = frame => {
+      const points = frame.dataset.offices.split("~").map(point => point.split(",").map(Number));
+      const lons = points.map(([lon]) => lon), lats = points.map(([, lat]) => lat);
+      const box = frame.getBoundingClientRect();
+      const card = getComputedStyle(frame).position === "absolute" && $(".contacts__card", frame.parentElement);
+      const covered = card ? Math.min(box.width / 2, Math.max(0, card.getBoundingClientRect().right - box.left)) : 0;
+      const spanX = (Math.max(...lons) - Math.min(...lons)) / 360;
+      const spanY = mercator(Math.max(...lats)) - mercator(Math.min(...lats));
+      // Запас по краям: сами метки, кнопки масштаба справа и рекламная полоса виджета снизу.
+      const fits = zoom => 256 * 2 ** zoom * spanX <= box.width - covered - 160 && 256 * 2 ** zoom * spanY <= box.height - 240;
+      let zoom = 9;
+      while (zoom < 14 && fits(zoom + 1)) zoom += 1;
+      const lon = (Math.max(...lons) + Math.min(...lons)) / 2 - covered / 2 / (256 * 2 ** zoom) * 360;
+      const lat = (Math.max(...lats) + Math.min(...lats)) / 2;
+      frame.src = `https://yandex.ru/map-widget/v1/?ll=${lon.toFixed(6)},${lat.toFixed(6)}&z=${zoom}&pt=${frame.dataset.offices}`;
+    };
+    const watcher = new IntersectionObserver(entries => entries.forEach(({ isIntersecting, target }) => {
+      if (!isIntersecting) return;
+      watcher.unobserve(target);
+      showMap(target);
+    }), { rootMargin: "800px 0px" });
+    officeMaps.forEach(frame => watcher.observe(frame));
+  }
   const CLASSES = window.TAXI_CLASSES || {};
   const byId = id => CARS.find(c => c.id === id);
   const money = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, " ");

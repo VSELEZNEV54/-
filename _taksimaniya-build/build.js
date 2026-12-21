@@ -440,6 +440,11 @@ const organizationLd = {
   telephone: company.telephone, email: company.email,
   address: { "@type": "PostalAddress", ...company.address },
   geo: { "@type": "GeoCoordinates", ...company.geo },
+  location: company.offices.map(({ name, streetAddress, latitude, longitude }) => ({
+    "@type": "Place", name,
+    address: { "@type": "PostalAddress", streetAddress, addressLocality: "Москва", addressCountry: "RU" },
+    geo: { "@type": "GeoCoordinates", latitude, longitude }
+  })),
   areaServed: { "@type": "City", name: "Москва" },
   contactPoint: {
     "@type": "ContactPoint", contactType: "customer support", telephone: company.telephone, availableLanguage: "ru",
@@ -723,9 +728,9 @@ addInfo(blogUrl, {
 
 addInfo("/kontakty/", {
   nav: "contacts", name: "Контакты и выдача автомобилей", faq: faqSets.contacts,
-  title: "Контакты таксопарка «Таксимания» в Москве - адрес офиса выдачи и телефон",
-  description: "Офис выдачи автомобилей «Таксимании»: Москва, Загородное шоссе, 1, корп. 2, стр. 10, 20 минут пешком от метро «Тульская» и МЦК «Крымская». Телефон +7 (495) 085-16-16, круглосуточно.",
-  intro: "Офис «Таксимании» в Москве, адрес выдачи и способы связаться с парком перед визитом.",
+  title: "Контакты таксопарка «Таксимания» в Москве - адреса офисов и телефон",
+  description: "Офисы «Таксимании» в Москве: Загородное шоссе, 1, корп. 2, стр. 10 и Салтыковская улица, 5, корп. 2. Телефон +7 (495) 085-16-16, работаем круглосуточно.",
+  intro: "Офисы «Таксимании» в Москве, адреса и способы связаться с парком перед визитом.",
   vars: { head_extra: organizationScript + legalStyles },
   content: `{{> contact-cards}}
   <section class="section section--tight" id="rekvizity" aria-labelledby="rekvizity-title"><div class="container">
