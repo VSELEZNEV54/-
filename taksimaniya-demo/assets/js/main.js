@@ -873,6 +873,22 @@
     onScroll();
   }
 
+  /* ---------- Cookie ----------
+     Ответ хранится в этом браузере. Отказ читает и код счетчика в <head>: при нем Метрика не загружается. */
+  const cookieNote = $("[data-cookie-note]");
+  if (cookieNote && !/\/(site-)?preview\//.test(location.pathname)) {
+    let choice = null;
+    try { choice = localStorage.getItem("tm-cookie"); } catch (e) {}
+    cookieNote.hidden = Boolean(choice);
+    cookieNote.addEventListener("click", event => {
+      const button = event.target.closest("[data-cookie-choice]");
+      if (!button) return;
+      try { localStorage.setItem("tm-cookie", button.dataset.cookieChoice); } catch (e) {}
+      if (button.dataset.cookieChoice === "no") window.tmMetrikaOff?.();
+      cookieNote.hidden = true;
+    });
+  }
+
   /* ---------- Contact widget ---------- */
   const contact = $("#contact-widget");
   const contactLauncher = $("[data-contact-launcher]");

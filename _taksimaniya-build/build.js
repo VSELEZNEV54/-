@@ -311,12 +311,13 @@ function faqVars(set) {
 }
 // Счетчик Яндекс Метрики. Работает только на основном домене: тестовый адрес отдает те же файлы,
 // а предпросмотр в панели открывает страницы внутри ее закрытого адреса, и он не должен уходить в отчеты.
+// После отказа в уведомлении о cookie (tm-cookie=no) счетчик не загружается, tmMetrikaOff выключает уже запущенный и удаляет его cookie.
 function metrikaScript() {
   if (!publishUrl) return "";
   const id = seoConfig.yandex.metrika;
   return `
 <!-- Yandex.Metrika counter -->
-<script>if(location.hostname===${JSON.stringify(site.hostname)}&&!/\\/(site-)?preview\\//.test(location.pathname)){(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();k=e.createElement(t);a=e.getElementsByTagName(t)[0];k.async=1;k.src=r;a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym(${id},"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});window.tmGoal=function(goal){ym(${id},"reachGoal",goal)}}</script>
+<script>(function(){try{if(localStorage.getItem("tm-cookie")==="no")return}catch(e){}if(location.hostname!==${JSON.stringify(site.hostname)}||/\\/(site-)?preview\\//.test(location.pathname))return;(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();k=e.createElement(t);a=e.getElementsByTagName(t)[0];k.async=1;k.src=r;a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym(${id},"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});window.tmGoal=function(goal){ym(${id},"reachGoal",goal)};window.tmMetrikaOff=function(){ym(${id},"destruct");window.tmGoal=null;document.cookie.split("; ").forEach(function(c){var n=c.split("=")[0];if(n.indexOf("_ym")===0)["","; domain=."+location.hostname].forEach(function(d){document.cookie=n+"=; path=/; max-age=0"+d})})}})()</script>
 <noscript><img src="https://mc.yandex.ru/watch/${id}" style="position:absolute;left:-9999px" alt=""></noscript>
 <!-- /Yandex.Metrika counter -->`;
 }
