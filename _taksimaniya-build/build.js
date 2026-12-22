@@ -309,6 +309,18 @@ function faqVars(set) {
     })
   };
 }
+// Счетчик Яндекс Метрики. Работает только на основном домене: тестовый адрес отдает те же файлы,
+// а предпросмотр в панели открывает страницы внутри ее закрытого адреса, и он не должен уходить в отчеты.
+function metrikaScript() {
+  if (!publishUrl) return "";
+  const id = seoConfig.yandex.metrika;
+  return `
+<!-- Yandex.Metrika counter -->
+<script>if(location.hostname===${JSON.stringify(site.hostname)}&&!/\\/(site-)?preview\\//.test(location.pathname)){(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();k=e.createElement(t);a=e.getElementsByTagName(t)[0];k.async=1;k.src=r;a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym(${id},"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});window.tmGoal=function(goal){ym(${id},"reachGoal",goal)}}</script>
+<noscript><img src="https://mc.yandex.ru/watch/${id}" style="position:absolute;left:-9999px" alt=""></noscript>
+<!-- /Yandex.Metrika counter -->`;
+}
+
 const defaults = {
   ...faqVars(faqSets.general),
   // Подписи меню считаются по тем же машинам, которые покажет фильтр каталога аренды.
@@ -322,7 +334,7 @@ const defaults = {
   </figure>`,
   lead_title: "Решение по выдаче авто за 10 минут",
   lead_text: "Оставьте имя и телефон. Менеджер подберет машину под ваш тариф и договорится о встрече в офисе.",
-  eyebrow: "Таксимания", head_extra: "", verification: "", keywords_meta: "", film_variants: "",
+  eyebrow: "Таксимания", head_extra: "", verification: "", metrika: metrikaScript(), keywords_meta: "", film_variants: "",
   calc_title: 'Сколько можно <span class="tone">заработать за неделю</span>',
   float_cta: `<button class="btn btn--sm" type="button" data-enquiry data-format="rent" data-heading="Аренда автомобиля">Арендовать авто ${arrow}</button>`
 };
@@ -454,7 +466,7 @@ const organizationLd = {
   sameAs: company.sameAs
 };
 const organizationScript = `<script type="application/ld+json">${JSON.stringify(organizationLd).replace(/</g, "\\u003c")}</script>`;
-const verificationMeta = [["yandex-verification", process.env.TAXIMANIA_YANDEX_VERIFICATION], ["google-site-verification", process.env.TAXIMANIA_GOOGLE_VERIFICATION]]
+const verificationMeta = [["yandex-verification", process.env.TAXIMANIA_YANDEX_VERIFICATION || seoConfig.yandex.verification], ["google-site-verification", process.env.TAXIMANIA_GOOGLE_VERIFICATION]]
   .filter(([, value]) => publishUrl && value).map(([name, value]) => `\n<meta name="${name}" content="${esc(value)}">`).join("");
 const homeTitle = "Аренда авто под такси в Москве от 1600 ₽ в сутки | Таксимания";
 // Статьи: blog.json из git, а при публикации из админки - его копия с правками и новыми статьями панели.
@@ -927,18 +939,29 @@ Sitemap: ${absolute("sitemap.xml")}
 Allow: /
 `);
 
-// Правила 301/410 для nginx на основном домене. Файл подключается в deploy/nginx/taksimaniya.conf.
+// Правила 301 для nginx на основном домене. Файл подключается в deploy/nginx/taksimaniya.conf.
 const productionUrl = route => new URL(route, seoConfig.PRODUCTION_ORIGIN).href;
 const nginxLines = [
-  ...seoConfig.legacyRedirects,
+  ...seoConfig.legacyRedirects.flatMap(([from, to]) => from.endsWith(".html") || `${from}/` === to ? [[from, to]] : [[from, to], [`${from}/`, to]]),
   ...Array.from(aliasFiles, ([file, route]) => ["/" + file.replace(/index\.html$/, ""), route])
 ].map(([from, to]) => `location = ${from} { return 301 ${productionUrl(to)}$is_args$args; }`);
-nginxLines.push(...seoConfig.legacyGone.map(from => `location = ${from} { return 410; }`));
 // Сборка из панели управления (TAXIMANIA_CMS_BLOG) не трогает файлы репозитория: правила nginx меняются только с кодом.
 if (!process.env.TAXIMANIA_CMS_BLOG) {
   fs.mkdirSync(path.resolve(__dirname, "../deploy/nginx"), { recursive: true });
   fs.writeFileSync(path.resolve(__dirname, "../deploy/nginx/redirects.conf"), `# Создается командой npm run build из старых адресов Тильды (_taksimaniya-build/seo.js) и демо. Не редактируйте вручную.
 ${nginxLines.join("\n")}
+`);
+}
+
+// Подтверждение прав в Яндекс Вебмастере файлом: вместе с метатегом на главной подходит любой из двух способов.
+if (publishUrl) {
+  const code = seoConfig.yandex.verification;
+  fs.writeFileSync(path.join(OUT, `yandex_${code}.html`), `<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    </head>
+    <body>Verification: ${code}</body>
+</html>
 `);
 }
 

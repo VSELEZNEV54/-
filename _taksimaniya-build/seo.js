@@ -37,25 +37,33 @@ const company = {
   sameAs: ["https://yandex.ru/maps/org/taksimaniya/178258624214/", "https://t.me/taxinazagorodnom"]
 };
 
-// Адреса действующего сайта на Тильде (sitemap.xml, sitemap-store.xml на 8 декабря 2026 года) без пары в новой структуре.
-// Статьи блога сохранили slug и получают 301 на версию со слешем от самого nginx.
+// Старые адреса сайта на Тильде: три карты сайта, robots.txt и обход страниц 22 декабря 2026 года.
+// Статьи блога и документы сохранили адреса и получают 301 на версию со слешем от самого nginx.
+// Адрес без расширения сборка дублирует со слешем на конце: Тильда открывала оба варианта.
 const legacyRedirects = [
   ["/blog", "/blog/"],
   ["/contact", "/kontakty/"],
   ["/test", "/"],
+  // Копии главной и служебные шапка с подвалом.
   ["/page72204317.html", "/"],
-  ["/t/tproduct/389378654861-dongfeng-shine-max", "/arenda-avto/dongfeng-shine-max/"]
-];
-// Служебная страница и шаблонные товары Тильды («Apples», «Bananas», «Pears») без содержательной замены.
-const legacyGone = [
-  "/page86379026.html",
-  "/t/tproduct/406021530251-copy-bananas",
-  "/t/tproduct/442625063381-copy-apples",
-  "/t/tproduct/673075087721-pears",
-  "/t/tproduct/707907519441-copy-apples",
-  "/t/tproduct/844938875081-copy-bananas",
-  "/t/tproduct/922089823191-copy-apples",
-  "/t/tproduct/984228484651-bananas"
+  ["/page86379026.html", "/"],
+  ["/page169777309.html", "/"],
+  ["/page402476609.html", "/"],
+  // Лента отзывов.
+  ["/tpost/no1ilmrmt1-otziv-1", "/otzyvy/"],
+  // Карточки каталога: настоящая модель и шаблонные товары Тильды («Apples», «Bananas», «Pears»), которые были в карте сайта.
+  ["/t/tproduct/389378654861-dongfeng-shine-max", "/arenda-avto/dongfeng-shine-max/"],
+  ["/t/tproduct/406021530251-copy-bananas", "/arenda-avto/"],
+  ["/t/tproduct/442625063381-copy-apples", "/arenda-avto/"],
+  ["/t/tproduct/673075087721-pears", "/arenda-avto/"],
+  ["/t/tproduct/707907519441-copy-apples", "/arenda-avto/"],
+  ["/t/tproduct/844938875081-copy-bananas", "/arenda-avto/"],
+  ["/t/tproduct/922089823191-copy-apples", "/arenda-avto/"],
+  ["/t/tproduct/984228484651-bananas", "/arenda-avto/"]
 ];
 
-module.exports = { PRODUCTION_ORIGIN, siteConfig, company, legacyRedirects, legacyGone };
+// Счетчик и подтверждение прав попадают только в сборку для основного домена. Значения публичные: они видны в коде страницы.
+// Счетчик тот же, что был на Тильде, поэтому история посещений сохраняется.
+const yandex = { metrika: 95995784, verification: "c3c7eed39d702e11" };
+
+module.exports = { PRODUCTION_ORIGIN, siteConfig, company, legacyRedirects, yandex };

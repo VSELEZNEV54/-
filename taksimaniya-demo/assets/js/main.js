@@ -442,6 +442,10 @@
     }
   } catch (e) {}
 
+  // Имя, телефон и переписка не попадают в записи Вебвизора при любых настройках счетчика.
+  $$("form input, form textarea").forEach(field => field.classList.add("ym-disable-keys"));
+  $("[data-contact-messages]")?.classList.add("ym-hide-content");
+
   // Поле-ловушка для ботов: человек его не видит и не заполняет.
   $$("form[data-demo-form], form[data-contact-details]").forEach(form => {
     const trap = document.createElement("input");
@@ -482,7 +486,11 @@
         method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
         credentials: "omit", keepalive: true, signal: AbortSignal.timeout ? AbortSignal.timeout(12000) : undefined
       });
-      if (response.ok) return "sent";
+      if (response.ok) {
+        // Цель «lead» в Яндекс Метрике. На стенде счетчика нет, и функции тоже.
+        window.tmGoal?.("lead");
+        return "sent";
+      }
       if ([404, 405, 501].includes(response.status)) {
         keepDemoLead(body);
         return "demo";
