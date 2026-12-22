@@ -43,12 +43,11 @@ export function formatPhone(digits) {
   return `+${code} (${parts[0]}) ${parts[1]}-${parts.slice(2).join("-")}`;
 }
 
-// Прием заявки из публичной формы. Проверяем только то, без чего с заявкой нельзя работать: имя и телефон.
+// Прием заявки из публичной формы. Проверяем только то, без чего с заявкой нельзя работать: телефон. Имя необязательное.
 export function acceptLead(input, { ip, userAgent }) {
   const digits = normalizePhone(input.phone);
   if (!digits) throw new HttpError(400, "Введите номер телефона полностью", { field: "phone" });
   const name = str(input.name, 100);
-  if (name.length < 2) throw new HttpError(400, "Укажите имя", { field: "name" });
   const utm = {};
   for (const key of ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "yclid", "gclid"]) {
     if (input.utm?.[key]) utm[key] = str(input.utm[key], 200);

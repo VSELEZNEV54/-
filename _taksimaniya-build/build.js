@@ -96,7 +96,8 @@ function catalogVars(format, key = "") {
   const links = [["", { name: "Все классы", url: rentalUrl }], ...Object.entries(classes)];
   const filters = links.map(([id, tariff]) => `<a class="chip" data-catalog-link href="${tariff.url}#catalog"${id === key ? ' aria-current="page"' : ""}>${esc(tariff.name)}</a>`);
   return {
-    offer_format: format, catalog_class: key, catalog_cards: cardsHtml(list, false, format),
+    // В каталоге аренды карточка как на главной: если у модели есть выкуп, рядом с арендой видны его ставка и кнопка «Выкупить».
+    offer_format: format, catalog_class: key, catalog_cards: cardsHtml(list, false, format === "rent" ? undefined : format),
     catalog_count: `В каталоге <b>${models(list.length)}</b>`,
     catalog_enquiry: `data-format="${format}"${key ? ` data-tariff="${key}"` : ""}`,
     tariff_filters: format === "rent" ? `<div class="filters__group" role="group" aria-label="Класс">${filters.join("\n")}</div><span class="filters__sep" aria-hidden="true"></span>` : ""
@@ -539,7 +540,7 @@ add("/", "index", {
   review_cards: reviewCards(reviews.slice(0, 9)),
   reviews_cta: `<a class="btn" href="/otzyvy/">Все отзывы ${arrow}</a>`,
   quiz_classes: Object.entries(classes).map(([key, cl]) => `<label class="quiz-choice"><input type="radio" name="tariff" value="${key}"><span><b>${esc(cl.name)}</b></span></label>`).join(""),
-  float_cta: `<a class="btn btn--sm" href="/arenda-avto/#catalog">Выбрать автомобиль ${arrow}</a>`
+  float_cta: `<button class="btn btn--sm" type="button" data-enquiry data-format="rent" data-heading="Аренда автомобиля">Оставить заявку ${arrow}</button>`
 });
 const rentalCover = byFormat("rent").find(car => car.id === "kia-rio") || byFormat("rent")[0];
 add(rentalUrl, "avtopark", {

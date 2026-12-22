@@ -71,7 +71,7 @@ export async function render({ view, query, state, refreshMe }) {
       <thead><tr><th>Дата</th><th>Клиент</th><th>Что интересует</th><th>Откуда</th><th>Статус</th></tr></thead>
       <tbody>${items.map(lead => `<tr data-id="${lead.id}" class="${lead.status === "new" ? "lead-new" : ""}" tabindex="0">
         <td class="nowrap">${esc(ago(lead.created_at))}<span class="sub">№${lead.id}</span></td>
-        <td><b>${esc(lead.name)}</b><span class="sub nowrap">${esc(lead.phone)}${lead.repeat ? ` · повторная (${lead.repeat + 1}-я)` : ""}</span></td>
+        <td><b>${esc(lead.name || "Без имени")}</b><span class="sub nowrap">${esc(lead.phone)}${lead.repeat ? ` · повторная (${lead.repeat + 1}-я)` : ""}</span></td>
         <td>${esc(what(lead) || "—")}${lead.plan_name ? `<span class="sub">${esc(lead.plan_name)}</span>` : ""}</td>
         <td>${esc(lead.form || "Форма")}<span class="sub">${esc(lead.page || "")}${lead.utm.utm_source ? ` · ${esc(lead.utm.utm_source)}` : ""}</span></td>
         <td data-cell="status"><span class="pill pill--${lead.status}">${esc(statusName(lead.status))}</span></td>
@@ -85,7 +85,7 @@ export async function render({ view, query, state, refreshMe }) {
       const cards = items.filter(lead => lead.status === s.id);
       return `<section class="kanban__col" data-col="${s.id}" aria-label="${esc(s.name)}">
         <div class="kanban__head"><span class="pill pill--${s.id}">${esc(s.name)}</span><small>${cards.length}</small></div>
-        ${cards.map(lead => `<button class="kcard" type="button" draggable="true" data-id="${lead.id}"><b>${esc(lead.name)}</b><span>${esc(lead.phone)}</span><span>${esc(what(lead) || lead.form || "")}</span><span>${esc(ago(lead.created_at))}</span></button>`).join("")}
+        ${cards.map(lead => `<button class="kcard" type="button" draggable="true" data-id="${lead.id}"><b>${esc(lead.name || "Без имени")}</b><span>${esc(lead.phone)}</span><span>${esc(what(lead) || lead.form || "")}</span><span>${esc(ago(lead.created_at))}</span></button>`).join("")}
       </section>`;
     }).join("")}</div>`;
   }
@@ -166,7 +166,7 @@ export async function render({ view, query, state, refreshMe }) {
       ["График", esc(lead.schedule)], ["Сообщение", esc(lead.message)]
     ].filter(([, v]) => v);
     return `
-      <div class="drawer__head"><div><h2>${esc(lead.name)}</h2><p>Заявка №${lead.id} · ${esc(when(lead.created_at))}${lead.repeat ? ` · повторная, ${lead.repeat + 1}-я с этого номера` : ""}</p></div>
+      <div class="drawer__head"><div><h2>${esc(lead.name || "Без имени")}</h2><p>Заявка №${lead.id} · ${esc(when(lead.created_at))}${lead.repeat ? ` · повторная, ${lead.repeat + 1}-я с этого номера` : ""}</p></div>
         <button class="btn btn--icon btn--light" data-close aria-label="Закрыть">${icon("x")}</button></div>
       <div class="drawer__body">
         <section class="card">

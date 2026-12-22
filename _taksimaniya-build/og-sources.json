@@ -93,7 +93,7 @@
   {
     "file": "assets/img/og/arenda-avto-komfort-plus.jpg",
     "image": "assets/img/cars/faw-1.webp",
-    "eyebrow": "5 моделей",
+    "eyebrow": "6 моделей",
     "title": "Аренда авто под такси - тариф «Комфорт+»",
     "chip": "от 2 500 ₽/сутки"
   },
@@ -105,9 +105,16 @@
     "chip": "от 2 000 ₽/сутки"
   },
   {
+    "file": "assets/img/og/arenda-avto-tenet-t7.jpg",
+    "image": "assets/img/cars/t7-1.webp",
+    "eyebrow": "Аренда авто · Комфорт+",
+    "title": "Аренда авто TENET T7 под такси",
+    "chip": "3 300 ₽/сутки"
+  },
+  {
     "file": "assets/img/og/arenda-avto.jpg",
     "image": "assets/img/cars/rio-1.webp",
-    "eyebrow": "10 моделей в автопарке",
+    "eyebrow": "11 моделей в автопарке",
     "title": "Аренда авто под такси в Москве",
     "chip": "от 1 600 ₽/сутки"
   },

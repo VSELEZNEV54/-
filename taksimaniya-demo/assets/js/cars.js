@@ -26,11 +26,11 @@ const driveVideo = id => {
 window.TAXI_CARS = [
   {
     id: "tenet-t7", name: "TENET T7", cls: "comfort-plus", body: "crossover", fuel: "petrol", year: "2025",
-    advantage: {"title": "Кроссовер с выкупом", "text": "TENET T7 2025 года можно взять для работы в «Комфорт+» и выкупить за четыре года."},
+    advantage: {"title": "Аренда или выкуп", "text": "TENET T7 2025 года подходит для работы в «Комфорт+». Его можно взять в аренду или выкупить за четыре года."},
     gearbox: "Робот DCT7", engine: "1,6 л", fuelLabel: "Бензин", usage: "7,7 л / 100 км",
-    rent: null, rentNote: "",
+    rent: 3300, rentNote: "",
     buyout: [{ price: 4000, term: "4 года" }],
-    badge: "Новинка", note: "Только выкуп на 4 года",
+    badge: "Новинка",
     video: driveVideo("tenet-t7"),
     img: ["assets/img/cars/t7-1.webp", "assets/img/cars/t7-2.webp", "assets/img/cars/t7-3.webp", "assets/img/cars/t7-4.webp"]
   },

@@ -156,7 +156,8 @@ export const INTEGRATIONS = {
       const deal = {
         name: `${test ? "Тест: " : ""}Заявка с сайта${info.carName ? ` - ${info.carName}` : ""}`,
         _embedded: {
-          contacts: [{ first_name: lead.name, custom_fields_values: [{ field_code: "PHONE", values: [{ value: lead.phone, enum_code: "WORK" }] }] }],
+          // Без имени контакт в amoCRM называем номером телефона.
+          contacts: [{ ...(lead.name ? { first_name: lead.name } : { name: lead.phone }), custom_fields_values: [{ field_code: "PHONE", values: [{ value: lead.phone, enum_code: "WORK" }] }] }],
           tags: [{ name: "Сайт" }]
         }
       };
