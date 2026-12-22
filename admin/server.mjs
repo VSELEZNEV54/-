@@ -10,8 +10,10 @@ import { audit, db } from "./lib/db.mjs";
 import { clientIp, HttpError, privateHeaders, rateLimit, readBody, readJson, sendHtml, sendJson, serveFile } from "./lib/http.mjs";
 import { findTelegramChats, listIntegrations, saveIntegration, testIntegration } from "./lib/integrations.mjs";
 import { acceptLead, deleteLead, exportCsv, getLead, listLeads, retryDelivery, STATUSES, updateLead } from "./lib/leads.mjs";
+import { catalogSource } from "./lib/catalog.mjs";
 import { applyPage } from "./lib/overrides.mjs";
 import { pageOp } from "./lib/page-ops.mjs";
+import { discardPrices, draftPrices, priceChanges, priceList, rateReader, savePrices } from "./lib/prices.mjs";
 import { previewBuild, previewRoot, publish, publishHistory, publishState } from "./lib/publish.mjs";
 import { listUploads, MAX_UPLOAD, saveUpload } from "./lib/uploads.mjs";
 
@@ -55,7 +57,7 @@ route("POST", "leads/:id/retry/:integration", CRM, ({ params }) => retryDelivery
 
 /* ---------- Страницы ---------- */
 route("GET", "pages", SITE, () => listPages());
-route("GET", "pages/detail", SITE, ({ query }) => pageDetails(String(query.route || "/")));
+route("GET", "pages/detail", SITE, ({ query }) => ({ ...pageDetails(String(query.route || "/")), prices_pending: priceChanges().length > 0 }));
 route("POST", "pages/op", SITE, async ({ req, user }) => {
   const { route: pageRoute, op } = await readJson(req);
   const page = pageOp(String(pageRoute), op || {}, user);
@@ -66,6 +68,19 @@ route("POST", "pages/discard", SITE, async ({ req, user, ip }) => {
   discardDraft(`page:${pageRoute}`);
   audit(user, "page.discard", { route: pageRoute }, ip);
   return { ok: true, pending: pendingChanges().length };
+});
+
+/* ---------- Цены ---------- */
+route("GET", "prices", SITE, () => priceList());
+route("POST", "prices", SITE, async ({ req, user, ip }) => {
+  const log = savePrices((await readJson(req)).changes, user);
+  if (log.length) audit(user, "price.save", log.join("; "), ip);
+  return { ...priceList(), pending: pendingChanges().length };
+});
+route("POST", "prices/discard", SITE, ({ user, ip }) => {
+  discardPrices();
+  audit(user, "price.discard", "", ip);
+  return { ...priceList(), pending: pendingChanges().length };
 });
 
 /* ---------- Блог ---------- */
@@ -91,7 +106,7 @@ route("GET", "uploads", SITE, () => ({ items: listUploads() }));
 route("POST", "uploads", SITE, async ({ req, user, query }) => saveUpload(await readBody(req, MAX_UPLOAD), query.name, user));
 
 /* ---------- Публикация ---------- */
-route("GET", "publish", SITE, () => ({ state: publishState(), pending: pendingChanges(), history: publishHistory() }));
+route("GET", "publish", SITE, () => ({ state: publishState(), pending: pendingChanges(), prices: priceChanges(), history: publishHistory() }));
 route("POST", "publish", SITE, async ({ user, ip }) => {
   audit(user, "publish", "", ip);
   return publish(user);
@@ -197,7 +212,9 @@ function handlePreview(req, res, rest, url) {
   requireUser(req, SITE);
   const pageRoute = "/" + rest.replace(/^\/+/, "");
   const mode = url.searchParams.get("mode") === "edit" ? "edit" : "preview";
-  const { html } = applyPage(readBase(pageRoute), pageDraft(pageRoute), { mode, route: pageRoute, assets: `${ADMIN}static/` });
+  const { html } = applyPage(readBase(pageRoute), pageDraft(pageRoute), {
+    mode, route: pageRoute, assets: `${ADMIN}static/`, rates: rateReader(draftPrices()), carsUrl: `${ADMIN}cars.js`
+  });
   privateHeaders(res, { csp: false });
   res.setHeader("Content-Security-Policy", "frame-ancestors 'self'; base-uri 'self'; form-action 'none'");
   sendHtml(res, 200, html.replaceAll('"/assets/uploads/', `"${ADMIN}uploads/`));
@@ -217,6 +234,12 @@ async function handleAdmin(req, res, url) {
     requireUser(req, SITE);
     if (!serveFile(req, res, config.paths.uploads, rest.slice(8), { cache: "private, max-age=3600" })) throw new HttpError(404, "Нет файла");
     return;
+  }
+  // Каталог с ценами черновика - для калькулятора и подбора в предпросмотре.
+  if (rest === "cars.js") {
+    requireUser(req, SITE);
+    res.writeHead(200, { "Content-Type": "text/javascript; charset=utf-8" });
+    return res.end(catalogSource(draftPrices()));
   }
   if (rest.startsWith("preview/")) return handlePreview(req, res, rest.slice(8), url);
   if (rest.startsWith("site-preview/")) {

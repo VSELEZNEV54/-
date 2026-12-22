@@ -3,12 +3,14 @@
 // Отличия: вход не нужен, данные хранятся в этом браузере, публикация не меняет настоящий сайт.
 import { parseHTML } from "linkedom";
 import { articleList, articles, deleteArticle, discardDraft, getArticle, listPages, pageDetails, pageDraft, pendingChanges, publishedOf, readBase, saveArticle, slugify } from "../lib/content.mjs";
+import { catalogSource } from "../lib/catalog.mjs";
 import { audit, db } from "../lib/db.mjs";
 import { HttpError, readBody, readJson } from "../lib/http.mjs";
 import { findTelegramChats, listIntegrations, saveIntegration, testIntegration } from "../lib/integrations.mjs";
 import { acceptLead, deleteLead, exportCsv, getLead, listLeads, retryDelivery, STATUSES, updateLead } from "../lib/leads.mjs";
 import { applyPage, emptyPage } from "../lib/overrides.mjs";
 import { pageOp } from "../lib/page-ops.mjs";
+import { discardPrices, draftPrices, priceChanges, priceList, publishedPrices, rateReader, savePrices } from "../lib/prices.mjs";
 import { listUploads, MAX_UPLOAD, saveUpload } from "../lib/uploads.mjs";
 import { createUser, currentUser, ensureDemoUser, requireUser, resetTotp, ROLES, setPassword } from "./auth.mjs";
 import { previewBuild, publish, publishHistory, publishState } from "./publish.mjs";
@@ -106,7 +108,7 @@ route("DELETE", "leads/:id", ADMIN_ONLY, ({ params, user }) => (deleteLead(param
 route("POST", "leads/:id/retry/:integration", CRM, ({ params }) => retryDelivery(params.id, params.integration));
 
 route("GET", "pages", SITE_ROLES, () => listPages());
-route("GET", "pages/detail", SITE_ROLES, ({ query }) => pageDetails(String(query.route || "/")));
+route("GET", "pages/detail", SITE_ROLES, ({ query }) => ({ ...pageDetails(String(query.route || "/")), prices_pending: priceChanges().length > 0 }));
 route("POST", "pages/op", SITE_ROLES, async ({ req, user }) => {
   const { route: pageRoute, op } = await readJson(req);
   const page = pageOp(String(pageRoute), op || {}, user);
@@ -117,6 +119,18 @@ route("POST", "pages/discard", SITE_ROLES, async ({ req, user }) => {
   discardDraft(`page:${pageRoute}`);
   audit(user, "page.discard", { route: pageRoute }, IP);
   return { ok: true, pending: pendingChanges().length };
+});
+
+route("GET", "prices", SITE_ROLES, () => priceList());
+route("POST", "prices", SITE_ROLES, async ({ req, user }) => {
+  const log = savePrices((await readJson(req)).changes, user);
+  if (log.length) audit(user, "price.save", log.join("; "), IP);
+  return { ...priceList(), pending: pendingChanges().length };
+});
+route("POST", "prices/discard", SITE_ROLES, ({ user }) => {
+  discardPrices();
+  audit(user, "price.discard", "", IP);
+  return { ...priceList(), pending: pendingChanges().length };
 });
 
 route("GET", "articles", SITE_ROLES, () => ({ items: articleList() }));
@@ -139,7 +153,7 @@ route("POST", "articles/:id/discard", SITE_ROLES, ({ params }) => (discardDraft(
 route("GET", "uploads", SITE_ROLES, () => ({ items: listUploads() }));
 route("POST", "uploads", SITE_ROLES, async ({ req, user, query }) => saveUpload(await readBody(req, MAX_UPLOAD), query.name, user));
 
-route("GET", "publish", SITE_ROLES, () => ({ state: publishState(), pending: pendingChanges(), history: publishHistory() }));
+route("GET", "publish", SITE_ROLES, () => ({ state: publishState(), pending: pendingChanges(), prices: priceChanges(), history: publishHistory() }));
 route("POST", "publish", SITE_ROLES, async ({ user }) => {
   audit(user, "publish", "", IP);
   return publish(user);
@@ -223,6 +237,7 @@ export async function handle(request, rest, url) {
   try {
     if (rest.startsWith("api/")) return await handleApi(request, rest.slice(4), url);
     if (rest.startsWith("uploads/")) return uploadFile(rest.slice(8));
+    if (rest === "cars.js") return carsFile(draftPrices());
     if (rest.startsWith("preview/")) return preview(rest.slice(8), url);
     if (rest.startsWith("site-preview/")) return await sitePage(request, "site-preview/", rest.slice(13), true);
     if (rest.startsWith("live/")) return await sitePage(request, "live/", rest.slice(5), false);
@@ -270,6 +285,9 @@ export function uploadFile(name) {
   return new Response(fs.readFileSync(file), { headers: { "Content-Type": type, "Cache-Control": "private, max-age=3600" } });
 }
 
+// Каталог с ценами панели - для калькулятора, подбора и форм на страницах внутри демо.
+const carsFile = prices => new Response(catalogSource(prices), { headers: headers("text/javascript; charset=utf-8") });
+
 // Ссылки страницы считаются от адреса base: в редакторе - от стенда, в предпросмотре - от адреса внутри демо.
 const fixPage = (html, route, base) => html
   .replace(`<base href="${route}">`, `<base href="${base}${route.slice(1)}">`)
@@ -278,7 +296,9 @@ const fixPage = (html, route, base) => html
 function preview(rest, url) {
   const pageRoute = "/" + rest.replace(/^\/+/, "");
   const mode = url.searchParams.get("mode") === "edit" ? "edit" : "preview";
-  const { html } = applyPage(readBase(pageRoute), pageDraft(pageRoute), { mode, route: pageRoute, assets: `${SCOPE}static/` });
+  const { html } = applyPage(readBase(pageRoute), pageDraft(pageRoute), {
+    mode, route: pageRoute, assets: `${SCOPE}static/`, rates: rateReader(draftPrices()), carsUrl: `${SCOPE}cars.js`
+  });
   return sendHtml(200, fixPage(html, pageRoute, SITE));
 }
 
@@ -288,6 +308,8 @@ async function sitePage(request, prefix, rest, drafts) {
   // Service Worker стенда здесь не нужен: он перехватил бы страницы демо.
   if (/(^|\/)sw\.js$/.test(rest)) throw new HttpError(404, "Нет файла");
   if (rest.startsWith("assets/uploads/")) return uploadFile(rest.slice(15));
+  const prices = drafts ? draftPrices() : publishedPrices();
+  if (rest === "assets/js/cars.js") return carsFile(prices);
   if (/\.[a-z0-9]+$/i.test(rest)) return net(new Request(SITE + rest, { headers: request.headers }));
   if (rest && !rest.endsWith("/")) return Response.redirect(`${SCOPE}${prefix}${rest}/`, 301);
   const pageRoute = "/" + rest;
@@ -301,7 +323,7 @@ async function sitePage(request, prefix, rest, drafts) {
   if (!html) {
     if (!fs.existsSync(`/data/base${pageRoute}index.html`)) throw new HttpError(404, "Страница не найдена");
     const page = drafts ? pageDraft(pageRoute) : { ...emptyPage(), ...(publishedOf(`page:${pageRoute}`) || {}) };
-    html = applyPage(readBase(pageRoute), page, { mode: "preview", route: pageRoute }).html;
+    html = applyPage(readBase(pageRoute), page, { mode: "preview", route: pageRoute, rates: rateReader(prices) }).html;
   }
   return sendHtml(200, fixPage(html, pageRoute, SCOPE + prefix));
 }

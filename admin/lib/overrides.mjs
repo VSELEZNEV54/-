@@ -5,8 +5,8 @@ import { parseHTML } from "linkedom";
 
 const SKIP = new Set(["SCRIPT", "STYLE", "SVG", "TEMPLATE", "NOSCRIPT", "SELECT", "OPTION", "TEXTAREA", "INPUT", "VIDEO", "AUDIO",
   "CANVAS", "IFRAME", "IMG", "PICTURE", "SOURCE", "USE", "CMS-T"]);
-const INLINE = new Set(["B", "STRONG", "I", "EM", "SPAN", "SMALL", "BR", "A", "SUP", "SUB", "TIME", "ABBR", "MARK", "U", "S", "WBR"]);
-const ALLOWED = new Set(["B", "STRONG", "I", "EM", "SPAN", "SMALL", "BR", "A", "SUP", "SUB"]);
+const INLINE = new Set(["B", "STRONG", "I", "EM", "SPAN", "SMALL", "BR", "A", "SUP", "SUB", "TIME", "ABBR", "MARK", "U", "S", "WBR", "DATA"]);
+const ALLOWED = new Set(["B", "STRONG", "I", "EM", "SPAN", "SMALL", "BR", "A", "SUP", "SUB", "DATA"]);
 
 export const emptyPage = () => ({ seo: {}, order: null, hidden: [], deleted: [], texts: {}, images: {} });
 
@@ -17,6 +17,32 @@ export function parse(html) {
 const tag = node => (node.tagName || "").toUpperCase();
 const isElement = node => node.nodeType === 1;
 const isText = node => node.nodeType === 3;
+
+// Цена на странице: <data data-rate="kia-rio:rent" value="1600">1 600</data>. Ее меняют в разделе «Цены», а не правкой текста:
+// внутри правок метка сохраняется, а число каждый раз подставляется заново.
+const RATE = /^[a-z0-9-]+(:[a-z0-9-]+){1,2}(\/plain)?$/;
+const isRate = node => tag(node) === "DATA" && RATE.test(node.getAttribute("data-rate") || "");
+const rateText = (key, price) => key.endsWith("/plain") ? String(price) : String(price).replace(/\B(?=(\d{3})+$)/g, " ");
+export const blankRates = html => String(html).replace(/<data\b[^>]*\bdata-rate="([^"]*)"[^>]*>[^<]*<\/data>/g, "{$1}");
+
+function fillRates(document, read) {
+  for (const el of document.querySelectorAll("data[data-rate]")) {
+    const key = el.getAttribute("data-rate");
+    const price = read(key.replace("/plain", ""));
+    if (!price) continue;
+    el.setAttribute("value", String(price));
+    el.textContent = rateText(key, price);
+  }
+  // Внутри <option> разметки быть не может: там шаблон строки с ключами в фигурных скобках.
+  for (const el of document.querySelectorAll("[data-rate-text]")) {
+    el.textContent = el.getAttribute("data-rate-text").replace(/\{([^}]+)\}/g, (all, key) => read(key) ? rateText(key, read(key)) : all);
+  }
+  // По этой цене каталог сортирует карточки.
+  for (const el of document.querySelectorAll("[data-price-key]")) {
+    const price = read(el.getAttribute("data-price-key"));
+    if (price) el.setAttribute("data-price", String(price));
+  }
+}
 
 // Ключ блока: id секции, иначе первый класс с номером повтора, иначе тег с номером.
 export function blockList(document) {
@@ -59,7 +85,7 @@ export function textUnits(block) {
     for (const child of Array.from(el.childNodes)) {
       if (isText(child)) {
         if (child.data.trim()) units.push({ kind: "text", node: child });
-      } else if (isElement(child) && !SKIP.has(tag(child))) {
+      } else if (isElement(child) && !SKIP.has(tag(child)) && !isRate(child)) {
         if (clean(child.textContent) && inlineOnly(child)) units.push({ kind: "html", node: child });
         else visit(child);
       }
@@ -99,9 +125,9 @@ export function sanitizeInline(html) {
         child.replaceWith(...Array.from(child.childNodes));
         continue;
       }
-      if (!ALLOWED.has(name)) { child.replaceWith(...Array.from(child.childNodes)); continue; }
+      if (!ALLOWED.has(name) || (name === "DATA" && !isRate(child))) { child.replaceWith(...Array.from(child.childNodes)); continue; }
       for (const attr of Array.from(child.attributes)) {
-        const keep = (name === "A" && ["href", "target", "rel"].includes(attr.name)) || (name === "SPAN" && attr.name === "class" && /^[\w -]{1,60}$/.test(attr.value));
+        const keep = (name === "A" && ["href", "target", "rel"].includes(attr.name)) || (name === "SPAN" && attr.name === "class" && /^[\w -]{1,60}$/.test(attr.value)) || (name === "DATA" && ["data-rate", "value"].includes(attr.name));
         if (!keep) child.removeAttribute(attr.name);
       }
       if (name === "A") {
@@ -121,7 +147,7 @@ export function sanitizeText(text) {
   return String(text ?? "").replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "").slice(0, 5000);
 }
 
-const norm = value => clean(String(value).replace(/&#160;|&nbsp;/g, " "));
+const norm = value => clean(blankRates(value).replace(/&#160;|&nbsp;/g, " "));
 
 // Находим фрагмент правки: сначала по номеру, затем по исходному тексту (если шаблон блока поменялся).
 function findUnit(units, index, edit) {
@@ -182,7 +208,7 @@ function applySeo(document, seo, siteOrigin) {
 }
 
 // mode: publish - итоговая страница; preview - то же для просмотра в панели; edit - разметка для визуального редактора.
-export function applyPage(html, page, { mode = "publish", route = "/", assets = "", siteOrigin = "" } = {}) {
+export function applyPage(html, page, { mode = "publish", route = "/", assets = "", siteOrigin = "", rates = null, carsUrl = "" } = {}) {
   page = { ...emptyPage(), ...(page || {}) };
   const document = parse(html);
   const blocks = blockList(document);
@@ -221,6 +247,10 @@ export function applyPage(html, page, { mode = "publish", route = "/", assets = 
     }
   }
 
+  if (rates) fillRates(document, rates);
+  // Щелчок по цене открывает окно цены, поэтому сама цена при правке текста не редактируется.
+  if (mode === "edit") document.querySelectorAll("data[data-rate]").forEach(el => el.setAttribute("contenteditable", "false"));
+
   // Порядок и видимость.
   const main = document.querySelector("main");
   if (main && blocks.length) {
@@ -244,12 +274,12 @@ export function applyPage(html, page, { mode = "publish", route = "/", assets = 
 
   applySeo(document, page.seo, siteOrigin);
 
-  if (mode !== "publish") prepareForPanel(document, { mode, route, assets });
+  if (mode !== "publish") prepareForPanel(document, { mode, route, assets, carsUrl });
   return { html: "<!doctype html>\n" + document.documentElement.outerHTML, stale };
 }
 
 // Страница внутри панели: без экрана загрузки, закрыта от индексации, ссылки считаются от адреса страницы.
-function prepareForPanel(document, { mode, route, assets }) {
+function prepareForPanel(document, { mode, route, assets, carsUrl }) {
   const head = document.head;
   const base = document.createElement("base");
   base.setAttribute("href", route);
@@ -259,6 +289,8 @@ function prepareForPanel(document, { mode, route, assets }) {
   for (const script of Array.from(document.querySelectorAll("script:not([src])"))) {
     if (/tm-preloading|__taxiReady/.test(script.textContent)) script.remove();
   }
+  // Калькулятор и подбор в предпросмотре считают по ценам черновика.
+  if (carsUrl) document.querySelector('script[src*="cars.js"]')?.setAttribute("src", carsUrl);
   if (mode === "edit") {
     // В редакторе скрипты сайта не запускаем: они разбивают заголовки на слова и перехватывают клики.
     // Без класса js страница показывает все блоки сразу, как ее видят поисковые роботы.

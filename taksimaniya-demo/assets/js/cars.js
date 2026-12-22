@@ -149,5 +149,31 @@ window.TAXI_PLANS = function plansFor(car) {
   return plans;
 };
 
+// Цены из панели управления: { "kia-rio": { "rent": 1700, "buyout-0": 2100 } }. Названия цен - ключи TAXI_PLANS.
+// При публикации панель дописывает вызов в конец этого файла, поэтому калькулятор, подбор и форма видят те же цены, что и страницы.
+window.TAXI_SET_PRICES = prices => {
+  for (const car of window.TAXI_CARS) {
+    for (const [key, price] of Object.entries(prices[car.id] || {})) {
+      const offer = car.buyout[Number(key.replace("buyout-", ""))];
+      if (!(price > 0)) continue;
+      if (key === "rent" && car.rent) car.rent = price;
+      else if (key === "rent-later" && car.rentLater) car.rentLater = price;
+      else if (offer) offer.price = price;
+    }
+  }
+};
+
+// Цена по ключу. Ключ стоит у каждой цены на страницах (<data data-rate>), по нему панель находит и меняет цену.
+// "kia-rio:rent", "kia-rio:buyout-1" - ставка модели, "kia-rio:buyout" - самый низкий платеж по выкупу модели.
+// "min:rent", "min:rent:comfort", "min:rent:electro", "min:buyout" - самая низкая ставка в каталоге или в его разделе.
+window.TAXI_RATE = key => {
+  const [owner, field, group] = key.split(":");
+  const list = window.TAXI_CARS.filter(car => owner === "min" ? !group || car.cls === group || car.fuel === group : car.id === owner);
+  const offers = list.flatMap(car => window.TAXI_PLANS(car)
+    .filter(plan => plan.key === field || (field === "buyout" && plan.format === "buyout"))
+    .map(plan => ({ car: car.id, field: plan.key, price: plan.daily })));
+  return offers.sort((a, b) => a.price - b.price)[0] || null;
+};
+
 window.TAXI_MODEL_URL = (car, format = car.rent ? "rent" : "buyout") =>
   `/${format === "buyout" ? "vykup-avto" : "arenda-avto"}/${car.id}/`;

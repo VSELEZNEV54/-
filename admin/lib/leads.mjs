@@ -43,6 +43,15 @@ export function formatPhone(digits) {
   return `+${code} (${parts[0]}) ${parts[1]}-${parts.slice(2).join("-")}`;
 }
 
+// Условия с ценой запоминаем в заявке: если цену потом поменяют, в карточке останется та, которую видел клиент.
+const planSnapshot = lead => {
+  const { planName } = describeLead(lead);
+  return JSON.stringify(lead.plan && planName !== lead.plan ? { planName } : {});
+};
+for (const lead of db.prepare("SELECT * FROM leads WHERE plan != '' AND extra = '{}'").all()) {
+  db.prepare("UPDATE leads SET extra = ? WHERE id = ?").run(planSnapshot(lead), lead.id);
+}
+
 // Прием заявки из публичной формы. Проверяем только то, без чего с заявкой нельзя работать: телефон. Имя необязательное.
 export function acceptLead(input, { ip, userAgent }) {
   const digits = normalizePhone(input.phone);
@@ -64,6 +73,7 @@ export function acceptLead(input, { ip, userAgent }) {
     utm: JSON.stringify(utm), referrer: str(input.referrer, 500), ip: str(ip, 64), user_agent: str(userAgent, 300),
     consent: input.consent === true ? 1 : 0
   };
+  lead.extra = planSnapshot(lead);
   const columns = Object.keys(lead);
   const result = db.prepare(`INSERT INTO leads (${columns.join(", ")}) VALUES (${columns.map(() => "?").join(", ")})`).run(...Object.values(lead));
   const id = Number(result.lastInsertRowid);

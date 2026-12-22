@@ -1112,16 +1112,6 @@ html.lock, html.lock body { overflow: hidden; }
 .fleet-catalog-card:hover { background: var(--ink-hover); }
 .fleet-catalog-card .btn { align-self: flex-start; max-width: 100%; margin-top: 24px; }
 .car-card { border: 1px solid var(--line); min-width: 0; }
-.car-card--featured {
-  --muted: var(--on-dark-muted);
-  --line: var(--line-light);
-  color: var(--card);
-  background: var(--buyout);
-  border-color: var(--buyout);
-}
-.car-card--featured .car-card__specs .icon { color: inherit; opacity: 1; }
-.car-card--featured .price__value, .car-card--featured .price__value small { color: var(--card); }
-.car-card--featured .btn--dark { --btn-bg: var(--orange); --btn-hover: var(--orange-hover); }
 .car-card__media { display: block; aspect-ratio: 1.6; }
 .car-card__dots { pointer-events: none; }
 .car-card__body { gap: 0; }

@@ -1,11 +1,11 @@
 // Частые вопросы для каждой страницы. Ответы - HTML: в них можно ставить ссылки на разделы сайта.
-// Цены и выручка берутся из каталога, поэтому после изменения ставок ответы обновятся сами.
-module.exports = ({ money, esc, classes, byClass, byFormat, forOffer, carUrl, priceDay, earnings, buyoutStart, urls }) => {
+// Цены и выручка берутся из каталога, поэтому после изменения ставок ответы обновятся сами. rate(ключ) - цена с меткой для панели.
+module.exports = ({ money, rate, esc, classes, byClass, byFormat, forOffer, carUrl, earnings, urls }) => {
   const link = (href, text) => `<a class="link-arrow" href="${href}">${text}</a>`;
   const mail = '<a href="mailto:maniatax@yandex.ru" style="text-decoration:underline">maniatax@yandex.ru</a>';
   const phone = '<a href="tel:+74950851616" style="text-decoration:underline">+7 (495) 085-16-16</a>';
   const telegram = '<a href="https://t.me/taxinazagorodnom" target="_blank" rel="noopener" style="text-decoration:underline">Telegram</a>';
-  const minRent = money(priceDay("econom"));
+  const minRent = rate("min:rent");
   const weekly = key => money(earnings(key, 6, 10));
   const list = items => items.join(", ");
 
@@ -48,7 +48,7 @@ module.exports = ({ money, esc, classes, byClass, byFormat, forOffer, carUrl, pr
       title: 'О выкупе <span class="tone">автомобиля</span>',
       items: [
         ["На какой срок оформляется выкуп?", `Программы выкупа рассчитаны на срок от 1,5 до 4 лет. Доступные сроки для каждой модели указаны в ее карточке в ${link(urls.buyout + "#catalog", "каталоге выкупа")}.`],
-        ["Сколько стоит выкуп в сутки?", `Платеж начинается от ${money(buyoutStart)} ₽ в сутки. Он зависит от модели и срока: чем короче программа, тем выше суточный платеж.`],
+        ["Сколько стоит выкуп в сутки?", `Платеж начинается от ${rate("min:buyout")} ₽ в сутки. Он зависит от модели и срока: чем короче программа, тем выше суточный платеж.`],
         ["Когда машина станет моей?", "После последнего платежа по графику автомобиль переходит в вашу собственность по условиям договора."],
         ["Можно ли выкупить машину досрочно?", `Порядок досрочного выкупа прописан в договоре. Попросите менеджера рассчитать сумму на нужную дату. Подробнее - в статье ${link("/blog/posle-poslednego-platezha/", "«После последнего платежа»")}.`],
         ["Чем выкуп отличается от обычной аренды?", `В аренде вы платите за пользование машиной и можете ее сменить. В выкупе платежи идут в счет стоимости автомобиля. Разобрали оба формата в статье ${link("/blog/arenda-ili-vykup/", "«Аренда или выкуп»")}.`],
@@ -117,7 +117,7 @@ module.exports = ({ money, esc, classes, byClass, byFormat, forOffer, carUrl, pr
         title: `О тарифе <span class="tone">«${name}»</span>`,
         items: [
           [`Какие машины есть в тарифе «${cl.name}»?`, `${cars.map(car => `<a class="link-arrow" href="${carUrl(car, "rent")}">${esc(car.name)}</a>`).join(", ")}. Наличие конкретной машины уточните у менеджера.`],
-          [`Сколько стоит аренда в тарифе «${cl.name}»?`, `От ${money(priceDay(key))} ₽ в сутки. Ставка зависит от модели и указана в карточке машины.`],
+          [`Сколько стоит аренда в тарифе «${cl.name}»?`, `От ${rate(`min:rent:${key}`)} ₽ в сутки. Ставка зависит от модели и указана в карточке машины.`],
           [`Сколько можно заработать на тарифе «${cl.name}»?`, `По калькулятору при 6 сменах по 10 часов выручка составит около ${weekly(key)} ₽ в неделю. Плата за машину и расходы считаются отдельно - ${link(urls.earnings + "#calc", "рассчитайте свой график")}.`],
           q.change, q.deposit, q.documents
         ]
@@ -133,7 +133,7 @@ module.exports = ({ money, esc, classes, byClass, byFormat, forOffer, carUrl, pr
       return {
         title: `Вопросы <span class="tone">о ${name}</span>`,
         items: [
-          [`Сколько стоит ${car.name} в сутки?`, plans.map(plan => `${esc(plan.label)} - ${money(plan.daily)} ₽ в сутки`).join("; ") + "."],
+          [`Сколько стоит ${car.name} в сутки?`, plans.map(plan => `${esc(plan.label)} - ${rate(`${car.id}:${plan.key}`)} ₽ в сутки`).join("; ") + "."],
           other ? [format === "buyout" ? `Можно ли взять ${car.name} в обычную аренду?` : `Можно ли выкупить ${car.name}?`, otherText] : null,
           [`Какой расход у ${car.name}?`, car.fuel === "electro" ? `Запас хода - ${esc(car.usage)}. Учитывайте расположение зарядных станций на своем маршруте.` : `${esc(car.usage)}. По расходу можно заранее оценить траты на топливо для своего пробега.`],
           q.visit,

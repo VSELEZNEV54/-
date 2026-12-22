@@ -6,6 +6,7 @@ export const state = { me: null, roles: {}, statuses: [], newLeads: 0, pending: 
 
 const NAV = [
   { path: "leads", label: "Заявки", icon: "inbox", roles: ["admin", "manager"], badge: () => state.newLeads },
+  { path: "prices", label: "Цены", icon: "tag", roles: ["admin", "editor"] },
   { path: "site", label: "Сайт", icon: "layout", roles: ["admin", "editor"] },
   { path: "blog", label: "Блог", icon: "file", roles: ["admin", "editor"] },
   { path: "integrations", label: "Интеграции", icon: "plug", roles: ["admin"] },
@@ -14,6 +15,7 @@ const NAV = [
 
 const VIEWS = {
   leads: () => import("./views/leads.js"),
+  prices: () => import("./views/prices.js"),
   site: () => import("./views/site.js"),
   "site/edit": () => import("./views/editor.js"),
   blog: () => import("./views/blog.js"),
@@ -140,7 +142,7 @@ export async function route() {
 
 /* ---------- Публикация ---------- */
 
-const scopeLabel = scope => scope.startsWith("page:") ? `Страница ${scope.slice(5)}` : scope.startsWith("article:") ? `Статья /blog/${scope.slice(8)}/` : scope;
+const scopeLabel = scope => scope === "prices" ? "Цены" : scope.startsWith("page:") ? `Страница ${scope.slice(5)}` : scope.startsWith("article:") ? `Статья /blog/${scope.slice(8)}/` : scope;
 
 async function openPublish() {
   const data = await api("publish").catch(fail);
@@ -148,7 +150,7 @@ async function openPublish() {
   const { box, close } = overlay(`
     <h2>Публикация сайта</h2>
     <p class="muted">${data.pending.length ? `Неопубликованных изменений: ${data.pending.length}. Сайт соберется заново, обычно это занимает пару секунд.` : "Новых изменений нет. Можно пересобрать сайт - например, после обновления кода."}</p>
-    ${data.pending.length ? `<ul class="timeline" style="margin:14px 0">${data.pending.slice(0, 12).map(change => `<li><b>${esc(scopeLabel(change.scope))}</b><small>${esc(change.updated_by || "")} · ${when(change.updated_at)}</small></li>`).join("")}</ul>` : ""}
+    ${data.pending.length ? `<ul class="timeline" style="margin:14px 0">${data.pending.slice(0, 12).map(change => `<li><b>${esc(scopeLabel(change.scope))}</b>${change.scope === "prices" ? (data.prices || []).map(line => `<span class="change-line">${esc(line)}</span>`).join("") : ""}<small>${esc(change.updated_by || "")} · ${when(change.updated_at)}</small></li>`).join("")}</ul>` : ""}
     <div data-result></div>
     <div class="modal__actions"><button class="btn btn--light" data-close>Закрыть</button><button class="btn" data-go>${icon("rocket")} ${data.pending.length ? "Опубликовать" : "Пересобрать"}</button></div>`, { kind: "modal" });
   box.querySelector("[data-go]").addEventListener("click", async event => {

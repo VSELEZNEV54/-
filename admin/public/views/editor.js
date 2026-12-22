@@ -1,6 +1,7 @@
 // Визуальный редактор страницы в духе Тильды: страница целиком, панель блока при наведении, правка текста по месту.
 import { openPublish } from "../app.js";
 import { $, api, BASE, confirmDialog, esc, fail, icon, pickFile, toast, uploadImage } from "../lib.js";
+import { openPrice } from "./prices.js";
 import { openSettings } from "./site.js";
 
 const effectiveOrder = (keys, page) => {
@@ -54,7 +55,7 @@ export async function render({ view, query, navigate, setPending }) {
   const status = $("[data-status]", view);
   const side = $("[data-blocks]", view);
   const setStatus = text => { status.textContent = text; };
-  setStatus(details.pending ? "Есть неопубликованные правки" : "Опубликовано");
+  setStatus(details.pending ? "Есть неопубликованные правки" : details.prices_pending ? "Есть неопубликованные цены" : "Опубликовано");
 
   function drawDevices() {
     view.querySelectorAll("[data-device]").forEach(b => b.tagName === "BUTTON" && b.setAttribute("aria-pressed", b.dataset.device === device));
@@ -67,7 +68,8 @@ export async function render({ view, query, navigate, setPending }) {
     const keys = blocks.map(b => b.key);
     const order = effectiveOrder(keys, draft).filter(key => !draft.deleted.includes(key));
     const textEdits = Object.values(draft.texts || {}).reduce((n, b) => n + Object.keys(b).length, 0) + Object.values(draft.images || {}).reduce((n, b) => n + Object.keys(b).length, 0);
-    side.innerHTML = `<h3>Блоки страницы</h3>
+    side.innerHTML = `<p class="eside__tip">${icon("tag")}<span>Цены подчеркнуты. Нажмите на цену, чтобы изменить ее сразу на всем сайте.</span></p>
+      <h3>Блоки страницы</h3>
       <ul class="blist">${order.map((key, i) => {
         const hidden = draft.hidden.includes(key);
         return `<li class="${hidden ? "is-hidden" : ""}"><b data-go="${esc(key)}" title="${esc(labelOf(key))}">${esc(labelOf(key))}</b>
@@ -125,7 +127,12 @@ export async function render({ view, query, navigate, setPending }) {
     if (message.type === "op") {
       const result = await runOp(message.op);
       iframe.contentWindow.postMessage({ tm: true, type: "op-result", id: message.id, ...result }, location.origin);
-    } else if (message.type === "image") replaceImage(message.block, message.i, message.alt);
+    } else if (message.type === "price") openPrice(message.key, result => {
+      setPending(result.pending);
+      setStatus("Сохранено в черновик");
+      iframe.contentWindow.postMessage({ tm: true, type: "rates", rates: result.rates }, location.origin);
+    });
+    else if (message.type === "image") replaceImage(message.block, message.i, message.alt);
     else if (message.type === "reload") reloadFrame();
   };
   window.addEventListener("message", onMessage);

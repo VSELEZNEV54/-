@@ -1,10 +1,11 @@
 // Действия визуального редактора над черновиком страницы.
 import { checkSeoUnique, pageDraft, readBase, saveDraft } from "./content.mjs";
 import { HttpError } from "./http.mjs";
-import { baseImage, baseUnit, blockList, effectiveOrder, parse, sanitizeInline, sanitizeText } from "./overrides.mjs";
+import { baseImage, baseUnit, blankRates, blockList, effectiveOrder, parse, sanitizeInline, sanitizeText } from "./overrides.mjs";
 
 const str = (value, max) => String(value ?? "").trim().slice(0, max);
-const same = (a, b) => String(a).replace(/&#160;|&nbsp;/g, " ").trim() === String(b).replace(/&#160;|&nbsp;/g, " ").trim();
+const comparable = html => blankRates(html).replace(/&#160;|&nbsp;/g, " ").trim();
+const same = (a, b) => comparable(a) === comparable(b);
 
 export function pageOp(route, op, user) {
   const html = readBase(route);

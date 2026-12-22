@@ -14,7 +14,7 @@
     {{> film-media}}
     <div class="container model-hero__content">
       <div class="home-hero__intro">
-        <h1 class="hero__title" id="hero-title"><span>Аренда авто</span> <span>под такси в&nbsp;Москве</span> <span class="tone">от&nbsp;1600 рублей в сутки</span></h1>
+        <h1 class="hero__title" id="hero-title"><span>Аренда авто</span> <span>под такси в&nbsp;Москве</span> <span class="tone">от&nbsp;{{rate:min:rent/plain}} рублей в сутки</span></h1>
         <div class="home-hero__actions">
           <button class="btn" type="button" data-enquiry data-enquiry-short data-heading="Присоединиться к автопарку">Присоединиться к&nbsp;автопарку {{arrow}}</button>
         </div>
@@ -62,7 +62,7 @@
         <article class="format" data-reveal>
           <div class="format__label"><span class="tag" style="background:var(--bg-2)">Аренда</span><span class="text-muted" style="font-size:14px">{{rental_count}}</span></div>
           <h3 class="h2 format__title">Работаете на&nbsp;машине парка</h3>
-          <p class="format__price">от <b>1 600 ₽</b> / сутки</p>
+          <p class="format__price">от <b>{{rate:min:rent}} ₽</b> / сутки</p>
           <ul class="format__list">
             <li>{{i:check}}<span>Ставка и периоды оплаты фиксируются в договоре</span></li>
             <li>{{i:check}}<span>Сменить авто или класс можно в любое рабочее время</span></li>
@@ -76,11 +76,11 @@
         <article class="format format--dark on-dark" data-reveal style="--d:120">
           <div class="format__label"><span class="tag tag--orange">Аренда с выкупом</span><span style="font-size:14px;color:rgba(255,255,255,.5)">{{buyout_count}}</span></div>
           <h3 class="h2 format__title">Работаете&nbsp;- и&nbsp;машина становится вашей</h3>
-          <p class="format__price">от <b>2 000 ₽</b> / сутки</p>
+          <p class="format__price">от <b>{{rate:min:buyout}} ₽</b> / сутки</p>
           <ul class="format__list">
             <li>{{i:check}}<span>Программы выкупа на срок от 1,5 до 4 лет</span></li>
             <li>{{i:check}}<span>После последнего платежа автомобиль переходит в вашу собственность</span></li>
-            <li>{{i:check}}<span>Новинка парка - TENET T7 2025 года, выкуп за 4 000 ₽/сутки</span></li>
+            <li>{{i:check}}<span>Новинка парка - TENET T7 2025 года, выкуп за {{rate:tenet-t7:buyout}} ₽/сутки</span></li>
             <li>{{i:check}}<span>Поддержка 24/7 на всем сроке программы</span></li>
           </ul>
           <div class="format__foot">

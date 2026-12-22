@@ -1,6 +1,6 @@
 // Title, description и keywords для страниц, которые строятся из каталога: цены, сроки и характеристики берутся из cars.js.
 // Формулировки опираются на запросы из docs/data/yandex-moscow-2026-11-26.csv. Ручные значения для отдельных адресов - в seo-pages.json.
-module.exports = function meta({ cars, classes, byClass, byFormat, forOffer, money, models, priceDay, buyoutStart }) {
+module.exports = function meta({ cars, classes, byClass, byFormat, forOffer, money, models, priceDay, rentStart, buyoutStart }) {
   // Как модели называют в запросах по-русски.
   const spoken = {
     "tenet-t7": "тенет т7", "hongqi-h5": "хончи н5", "dongfeng-shine-max": "донгфенг шайн макс",
@@ -28,7 +28,7 @@ module.exports = function meta({ cars, classes, byClass, byFormat, forOffer, mon
   const minBuyout = car => Math.min(...car.buyout.map(offer => offer.price));
 
   const home = () => {
-    const start = priceDay("econom");
+    const start = rentStart;
     return {
       title: `Аренда авто под такси в Москве без залога от ${money(start)} ₽/сутки | Таксимания`,
       description: `Таксопарк «Таксимания»: аренда машин под Яндекс Такси в Москве без залога - ${models(cars.length)} от Эконома до Бизнеса от ${money(start)} ₽/сутки, выкуп от ${money(buyoutStart)} ₽/сутки. Официальный партнер Яндекс Go.`,

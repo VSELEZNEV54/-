@@ -8,6 +8,7 @@ import { exportBlog, exportSeo, promoteDrafts, snapshot } from "./content.mjs";
 import { db, now } from "./db.mjs";
 import { HttpError } from "./http.mjs";
 import { applyPage } from "./overrides.mjs";
+import { draftPrices, publishedPrices, rateReader } from "./prices.mjs";
 
 let running = null;
 export const publishState = () => running ? { running: true, id: running.id, log: running.log.slice(-4000), startedAt: running.startedAt } : { running: false };
@@ -48,13 +49,16 @@ function run(command, args, env, log) {
   });
 }
 
+const pricesFor = useDrafts => useDrafts ? draftPrices() : publishedPrices();
 const fileForRoute = route => route === "/" ? "index.html" : `${route.slice(1)}index.html`;
 
 async function buildInto(out, { useDrafts, log }) {
   const blogFile = path.join(config.paths.exportDir, useDrafts ? "blog.draft.json" : "blog.json");
   fs.writeFileSync(blogFile, JSON.stringify(exportBlog(useDrafts), null, 2));
+  const pricesFile = path.join(config.paths.exportDir, useDrafts ? "prices.draft.json" : "prices.json");
+  fs.writeFileSync(pricesFile, JSON.stringify(pricesFor(useDrafts), null, 2));
   fs.rmSync(out, { recursive: true, force: true });
-  const env = { TAXIMANIA_OUT: out, TAXIMANIA_CMS_BLOG: blogFile, TM_BUILD_OUT: out };
+  const env = { TAXIMANIA_OUT: out, TAXIMANIA_CMS_BLOG: blogFile, TAXIMANIA_CMS_PRICES: pricesFile, TM_BUILD_OUT: out };
   if (config.siteUrl) env.TAXIMANIA_SITE_URL = config.siteUrl;
   log.push(`Копирую исходники сайта из ${path.relative(ROOT, config.siteSource) || "."}\n`);
   const copyUploads = () => {
@@ -116,11 +120,12 @@ function applyAll(out, { useDrafts, saveBase, mode = "publish" }) {
     fs.renameSync(next, config.paths.base);
   }
   const closed = [];
+  const rates = rateReader(pricesFor(useDrafts));
   let applied = 0;
   for (const [route, page] of Object.entries(pages)) {
     const file = path.join(out, fileForRoute(route));
     if (!fs.existsSync(file)) continue;
-    const { html } = applyPage(fs.readFileSync(file, "utf8"), page, { mode, route, siteOrigin: config.siteUrl ? new URL(config.siteUrl).origin : "" });
+    const { html } = applyPage(fs.readFileSync(file, "utf8"), page, { mode, route, rates, siteOrigin: config.siteUrl ? new URL(config.siteUrl).origin : "" });
     fs.writeFileSync(file, html);
     applied++;
     if (page.seo?.noindex) closed.push(route);

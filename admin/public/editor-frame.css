@@ -5,6 +5,10 @@ html[data-cms-edit] { scroll-behavior: auto; }
 [data-cms-t] { cursor: text; border-radius: 4px; transition: box-shadow .15s, background-color .15s; }
 cms-t { display: inline; }
 [data-cms-t]:hover { box-shadow: 0 0 0 1px rgba(255, 67, 0, .55); }
+/* Цена: щелчок открывает окно цены, а не правку текста. */
+[data-cms-edit] data[data-rate] { position: relative; z-index: 2; cursor: pointer; border-radius: 4px; text-decoration: underline dotted 2px #ff4300; text-underline-offset: .18em; transition: background-color .15s; }
+[data-cms-edit] data[data-rate]:hover { background: rgba(255, 67, 0, .16); }
+.stat--orange data[data-rate] { text-decoration-color: #fff !important; }
 .cms-editing { outline: none; box-shadow: 0 0 0 2px #ff4300 !important; background: rgba(255, 255, 255, .85); color: #2d2d2d; }
 .on-dark .cms-editing, .format--dark .cms-editing { background: rgba(0, 0, 0, .55); color: #fff; }
 .cms-saving { opacity: .6; }

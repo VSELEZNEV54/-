@@ -3,7 +3,7 @@ import { $, api, busy, confirmDialog, esc, fail, icon, overlay, toast, when } fr
 
 const ACTIONS = {
   "login.ok": "Вход", "login.fail": "Неверный пароль", "login.totp_fail": "Неверный код 2FA", "totp.enrolled": "Подключил аутентификатор",
-  publish: "Публикация сайта", "page.discard": "Отмена правок страницы", "article.create": "Новая статья", "article.save": "Правка статьи",
+  publish: "Публикация сайта", "page.discard": "Отмена правок страницы", "price.save": "Изменение цен", "price.discard": "Отмена новых цен", "article.create": "Новая статья", "article.save": "Правка статьи",
   "article.delete": "Удаление статьи", "integration.save": "Настройка интеграции", "lead.status": "Статус заявки", "lead.delete": "Удаление заявки",
   "user.create": "Новый пользователь", "user.update": "Изменение пользователя", "user.reset_totp": "Сброс 2FA", "user.password": "Новый пароль пользователя",
   "me.password": "Смена своего пароля", "cli.password": "Пароль из консоли", "cli.reset_totp": "Сброс 2FA из консоли"

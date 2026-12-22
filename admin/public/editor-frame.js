@@ -16,8 +16,27 @@
     const { type } = event.data;
     if (type === "op-result") waiting.get(event.data.id)?.(event.data), waiting.delete(event.data.id);
     if (type === "apply") applyLocal(event.data.op);
+    if (type === "rates") applyRates(event.data.rates);
     if (type === "scroll-to") blockEl(event.data.block)?.scrollIntoView({ behavior: "smooth", block: "start" });
   });
+
+  /* ---------- Цены ---------- */
+  // Цена правится в окне панели и сразу меняется во всех местах открытой страницы.
+  function applyRates(rates) {
+    const money = value => String(value).replace(/\B(?=(\d{3})+$)/g, " ");
+    document.querySelectorAll("data[data-rate]").forEach(el => {
+      const key = el.dataset.rate, price = rates[key.replace("/plain", "")];
+      const text = key.endsWith("/plain") ? String(price) : money(price);
+      if (!price || el.textContent === text) return;
+      el.value = price;
+      el.textContent = text;
+      el.classList.add("cms-saved");
+      setTimeout(() => el.classList.remove("cms-saved"), 1600);
+    });
+    document.querySelectorAll("[data-rate-text]").forEach(el => {
+      el.textContent = el.dataset.rateText.replace(/\{([^}]+)\}/g, (all, key) => rates[key] ? money(rates[key]) : all);
+    });
+  }
 
   const blockEl = key => document.querySelector(`[data-cms-block="${CSS.escape(key)}"]`);
   const blocks = () => Array.from(document.querySelectorAll("[data-cms-block]"));
@@ -150,6 +169,13 @@
     }
     // Ссылки, кнопки и формы в редакторе не срабатывают: клик ставит курсор в текст.
     if (event.target.closest("a, button, label, summary")) event.preventDefault();
+    // Карточки машин целиком накрыты ссылкой, поэтому цену ищем и под ней.
+    const rate = document.elementsFromPoint(event.clientX, event.clientY).find(el => el.matches("data[data-rate]"));
+    if (rate) {
+      if (editing) finishEdit();
+      send({ type: "price", key: rate.dataset.rate.replace("/plain", "") });
+      return;
+    }
     const unit = event.target.closest("[data-cms-t]");
     if (unit && !unit.closest("[hidden]")) startEdit(unit);
     else if (editing && !event.target.closest(".cms-editing")) finishEdit();
