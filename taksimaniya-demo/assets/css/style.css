@@ -48,7 +48,7 @@
   --pad: 40px;
   --header-h: 84px;
   --dock-end: max(var(--pad), env(safe-area-inset-right, 0px));
-  --dock-bottom: max(20px, env(safe-area-inset-bottom, 0px));
+  --dock-bottom: calc(max(20px, env(safe-area-inset-bottom, 0px)) + var(--dock-lift, 0px));
   --dock-launcher: 76px;
 
   --ease: cubic-bezier(.22, .8, .2, 1);
@@ -694,7 +694,7 @@ button[aria-busy="true"] { opacity: .7; cursor: progress; }
 }
 
 @media (max-width: 860px) {
-  :root { --dock-launcher: 64px; --dock-bottom: max(10px, env(safe-area-inset-bottom, 0px)); }
+  :root { --dock-launcher: 64px; --dock-bottom: calc(max(10px, env(safe-area-inset-bottom, 0px)) + var(--dock-lift, 0px)); }
   .float-cta {
     inset-inline: max(var(--pad), env(safe-area-inset-left, 0px)) calc(var(--dock-end) + var(--dock-launcher) + 8px);
     max-width: 440px; margin-inline: auto; transform: translateY(12px); justify-content: space-between;
@@ -707,24 +707,26 @@ button[aria-busy="true"] { opacity: .7; cursor: progress; }
   .contact-launcher.icon-btn { font-size: 29px; }
 }
 
-/* ---------- Cookie ---------- */
+/* ---------- Cookie ----------
+   Узкая плашка у нижнего края. Пока она открыта, на небольших экранах кнопки внизу поднимаются над ней (--dock-lift). */
 .cookie-note {
-  position: fixed; inset: auto var(--dock-end) calc(var(--dock-bottom) + var(--dock-launcher) + 12px) max(var(--pad), env(safe-area-inset-left, 0px)); z-index: 54;
-  max-width: 420px; padding: 20px; border-radius: var(--r-md); background: var(--card); box-shadow: var(--shadow), 0 0 0 1px var(--line);
+  position: fixed; left: max(var(--pad), env(safe-area-inset-left, 0px)); bottom: max(20px, env(safe-area-inset-bottom, 0px)); z-index: 54;
+  display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 4px 4px 4px 18px; border-radius: 999px;
+  background: rgba(45, 45, 45, .92); box-shadow: 0 20px 50px -16px rgba(0, 0, 0, .5); color: #fff;
 }
 .cookie-note[hidden] { display: none; }
-.cookie-note p { margin: 0; font-size: 14px; line-height: 1.45; color: var(--body-secondary); }
-.cookie-note a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
-.cookie-note__actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
-.cookie-note .btn { padding-inline: 12px; }
-@media (min-width: 1560px) {
-  .cookie-note { bottom: var(--dock-bottom); }
+.cookie-note p { margin: 0; font-size: 13px; line-height: 1.25; }
+.cookie-note a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.cookie-note .btn.btn--sm { min-height: 40px; padding: 0 18px; font-size: 14px; }
+.has-cookie-note .footer__bottom { padding-bottom: 84px; }
+@media (max-width: 1279px) {
+  .has-cookie-note { --dock-lift: 58px; }
 }
 @media (max-width: 860px) {
-  .cookie-note { padding: 16px; }
-  .cookie-note p { font-size: 13px; line-height: 1.4; }
-  .cookie-note__actions { margin-top: 12px; }
-  .cookie-note .btn { min-height: 44px; }
+  .cookie-note { bottom: max(10px, env(safe-area-inset-bottom, 0px)); }
+}
+@media (max-width: 480px) {
+  .cookie-note { right: max(var(--pad), env(safe-area-inset-right, 0px)); }
 }
 
 /* ---------- Dialog ---------- */

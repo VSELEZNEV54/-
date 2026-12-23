@@ -901,18 +901,19 @@
   }
 
   /* ---------- Cookie ----------
-     Ответ хранится в этом браузере. Отказ читает и код счетчика в <head>: при нем Метрика не загружается. */
+     Ответ хранится в этом браузере, повторно плашка не появляется. */
   const cookieNote = $("[data-cookie-note]");
   if (cookieNote && !/\/(site-)?preview\//.test(location.pathname)) {
-    let choice = null;
-    try { choice = localStorage.getItem("tm-cookie"); } catch (e) {}
-    cookieNote.hidden = Boolean(choice);
-    cookieNote.addEventListener("click", event => {
-      const button = event.target.closest("[data-cookie-choice]");
-      if (!button) return;
-      try { localStorage.setItem("tm-cookie", button.dataset.cookieChoice); } catch (e) {}
-      if (button.dataset.cookieChoice === "no") window.tmMetrikaOff?.();
-      cookieNote.hidden = true;
+    let seen = null;
+    try { seen = localStorage.getItem("tm-cookie"); } catch (e) {}
+    const show = visible => {
+      cookieNote.hidden = !visible;
+      document.documentElement.classList.toggle("has-cookie-note", visible);
+    };
+    show(!seen);
+    $("button", cookieNote).addEventListener("click", () => {
+      try { localStorage.setItem("tm-cookie", "yes"); } catch (e) {}
+      show(false);
     });
   }
 
