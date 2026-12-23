@@ -16,7 +16,8 @@ const started = Date.now();
 const NODE_SHIMS = { "node:fs": "fs.mjs", "node:path": "path.mjs", "node:crypto": "crypto.mjs", "node:vm": "vm.mjs", "node:sqlite": "sqlite.mjs" };
 const SWAP = {
   [path.join(LIB, "config.mjs")]: path.join(HERE, "shims/config.mjs"),
-  [path.join(LIB, "http.mjs")]: path.join(HERE, "shims/http.mjs")
+  [path.join(LIB, "http.mjs")]: path.join(HERE, "shims/http.mjs"),
+  [path.join(LIB, "mail.mjs")]: path.join(HERE, "shims/mail.mjs")
 };
 const shims = {
   name: "panel-demo-shims",

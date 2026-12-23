@@ -1,4 +1,4 @@
-/* Таксимания: Service Worker для роликов. Отдает видео из Cache Storage, которое заполняет assets/js/preloader.js.
+/* Таксимания: Service Worker для роликов. Отдает видео из Cache Storage, которое заполняет assets/js/films.js.
    Видео запрашивается кусками (Range), поэтому из полного файла в кэше вырезаем нужный диапазон и отвечаем 206. */
 const CACHE = "tm-video";
 

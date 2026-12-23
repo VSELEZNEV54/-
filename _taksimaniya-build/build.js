@@ -22,6 +22,9 @@ const buyoutUrl = "/vykup-avto/";
 const catalogUrl = format => format === "buyout" ? buyoutUrl : rentalUrl;
 const earningsUrl = "/zarabotok-v-taksi/";
 const blogUrl = "/blog/";
+// Служебные страницы: открываются по ссылке, но закрыты от поиска и не попадают в sitemap.
+const thanksUrl = "/thanks/";
+const closedPages = new Set([thanksUrl]);
 const byFormat = format => cars.filter(car => format === "buyout" ? car.buyout.length : car.rent);
 const byClass = key => byFormat("rent").filter(car => car.cls === key);
 const forOffer = (car, format) => plansFor(car).filter(plan => !format || plan.format === format);
@@ -46,9 +49,10 @@ const models = n => `${n} ${({ one: "модель", few: "модели", many: "
 const esc = value => String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
 const icon = name => `<svg class="icon" aria-hidden="true"><use href="#i-${name}"></use></svg>`;
 const arrow = `<span class="btn__icon">${icon("arrow")}${icon("arrow")}</span>`;
-const featuredHomeId = "tenet-t7";
 const regularPlan = car => plansFor(car).find(plan => plan.key === "rent-later") || plansFor(car)[0];
-const regularDailyPrice = car => regularPlan(car).daily;
+// Ключ цены, которую показывает карточка. По ней же каталог сортируется от дешевых к дорогим.
+const cardRate = (car, onHome, format) => `${car.id}:${format === "buyout" || !car.rent ? "buyout" : onHome ? regularPlan(car).key : "rent"}`;
+const cheapFirst = (list, onHome, format) => [...list].sort((a, b) => price(cardRate(a, onHome, format)) - price(cardRate(b, onHome, format)));
 const priceDay = key => price(`min:rent:${key}`);
 
 function actions(car, withArrow = false, format) {
@@ -71,7 +75,7 @@ function buyoutSpan(car) {
 function card(car, onHome, format) {
   const name = esc(car.name);
   const cls = esc(classes[car.cls].name);
-  const dailyKey = `${car.id}:${format === "buyout" || !car.rent ? "buyout" : onHome ? regularPlan(car).key : "rent"}`;
+  const dailyKey = cardRate(car, onHome, format);
   const images = car.img.slice(0, 3);
   const photos = images.map((src, i) => `<img${i ? "" : ' class="is-active"'} src="${esc(src)}" alt="${name} под такси - ${format === "buyout" ? "выкуп" : "аренда"} в Москве, фото ${i + 1}" loading="lazy" decoding="async" width="1100" height="733">`);
   const tags = [`<span class="tag">${cls}</span>`];
@@ -108,7 +112,7 @@ function card(car, onHome, format) {
 const cardsHtml = (list, onHome = false, format) => list.map(car => card(car, onHome, format)).join("\n");
 
 function catalogVars(format, key = "") {
-  const list = key ? byClass(key) : byFormat(format);
+  const list = cheapFirst(key ? byClass(key) : byFormat(format), false, format);
   const links = [["", { name: "Все классы", url: rentalUrl }], ...Object.entries(classes)];
   const filters = links.map(([id, tariff]) => `<a class="chip" data-catalog-link href="${tariff.url}#catalog"${id === key ? ' aria-current="page"' : ""}>${esc(tariff.name)}</a>`);
   return {
@@ -151,6 +155,7 @@ function calcVars(car, format) {
 const OG_SIZE = [1200, 630];
 const ogSources = new Map();
 function ogCover(route, image, spec) {
+  if (closedPages.has(route)) return { image: esc(absolute(image)), image_meta: "" };
   const slug = route === "/" ? "glavnaya" : route.replace(/^\/|\/$/g, "").replaceAll("/", "-").replace(/\.html$/, "");
   const cover = `assets/img/og/${slug}.jpg`;
   ogSources.set(cover, { file: cover, image: image.split("?")[0], ...spec });
@@ -335,7 +340,7 @@ function metrikaScript() {
   const id = seoConfig.yandex.metrika;
   return `
 <!-- Yandex.Metrika counter -->
-<script>(function(){try{if(localStorage.getItem("tm-cookie")==="no")return}catch(e){}if(location.hostname!==${JSON.stringify(site.hostname)}||/\\/(site-)?preview\\//.test(location.pathname))return;(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();k=e.createElement(t);a=e.getElementsByTagName(t)[0];k.async=1;k.src=r;a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym(${id},"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});window.tmGoal=function(goal){ym(${id},"reachGoal",goal)};window.tmMetrikaOff=function(){ym(${id},"destruct");window.tmGoal=null;document.cookie.split("; ").forEach(function(c){var n=c.split("=")[0];if(n.indexOf("_ym")===0)["","; domain=."+location.hostname].forEach(function(d){document.cookie=n+"=; path=/; max-age=0"+d})})}})()</script>
+<script>(function(){try{if(localStorage.getItem("tm-cookie")==="no")return}catch(e){}if(location.hostname!==${JSON.stringify(site.hostname)}||/\\/(site-)?preview\\//.test(location.pathname))return;(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();k=e.createElement(t);a=e.getElementsByTagName(t)[0];k.async=1;k.src=r;a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");ym(${id},"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:true});window.tmGoal=function(goal,done){ym(${id},"reachGoal",goal,{},done)};window.tmMetrikaOff=function(){ym(${id},"destruct");window.tmGoal=null;document.cookie.split("; ").forEach(function(c){var n=c.split("=")[0];if(n.indexOf("_ym")===0)["","; domain=."+location.hostname].forEach(function(d){document.cookie=n+"=; path=/; max-age=0"+d})})}})()</script>
 <noscript><img src="https://mc.yandex.ru/watch/${id}" style="position:absolute;left:-9999px" alt=""></noscript>
 <!-- /Yandex.Metrika counter -->`;
 }
@@ -374,13 +379,9 @@ const add = (route, template, vars) => {
     if (seenMeta.has(key)) throw Error(`Повторяется ${field} у ${route} и ${seenMeta.get(key)}`);
     seenMeta.set(key, route);
   }
-  if (publishUrl && !meta.keywords_meta) console.warn(`Нет keywords: ${route}`);
+  if (publishUrl && !meta.keywords_meta && !closedPages.has(route)) console.warn(`Нет keywords: ${route}`);
   pages.set(file, relativeLinks(render(template, page), file));
 };
-const homeCars = [
-  ...cars.filter(car => car.id === featuredHomeId),
-  ...cars.filter(car => car.id !== featuredHomeId).sort((a, b) => regularDailyPrice(b) - regularDailyPrice(a))
-];
 const fleetFiles = filmFiles("fleet-drive", "assets/img");
 function versionedFilmAsset(file) {
   const hash = createHash("sha256").update(fs.readFileSync(path.join(OUT, file)));
@@ -405,7 +406,7 @@ const buyoutFilm = {
   mobilePoster: buyoutReel.poster, portraitPoster: buyoutReel.poster
 };
 
-// Предзагрузка роликов: список для экрана загрузки (assets/js/preloader.js) и Service Worker (sw.js).
+// Список роликов для фоновой загрузки (assets/js/films.js) и Service Worker (sw.js).
 // wide - ролики для широкого экрана, portrait - для вертикального, как их выбирает main.js.
 // Ролик в шапке каталога аренды меняется вместе с фильтром: кроссоверы и седаны - склейки проездов, электромобили - проезд электромобиля.
 const montageFilm = (slug, posterCar) => versionFilm({
@@ -428,8 +429,7 @@ const preloadManifest = {
   wide: preloadList(film => film.src),
   portrait: preloadList(film => film === homeFilm ? film.mobileSrc : film.portraitSrc || film.mobileSrc || film.src)
 };
-const preloadVersion = createHash("sha256").update(JSON.stringify(preloadManifest)).digest("hex").slice(0, 12);
-fs.writeFileSync(path.join(OUT, "preload.json"), JSON.stringify({ version: preloadVersion, ...preloadManifest }) + "\n");
+fs.writeFileSync(path.join(OUT, "preload.json"), JSON.stringify(preloadManifest) + "\n");
 // Ролики перед публикацией: у каждого .mp4 должен быть сжатый .webm от npm run video, иначе релиз не собирается.
 const usedVideos = new Set(preloadFilms.flatMap(film => Object.values(film))
   .filter(url => /\.mp4(\?|$)/.test(url)).map(url => url.split("?")[0]));
@@ -456,11 +456,6 @@ if (OUT !== path.resolve(__dirname, "..", "taksimaniya-demo")) {
   });
   prune("assets/video");
 }
-Object.assign(defaults, {
-  preload_version: preloadVersion,
-  preloader_css: versionedFilmAsset("assets/css/preloader.css"),
-  preloader_js: versionedFilmAsset("assets/js/preloader.js")
-});
 const coverImage = "assets/img/cars/tiggo8-1.webp";
 // Организация описана один раз; статьи ссылаются на нее по @id.
 const orgId = absolute("/") + "#organization";
@@ -566,7 +561,7 @@ add("/", "index", {
   ...calcVars(), ...filmVars(homeFilm), cur: "home", fleet_count: models(cars.length), meta: metaFor.home(),
   head_extra: organizationScript, verification: verificationMeta,
   float_label: `Аренда от <b>${rate("min:rent")} ₽/сутки</b>`,
-  fleet_cards: cardsHtml(homeCars, true), article_cards: articleCards(freshArticles.slice(0, 6)),
+  fleet_cards: cardsHtml(cheapFirst(cars, true), true), article_cards: articleCards(freshArticles.slice(0, 6)),
   review_cards: reviewCards(reviews.slice(0, 9)),
   reviews_cta: `<a class="btn" href="/otzyvy/">Все отзывы ${arrow}</a>`,
   quiz_classes: Object.entries(classes).map(([key, cl]) => `<label class="quiz-choice"><input type="radio" name="tariff" value="${key}"><span><b>${esc(cl.name)}</b></span></label>`).join(""),
@@ -693,6 +688,17 @@ addInfo(earningsUrl, {
 // Марки считаем по каталогу, чтобы текст о парке не расходился с карточками машин.
 const fleetBrands = [...new Set(cars.map(car => car.name.split(" ")[0]))];
 const brandsLabel = n => `${n} ${({ one: "марки", few: "марок", many: "марок" })[plural.select(n)]}`;
+
+// Сюда форма переводит после отправки заявки (main.js). По этому адресу рекламные системы считают конверсию.
+addInfo(thanksUrl, {
+  nav: "", name: "Спасибо, заявка отправлена", crumb: "Заявка отправлена", faq: null,
+  title: "Заявка отправлена | Таксимания",
+  description: "Заявка на аренду или выкуп автомобиля отправлена. Менеджер «Таксимании» перезвонит вам.",
+  intro: "Менеджер перезвонит в ближайшее время, обычно в течение 10 минут. А пока проверьте, какие документы понадобятся для выдачи.",
+  cta: `<a class="btn" href="tel:${seoConfig.company.telephone.replace(/[^+\d]/g, "")}">Позвонить самому ${arrow}</a><a class="btn btn--outline" href="${rentalUrl}#catalog">Смотреть автомобили ${arrow}</a>`,
+  content: "{{> requirements}}{{> contact-cards}}",
+  vars: { eyebrow: "Заявка принята", robots: "noindex, follow" }
+});
 
 addInfo("/o-kompanii/", {
   nav: "company", name: "О компании",
@@ -934,7 +940,8 @@ const keep = new Set([...pages.keys(), ...aliasFiles.keys()]);
   }
 })(OUT);
 
-const sitemap = Array.from(pages.keys(), filename => {
+const publicPages = [...pages].filter(([filename]) => !closedPages.has("/" + filename.replace(/index\.html$/, "")));
+const sitemap = publicPages.map(([filename]) => {
   const route = "/" + filename.replace(/index\.html$/, "");
   const date = lastmod.get(route);
   return `  <url><loc>${esc(absolute(route))}</loc>${date ? `<lastmod>${date}</lastmod>` : ""}</url>`;
@@ -984,7 +991,7 @@ if (publishUrl) {
 
 // Манифест публичных страниц для IndexNow: адрес и хеш HTML. Скрипт indexnow.mjs сравнивает его с опубликованной версией.
 if (publishUrl) {
-  const manifest = Object.fromEntries(Array.from(pages, ([filename, html]) =>
+  const manifest = Object.fromEntries(publicPages.map(([filename, html]) =>
     [absolute("/" + filename.replace(/index\.html$/, "")), createHash("sha256").update(html).digest("hex").slice(0, 16)]));
   fs.writeFileSync(path.join(OUT, "seo-manifest.json"), JSON.stringify(manifest, null, 2) + "\n");
   const key = process.env.INDEXNOW_KEY;

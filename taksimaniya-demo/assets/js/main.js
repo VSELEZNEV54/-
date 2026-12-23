@@ -168,10 +168,13 @@
     const mobileFilm = matchMedia(isHomeFilm ? "(max-width: 760px) and (orientation: portrait)" : "(max-width: 760px)");
     const portraitFilm = video.dataset.portraitSrc && matchMedia("(max-aspect-ratio: 3/4)");
     let inView = !("IntersectionObserver" in window);
+    // Ролик не спорит за канал с текстом, шрифтами и картинками: до загрузки страницы видна обложка.
+    // Если что-то на странице грузится долго (например, счетчик), больше трех секунд не ждем.
+    let pageReady = document.readyState === "complete";
+    const startFilm = () => { if (!pageReady) { pageReady = true; syncLoop(); } };
 
     function syncLoop() {
-      // Пока виден экран загрузки, ролик качает preloader.js: плеер подключится после него и возьмет файл из кэша.
-      if (root.classList.contains("tm-preloading")) return;
+      if (!pageReady) return;
       const autoplay = canAnimate.matches && !navigator.connection?.saveData;
       if (!autoplay) video.classList.remove("is-ready");
       if (document.hidden || !inView || !autoplay) {
@@ -209,7 +212,8 @@
     portraitFilm?.addEventListener("change", syncLoop);
     navigator.connection?.addEventListener("change", syncLoop);
     document.addEventListener("visibilitychange", syncLoop);
-    document.addEventListener("tm:preloaded", syncLoop);
+    addEventListener("load", startFilm, { once: true });
+    setTimeout(startFilm, 3000);
     video.addEventListener("tm:film", syncLoop);
     syncLoop();
   }
@@ -262,7 +266,7 @@
     const cls = CLASSES[form.elements.tariff.value];
     if (!dlg.dataset.question) $("[data-dialog-text]", dlg).textContent = car && format === "rent"
       ? "Менеджер перезвонит, проверит, свободна ли эта машина, и согласует время осмотра в офисе."
-      : FUNNEL_TEXT[format];
+      : enquiryTrigger.dataset.text || FUNNEL_TEXT[format];
     const heading = $("[data-title]", dlg);
     const funnelHeading = format === "buyout" ? "Заявка на выкуп" : "Заявка на аренду";
     if (car) heading.textContent = funnelHeading;
@@ -471,6 +475,14 @@
     } catch (e) {}
   }
 
+  // Цель в Яндекс Метрике. Ждем, пока счетчик ее отправит, но недолго: дальше страница меняется на «Спасибо».
+  // На стенде и после отказа от cookie счетчика нет, и функции тоже.
+  const reachGoal = goal => new Promise(resolve => {
+    if (!window.tmGoal) return resolve();
+    setTimeout(resolve, 800);
+    window.tmGoal(goal, resolve);
+  });
+
   // Возвращает "sent", "demo" (на стенде нет сервера) или "error".
   async function sendLead(form, extra = {}) {
     const el = name => form.elements[name]?.value?.trim() || "";
@@ -487,8 +499,7 @@
         credentials: "omit", keepalive: true, signal: AbortSignal.timeout ? AbortSignal.timeout(12000) : undefined
       });
       if (response.ok) {
-        // Цель «lead» в Яндекс Метрике. На стенде счетчика нет, и функции тоже.
-        window.tmGoal?.("lead");
+        await reachGoal("lead");
         return "sent";
       }
       if ([404, 405, 501].includes(response.status)) {
@@ -538,17 +549,33 @@
     button.disabled = true;
     button.setAttribute("aria-busy", "true");
     const result = await sendLead(form);
+    if (result === "sent") {
+      form.reset();
+      location.assign(siteUrl("/thanks/"));
+      return;
+    }
     delete form.dataset.sending;
     button.disabled = false;
     button.removeAttribute("aria-busy");
     showLeadError(form, result === "error");
     if (result === "error") return;
-    if (result === "demo" && box) markDemo(box);
+    if (box) markDemo(box);
     form.reset();
     if (ok) {
       form.hidden = true; ok.hidden = false;
       const t = $("[data-success-title]", ok); t && t.focus({ preventScroll: true });
     }
+  });
+  // Посетитель вернулся со страницы «Спасибо» кнопкой «Назад»: форма снова свободна.
+  addEventListener("pageshow", e => {
+    if (!e.persisted) return;
+    $$("form[data-sending]").forEach(form => {
+      delete form.dataset.sending;
+      const button = $('button[type="submit"]', form);
+      button.disabled = false;
+      button.removeAttribute("aria-busy");
+    });
+    if (dlg?.open) dlg.close();
   });
   document.addEventListener("click", e => {
     const again = e.target.closest("[data-form-again]");
@@ -1071,11 +1098,11 @@
     const empty = $("#catalog-empty");
     const sort = $("#sort");
     const params = new URLSearchParams(location.search);
-    const defaults = { body: "all", fuel: "all", sort: "popular" };
+    const defaults = { body: "all", fuel: "all", sort: "cheap" };
     const filterValues = {
       body: new Set(["sedan", "crossover"]),
       fuel: new Set(["electro"]),
-      sort: new Set(["cheap", "expensive"])
+      sort: new Set(["expensive"])
     };
     const state = { ...defaults };
     for (const key of Object.keys(defaults)) {
@@ -1102,8 +1129,7 @@
         (state.body === "all" || state.body === card.dataset.body) &&
         (state.fuel === "all" || state.fuel === card.dataset.fuel));
       const sortPrice = card => Number(card.dataset.price);
-      if (state.sort === "cheap") list.sort((a, b) => sortPrice(a) - sortPrice(b));
-      if (state.sort === "expensive") list.sort((a, b) => sortPrice(b) - sortPrice(a));
+      list.sort((a, b) => state.sort === "expensive" ? sortPrice(b) - sortPrice(a) : sortPrice(a) - sortPrice(b));
       grid.replaceChildren(...list);
       if (promo && list.length) grid.append(promo);
       empty.hidden = list.length > 0;

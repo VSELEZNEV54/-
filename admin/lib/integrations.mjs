@@ -4,6 +4,7 @@ import { config } from "./config.mjs";
 import { describeLead } from "./catalog.mjs";
 import { db, json, now } from "./db.mjs";
 import { HttpError } from "./http.mjs";
+import { sendMail } from "./mail.mjs";
 
 const TIMEOUT = 10_000;
 
@@ -39,6 +40,9 @@ function leadLines(lead) {
     ["Источник", [utm.utm_source, utm.utm_medium, utm.utm_campaign].filter(Boolean).join(" / ") || lead.referrer]
   ].filter(([, value]) => value);
 }
+
+const EMAIL = /^[^\s@<>",;:]+@[a-z0-9-]+(\.[a-z0-9-]+)+$/i;
+const emailList = value => [...new Set(String(value || "").split(/[\s,;]+/).filter(Boolean))];
 
 const escHtml = value => String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 
@@ -81,6 +85,50 @@ export const INTEGRATIONS = {
         body: { chat_id: settings.chatId, text, parse_mode: "HTML", disable_web_page_preview: true }
       });
       return `Сообщение ${data.result?.message_id ?? ""} отправлено`;
+    }
+  },
+
+  email: {
+    title: "Почта",
+    summary: "Письмо с заявкой на один или несколько адресов: менеджерам, рекламному агентству.",
+    openUrl: () => "https://id.yandex.ru/security/app-passwords",
+    openLabel: "Пароли приложений Яндекса",
+    fields: [
+      { key: "to", label: "Кому отправлять", placeholder: "manager@example.ru, agency@example.ru", help: "Несколько адресов через запятую. Получатели видят адреса друг друга." },
+      { key: "login", label: "Ящик, с которого уходят письма", placeholder: "taksimania@yandex.ru" },
+      { key: "password", label: "Пароль приложения", secret: true, placeholder: "не основной пароль от почты" },
+      { key: "host", label: "Сервер SMTP", placeholder: "smtp.yandex.ru", help: "Пусто - smtp.yandex.ru. Для Mail.ru укажите smtp.mail.ru." },
+      { key: "port", label: "Порт", placeholder: "465", help: "Пусто - 465." }
+    ],
+    steps: [
+      "Возьмите отдельный почтовый ящик, с которого будут уходить письма, например на Яндексе.",
+      "В настройках этого ящика разрешите почтовые программы и создайте пароль приложения для почты.",
+      "Впишите адреса получателей, ящик и пароль приложения в поля ниже.",
+      "Нажмите «Проверить» - на все адреса придет тестовая заявка. Проверьте и папку «Спам».",
+      "Если панель пишет, что порт недоступен, попросите поддержку хостинга открыть исходящий порт 465 для этого сервера."
+    ],
+    validate(settings) {
+      const to = emailList(settings.to);
+      if (!to.length) throw new HttpError(400, "Укажите, кому отправлять письма");
+      const wrong = to.find(address => !EMAIL.test(address));
+      if (wrong) throw new HttpError(400, `Проверьте адрес получателя: ${wrong}`);
+      if (to.length > 10) throw new HttpError(400, "Не больше 10 получателей");
+      if (!EMAIL.test(settings.login || "")) throw new HttpError(400, "Ящик отправителя: полный адрес, например taksimania@yandex.ru");
+      if (!settings.password) throw new HttpError(400, "Вставьте пароль приложения");
+      if (settings.host && !/^[a-z0-9-]+(\.[a-z0-9-]+)+$/i.test(settings.host)) throw new HttpError(400, "Сервер SMTP: например, smtp.yandex.ru");
+      if (settings.port && !["465", "587", "2525"].includes(settings.port)) throw new HttpError(400, "Порт: 465, 587 или 2525");
+    },
+    async send(settings, lead, test = false) {
+      const info = describeLead(lead);
+      const to = emailList(settings.to);
+      await sendMail({
+        host: settings.host || "smtp.yandex.ru", port: Number(settings.port || 465),
+        login: settings.login, password: settings.password, from: settings.login, to,
+        client: config.siteUrl ? new URL(config.siteUrl).hostname : "localhost",
+        subject: `${test ? "Тестовая заявка" : `Заявка №${lead.id}`} с сайта${info.carName ? ` - ${info.carName}` : ""}`,
+        text: leadLines(lead).map(([label, value]) => `${label}: ${value}`).join("\n") + "\n"
+      });
+      return `Письмо отправлено: ${to.join(", ")}`;
     }
   },
 

@@ -278,16 +278,16 @@ export function applyPage(html, page, { mode = "publish", route = "/", assets = 
   return { html: "<!doctype html>\n" + document.documentElement.outerHTML, stale };
 }
 
-// Страница внутри панели: без экрана загрузки, закрыта от индексации, ссылки считаются от адреса страницы.
+// Страница внутри панели: без фоновой загрузки роликов, закрыта от индексации, ссылки считаются от адреса страницы.
 function prepareForPanel(document, { mode, route, assets, carsUrl }) {
   const head = document.head;
   const base = document.createElement("base");
   base.setAttribute("href", route);
   head.prepend(base);
   setMeta(document, "name", "robots", "noindex, nofollow");
-  document.querySelectorAll('[data-preloader], script[src*="preloader"], link[href*="preloader"]').forEach(el => el.remove());
+  document.querySelectorAll('script[src*="films.js"]').forEach(el => el.remove());
   for (const script of Array.from(document.querySelectorAll("script:not([src])"))) {
-    if (/tm-preloading|__taxiReady/.test(script.textContent)) script.remove();
+    if (/__taxiReady/.test(script.textContent)) script.remove();
   }
   // Калькулятор и подбор в предпросмотре считают по ценам черновика.
   if (carsUrl) document.querySelector('script[src*="cars.js"]')?.setAttribute("src", carsUrl);

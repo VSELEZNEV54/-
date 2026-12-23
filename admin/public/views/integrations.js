@@ -1,8 +1,9 @@
-// Интеграции: Telegram, Битрикс24, amoCRM, вебхук. У каждой - пошаговая инструкция и проверка связи.
+// Интеграции: Telegram, почта, Битрикс24, amoCRM, вебхук. У каждой - пошаговая инструкция и проверка связи.
 import { $, api, busy, esc, fail, icon, overlay, toast } from "../lib.js";
 
 const LOOK = {
   telegram: { bg: "#229ED9", mark: '<svg viewBox="0 0 24 24" width="26" height="26" fill="#fff" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13 1.4 11.5c-1-.3-1.1-1 .2-1.5L20.5 2.8c.9-.3 1.7.2 1.4 1.5z"/></svg>' },
+  email: { bg: "#ff6a00", mark: icon("send") },
   bitrix24: { bg: "#2FC6F6", mark: "24" },
   amocrm: { bg: "#1C78B5", mark: "amo" },
   webhook: { bg: "#2d2d2d", mark: icon("link") }

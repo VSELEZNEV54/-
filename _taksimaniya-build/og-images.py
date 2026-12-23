@@ -128,7 +128,7 @@ def wrap(text, size, weight, limit):
     return lines + [line] if line else lines
 
 
-# ---------- Знак «Такси Мания» в векторе (геометрия как в partials/preloader.html, viewBox 270 × 424) ----------
+# ---------- Знак «Такси Мания» в векторе (viewBox 270 × 424) ----------
 def bezier(p0, p1, p2, p3, steps=40):
     return [tuple((1 - t) ** 3 * a + 3 * (1 - t) ** 2 * t * b + 3 * (1 - t) * t ** 2 * c + t ** 3 * d
                   for a, b, c, d in zip(p0, p1, p2, p3)) for t in (i / steps for i in range(steps + 1))]
