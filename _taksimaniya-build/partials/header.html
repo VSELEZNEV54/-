@@ -38,7 +38,7 @@
         <a class="nav__link" href="/kontakty/"{{cur:contacts}}>Контакты</a>
       </nav>
       <div class="header__right">
-        <div class="header__phone"><a href="tel:+74950851616">+7 (495) 085-16-16</a><span>Работаем&nbsp;круглосуточно</span></div>
+        <div class="header__phone"><a href="tel:+74950851616">+7 (495) 085-16-16</a><button {{callback}}>Заказать обратный звонок</button></div>
         <button class="btn btn--sm header__cta" type="button" data-enquiry data-enquiry-short data-format="rent" data-heading="Аренда автомобиля"><span class="header__cta-long">Арендовать авто</span><span class="header__cta-short">Арендовать</span> {{i:arrow-ur}}</button>
         <button class="icon-btn burger" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Открыть меню">{{i:menu}}</button>
       </div>
@@ -68,6 +68,7 @@
   </nav>
   <div class="mobile-menu__foot">
     <a class="phone-big" href="tel:+74950851616">+7 (495) 085-16-16</a>
+    <button class="callback-link" {{callback}}>Заказать обратный звонок</button>
     <span class="text-muted">Работаем круглосуточно · Загородное шоссе, 1к2с10 и Салтыковская улица, 5к2</span>
     <button class="btn btn--block" type="button" data-enquiry data-enquiry-short data-format="rent" data-heading="Аренда автомобиля">Арендовать авто {{arrow}}</button>
   </div>

@@ -11,6 +11,7 @@
         <h3>Телефон</h3>
         <a class="footer__contact" href="tel:+74950851616">+7 (495) 085-16-16</a>
         <p>Круглосуточно</p>
+        <button class="callback-link" {{callback}}>Заказать обратный звонок</button>
       </div>
       <div class="footer__offices">
         <h3>Офис выдачи</h3>
@@ -88,6 +89,7 @@
 <div class="float-cta" inert>
   <span class="float-cta__price">{{float_label}}</span>
   {{float_cta}}
+  <button class="float-cta__callback" {{callback}} aria-label="Заказать обратный звонок">{{i:callback}}<span>Обратный звонок</span></button>
   <a class="icon-btn" href="tel:+74950851616" aria-label="Позвонить: +7 (495) 085-16-16">{{i:phone}}</a>
 </div>
 

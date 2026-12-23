@@ -7,7 +7,10 @@
         <p class="contact-card__label">Телефон</p>
         <a class="contact-card__value" href="tel:+74950851616">+7 (495) 085-16-16</a>
         <p class="contact-card__note">Круглосуточно, без выходных</p>
-        <a class="btn btn--sm btn--light" href="tel:+74950851616">Позвонить {{arrow}}</a>
+        <div class="contact-card__actions">
+          <a class="btn btn--sm btn--light" href="tel:+74950851616">Позвонить {{arrow}}</a>
+          <button class="btn btn--sm btn--plain contact-card__callback" {{callback}}>Обратный звонок</button>
+        </div>
       </li>
       <li class="contact-card">
         <span class="contact-card__ico" aria-hidden="true">{{i:tg}}</span>

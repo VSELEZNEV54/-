@@ -200,8 +200,11 @@ p { text-wrap: pretty; }
 .header__phone { display: flex; flex-direction: column; align-items: flex-end; line-height: 1.15; padding: 0 6px; }
 .header__phone a { font-weight: 600; font-size: 16px; letter-spacing: -.01em; white-space: nowrap; }
 .header__phone a:hover { color: var(--orange); }
-.header__phone span { font-size: 12px; color: var(--muted); display: inline-flex; align-items: center; gap: 6px; }
-.header__phone span::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 3px rgba(98, 197, 132, .18); }
+.header__phone button { padding-top: 3px; font-size: 12px; line-height: 1.25; color: var(--orange); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.header__phone button:hover { color: var(--orange-hover); }
+/* Обратный звонок под номером в меню и подвале */
+.callback-link { justify-self: start; padding: 4px 0; font-size: 15px; color: #fff; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.callback-link:hover { color: var(--orange); }
 .icon-btn { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: rgba(45, 45, 45, .06); color: var(--ink); font-size: 20px; transition: background-color .2s, color .2s, transform .2s; flex: none; }
 .icon-btn:hover { background: var(--ink); color: #fff; }
 .burger { display: none; }
@@ -618,7 +621,7 @@ button[aria-busy="true"] { opacity: .7; cursor: progress; }
 .contacts__item { display: grid; gap: 2px; min-width: 0; font-size: clamp(16px, 1.3vw, 19px); font-weight: 550; line-height: 1.25; overflow-wrap: anywhere; }
 .contacts__item small { font-size: 13px; color: var(--body-secondary); font-weight: 400; }
 .contacts__item a:hover { color: var(--orange); }
-.contacts__route { justify-self: start; margin-top: 6px; font-size: 14px; gap: 6px; }
+.contacts__route { justify-self: start; margin-top: 6px; font-size: 14px; gap: 6px; white-space: normal; text-align: left; }
 .contacts__actions { padding-top: 16px; display: grid; gap: 8px; }
 .contacts__actions .btn { min-height: 47px; padding: 5px 5px 5px 16px; font-size: 14px; gap: 6px; }
 .contacts__actions .btn__icon { width: 35px; height: 35px; font-size: 16px; }
@@ -667,7 +670,23 @@ button[aria-busy="true"] { opacity: .7; cursor: progress; }
 .float-cta.is-visible { transform: translate(-50%, 0); opacity: 1; visibility: visible; transition-delay: 0s; }
 .float-cta .btn { min-height: 52px; }
 .float-cta .icon-btn { background: rgba(255, 255, 255, .1); color: #fff; width: 52px; height: 52px; }
-.float-cta .icon-btn:hover { background: #fff; color: var(--ink); }
+.float-cta .icon-btn:hover, .float-cta__callback:hover { background: #fff; color: var(--ink); }
+.float-cta__callback {
+  flex: none; display: flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 22px; border-radius: 999px;
+  background: rgba(255, 255, 255, .1); color: #fff; font-size: 15px; font-weight: 500; transition: background-color .2s, color .2s;
+}
+.float-cta__callback .icon { display: none; font-size: 20px; }
+@media (1140px < width <= 1350px) {
+  .header__phone button { font-size: 11px; }
+}
+@media (max-width: 1140px) {
+  .float-cta__callback { inline-size: 52px; padding: 0; }
+  .float-cta__callback .icon { display: block; }
+  .float-cta__callback span { display: none; }
+}
+@media (max-width: 1023px) {
+  .float-cta__price { display: none; }
+}
 .float-cta__price { color: rgba(255, 255, 255, .7); font-size: 14px; padding: 0 14px 0 18px; white-space: nowrap; }
 .float-cta__price b { color: #fff; font-weight: 600; }
 .contact-launcher.icon-btn {
@@ -704,7 +723,13 @@ button[aria-busy="true"] { opacity: .7; cursor: progress; }
   .float-cta .btn { flex: 1; min-height: 44px; justify-content: center; padding-inline: 10px; }
   .float-cta .btn__icon { display: none; }
   .float-cta .icon-btn { inline-size: 44px; block-size: 44px; }
+  .float-cta__callback { inline-size: 44px; min-height: 44px; }
   .contact-launcher.icon-btn { font-size: 29px; }
+}
+@media (max-width: 350px) {
+  .float-cta { gap: 4px; }
+  .float-cta .btn { padding-inline: 4px; font-size: 14px; }
+  .float-cta .icon-btn, .float-cta__callback { inline-size: 40px; }
 }
 
 /* ---------- Cookie ----------
@@ -719,7 +744,7 @@ button[aria-busy="true"] { opacity: .7; cursor: progress; }
 .cookie-note a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .cookie-note .btn.btn--sm { min-height: 40px; padding: 0 18px; font-size: 14px; }
 .has-cookie-note .footer__bottom { padding-bottom: 84px; }
-@media (max-width: 1279px) {
+@media (max-width: 1559px) {
   .has-cookie-note { --dock-lift: 58px; }
 }
 @media (max-width: 860px) {
@@ -812,7 +837,7 @@ button[aria-busy="true"] { opacity: .7; cursor: progress; }
 .contact-widget__option--chat { background: var(--orange); color: #fff; }
 .contact-widget__option--chat small { color: #fff; }
 @media (hover: hover) and (pointer: fine) {
-  a.contact-widget__option:hover { background: var(--bg-2); }
+  .contact-widget__option:not(.contact-widget__option--chat):hover { background: var(--bg-2); }
   .contact-widget__option--chat:hover { background: var(--orange-hover); }
 }
 
@@ -1008,7 +1033,6 @@ button[aria-busy="true"] { opacity: .7; cursor: progress; }
 }
 @media (max-width: 1280px) {
   .nav__link { padding: 0 11px; font-size: 14.5px; }
-  .header__phone span { display: none; }
 }
 @media (1140px < width <= 1350px) {
   .header__bar { gap: 12px; }
@@ -1514,6 +1538,13 @@ html.lock, html.lock body { overflow: hidden; }
 a.contact-card__value:hover { color: var(--orange); }
 .contact-card__note { margin-top: 6px; font-size: 14px; color: var(--body-secondary); line-height: 1.35; }
 .contact-card .btn { margin-top: 20px; align-self: flex-start; }
+.contact-card__actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.contact-card__actions .btn { margin-top: 0; }
+@media (max-width: 860px) {
+  .contact-card__actions { display: grid; }
+  .contact-card__actions .btn { width: 100%; }
+}
+.contact-card__callback { --btn-bg: rgba(255, 255, 255, .18); --btn-hover: rgba(255, 255, 255, .28); --btn-fg: #fff; }
 .contact-card--accent { background: var(--orange); color: #fff; }
 .contact-card--accent .contact-card__ico { background: rgba(255, 255, 255, .18); color: #fff; }
 .contact-card--accent .contact-card__label, .contact-card--accent .contact-card__note { color: rgba(255, 255, 255, .82); }

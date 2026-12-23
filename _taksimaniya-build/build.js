@@ -347,6 +347,8 @@ function metrikaScript() {
 
 const defaults = {
   ...faqVars(faqSets.general),
+  // Кнопка обратного звонка: одна короткая форма рядом с каждым номером телефона.
+  callback: `type="button" data-enquiry data-enquiry-short data-callback data-heading="Заказать обратный звонок" data-text="Оставьте номер телефона. Менеджер перезвонит в ближайшее время, обычно в течение 10 минут."`,
   // Подписи меню считаются по тем же машинам, которые покажет фильтр каталога аренды.
   menu_crossover: models(byFormat("rent").filter(car => car.body === "crossover").length),
   menu_sedan: models(byFormat("rent").filter(car => car.body === "sedan").length),

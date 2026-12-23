@@ -308,6 +308,8 @@
     $("select[name=model]", dlg).value = "";
     $("input[name=format]", dlg).value = format;
     syncEnquiry();
+    // Обратный звонок заказывают не ради аренды или выкупа: формат в заявке не указываем.
+    if (trigger.hasAttribute("data-callback")) $("input[name=format]", dlg).value = "";
   }
 
   const gallery = $("[data-model-gallery]");
@@ -345,8 +347,10 @@
         const inMenu = mobile?.classList.contains("is-open");
         const keyboard = e.detail === 0;
         if (inMenu) setMenu(false, keyboard);
+        const widget = enq.closest(".contact-widget");
+        widget?.close();
         setupEnquiry(enq);
-        openDialog(inMenu ? burger : enq, !keyboard);
+        openDialog(inMenu ? burger : widget ? $("[data-contact-launcher]") : enq, !keyboard);
       }
     });
     dlg.addEventListener("click", e => {
@@ -1032,8 +1036,9 @@
     contact.addEventListener("cancel", () => contact.removeAttribute("data-motion"));
     contact.addEventListener("close", () => {
       if (contact.open) return;
-      root.classList.remove("lock");
       contactLauncher.setAttribute("aria-expanded", "false");
+      if (dlg?.open) return; // из окна связи открыли форму звонка
+      root.classList.remove("lock");
       contactLauncher.focus({ preventScroll: true });
     });
 
